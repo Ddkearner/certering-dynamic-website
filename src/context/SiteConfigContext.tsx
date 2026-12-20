@@ -1,31 +1,63 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 import defaultConfigJson from '../data/siteConfig.json';
 import type { SiteConfig } from '../types/siteConfig';
+import { db, isFirebaseConfigured } from '../lib/firebase';
 
 const STORAGE_KEY = 'jmc_dynamic_site_config_v1';
+const DOC_COLLECTION = 'catererSite';
+const DOC_ID = 'config';
 
 const defaultConfig: SiteConfig = defaultConfigJson as SiteConfig;
 
+export interface SaveResult {
+  ok: boolean;
+  target: 'firestore' | 'local';
+  error?: string;
+}
+
 interface SiteConfigContextValue {
   config: SiteConfig;
-  updateConfig: (next: SiteConfig) => void;
-  resetConfig: () => void;
+  loadingCloud: boolean;
+  cloudConnected: boolean;
+  updateConfig: (next: SiteConfig) => Promise<SaveResult>;
+  resetConfig: () => Promise<void>;
   hasCustomEdits: boolean;
 }
 
 const SiteConfigContext = createContext<SiteConfigContextValue>({
   config: defaultConfig,
-  updateConfig: () => {},
-  resetConfig: () => {},
+  loadingCloud: false,
+  cloudConnected: false,
+  updateConfig: async () => ({ ok: true, target: 'local' }),
+  resetConfig: async () => {},
   hasCustomEdits: false,
 });
+
+function mergeWithDefaults(raw: Partial<SiteConfig>): SiteConfig {
+  return {
+    ...defaultConfig,
+    ...raw,
+    manage: { ...defaultConfig.manage, ...(raw.manage || {}) },
+    brand: { ...defaultConfig.brand, ...(raw.brand || {}) },
+    theme: { ...defaultConfig.theme, ...(raw.theme || {}) },
+    seo: { ...defaultConfig.seo, ...(raw.seo || {}) },
+    home: { ...defaultConfig.home, ...(raw.home || {}) },
+    about: { ...defaultConfig.about, ...(raw.about || {}) },
+    foodMenu: { ...defaultConfig.foodMenu, ...(raw.foodMenu || {}) },
+    venues: { ...defaultConfig.venues, ...(raw.venues || {}) },
+    moments: { ...defaultConfig.moments, ...(raw.moments || {}) },
+    corporates: { ...defaultConfig.corporates, ...(raw.corporates || {}) },
+    contact: { ...defaultConfig.contact, ...(raw.contact || {}) },
+  };
+}
 
 export function SiteConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<SiteConfig>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...defaultConfig, ...JSON.parse(saved) };
+        return mergeWithDefaults(JSON.parse(saved) as Partial<SiteConfig>);
       }
     } catch {
       // Fallback to default config
@@ -33,6 +65,7 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
     return defaultConfig;
   });
 
+  const [loadingCloud, setLoadingCloud] = useState<boolean>(isFirebaseConfigured);
   const [hasCustomEdits, setHasCustomEdits] = useState<boolean>(() => {
     try {
       return Boolean(localStorage.getItem(STORAGE_KEY));
@@ -42,11 +75,40 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
+    if (!db) {
+      setLoadingCloud(false);
+      return;
+    }
+    const ref = doc(db, DOC_COLLECTION, DOC_ID);
+    const unsub = onSnapshot(
+      ref,
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() as Partial<SiteConfig>;
+          const merged = mergeWithDefaults(data);
+          setConfig(merged);
+          setHasCustomEdits(true);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          } catch {
+            // Ignore local cache overflow
+          }
+        }
+        setLoadingCloud(false);
+      },
+      () => {
+        setLoadingCloud(false);
+      }
+    );
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
     document.title = config.seo.title;
     document.documentElement.style.setProperty('--site-accent', config.theme.accentColor);
   }, [config]);
 
-  const updateConfig = (next: SiteConfig) => {
+  const updateConfig = async (next: SiteConfig): Promise<SaveResult> => {
     setConfig(next);
     setHasCustomEdits(true);
     try {
@@ -54,9 +116,27 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
     } catch {
       // Storage quota fallback
     }
+
+    if (db) {
+      try {
+        const ref = doc(db, DOC_COLLECTION, DOC_ID);
+        // Never store passcode inside public Firestore doc
+        const { manage: _omitManage, ...publicPayload } = next;
+        await setDoc(ref, {
+          ...publicPayload,
+          updatedAt: serverTimestamp(),
+        });
+        return { ok: true, target: 'firestore' };
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Failed to save to Firestore.';
+        return { ok: false, target: 'local', error: msg };
+      }
+    }
+
+    return { ok: true, target: 'local' };
   };
 
-  const resetConfig = () => {
+  const resetConfig = async () => {
     setConfig(defaultConfig);
     setHasCustomEdits(false);
     try {
@@ -64,10 +144,27 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore
     }
+    if (db) {
+      const ref = doc(db, DOC_COLLECTION, DOC_ID);
+      const { manage: _omitManage, ...publicPayload } = defaultConfig;
+      await setDoc(ref, {
+        ...publicPayload,
+        updatedAt: serverTimestamp(),
+      });
+    }
   };
 
   return (
-    <SiteConfigContext.Provider value={{ config, updateConfig, resetConfig, hasCustomEdits }}>
+    <SiteConfigContext.Provider
+      value={{
+        config,
+        loadingCloud,
+        cloudConnected: isFirebaseConfigured,
+        updateConfig,
+        resetConfig,
+        hasCustomEdits,
+      }}
+    >
       {children}
     </SiteConfigContext.Provider>
   );

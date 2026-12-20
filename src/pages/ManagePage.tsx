@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import {
   Save,
   Download,
@@ -9,45 +9,27 @@ import {
   Lock,
   LogOut,
   ExternalLink,
+  Cloud,
+  UserPlus,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { auth, db, googleProvider, isFirebaseConfigured } from '../lib/firebase';
+import { uploadSiteImage } from '../lib/mediaUpload';
 import type { SiteConfig } from '../types/siteConfig';
 
-type TabKey = 'brand' | 'home' | 'menu' | 'moments' | 'venues' | 'testimonials' | 'settings';
+type TabKey = 'home' | 'menu' | 'moments' | 'venues' | 'testimonials' | 'brand' | 'settings';
 const AUTH_SESSION_KEY = 'jmc_manage_unlocked_v1';
 
-function compressImageFile(file: File, maxDim = 1200, quality = 0.82): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Failed to read image'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Invalid image'));
-      img.onload = () => {
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(String(reader.result));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
 export function ManagePage() {
-  const { config, updateConfig, resetConfig, hasCustomEdits } = useSiteConfig();
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
+  const { config, cloudConnected, updateConfig, resetConfig, hasCustomEdits } = useSiteConfig();
+
+  const [fbUser, setFbUser] = useState<User | null>(null);
+  const [fbAuthReady, setFbAuthReady] = useState(!isFirebaseConfigured);
+
+  const [passUnlocked, setPassUnlocked] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
     } catch {
@@ -59,12 +41,48 @@ export function ManagePage() {
 
   const [draft, setDraft] = useState<SiteConfig>(() => JSON.parse(JSON.stringify(config)));
   const [tab, setTab] = useState<TabKey>('home');
-  const [notice, setNotice] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [newEditorEmail, setNewEditorEmail] = useState('');
 
-  const handleUnlock = (e: FormEvent) => {
+  useEffect(() => {
+    setDraft(JSON.parse(JSON.stringify(config)));
+  }, [config]);
+
+  useEffect(() => {
+    if (!auth) {
+      setFbAuthReady(true);
+      return;
+    }
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setFbUser(user);
+      setFbAuthReady(true);
+    });
+    return () => unsub();
+  }, []);
+
+  const unlocked = isFirebaseConfigured ? Boolean(fbUser) : passUnlocked;
+
+  const showToast = (text: string, type: 'ok' | 'err' = 'ok') => {
+    setNotice({ text, type });
+    window.setTimeout(() => setNotice(null), 4500);
+  };
+
+  const handleGoogleSignIn = async () => {
+    if (!auth) return;
+    setAuthError('');
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Sign in failed.');
+    }
+  };
+
+  const handleUnlockPasscode = (e: FormEvent) => {
     e.preventDefault();
     if (passInput.trim() === (config.manage?.passcode || 'JMC2002')) {
-      setUnlocked(true);
+      setPassUnlocked(true);
       setAuthError('');
       try {
         sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
@@ -76,8 +94,11 @@ export function ManagePage() {
     }
   };
 
-  const handleLock = () => {
-    setUnlocked(false);
+  const handleLock = async () => {
+    if (auth && fbUser) {
+      await signOut(auth);
+    }
+    setPassUnlocked(false);
     setPassInput('');
     try {
       sessionStorage.removeItem(AUTH_SESSION_KEY);
@@ -86,14 +107,51 @@ export function ManagePage() {
     }
   };
 
-  const showToast = (msg: string) => {
-    setNotice(msg);
-    window.setTimeout(() => setNotice(''), 3000);
+  const handleSave = async () => {
+    setSaving(true);
+    const res = await updateConfig(draft);
+    setSaving(false);
+    if (res.ok && res.target === 'firestore') {
+      showToast('Saved to Firestore! Live for all website visitors.');
+    } else if (res.ok && res.target === 'local') {
+      showToast('Saved locally in this browser (add Firebase env vars to sync globally).');
+    } else {
+      showToast(res.error || 'Permission denied while saving to Firestore.', 'err');
+    }
   };
 
-  const handleSave = () => {
-    updateConfig(draft);
-    showToast('Saved! Changes are live on the website.');
+  const handleAddEditor = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!db || !newEditorEmail.trim()) return;
+    const cleanEmail = newEditorEmail.trim().toLowerCase();
+    try {
+      await setDoc(doc(db, 'siteEditors', cleanEmail), {
+        email: cleanEmail,
+        addedAt: new Date().toISOString(),
+      });
+      setNewEditorEmail('');
+      showToast(`Authorized ${cleanEmail} to edit the site!`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not authorize email.', 'err');
+    }
+  };
+
+  const handleImageUpload = async (
+    file: File,
+    folder: string,
+    slotKey: string,
+    onDone: (url: string) => void
+  ) => {
+    setUploadingSlot(slotKey);
+    try {
+      const url = await uploadSiteImage(file, folder);
+      onDone(url);
+      showToast('Photo uploaded! Click Save Changes to publish.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Photo upload failed.', 'err');
+    } finally {
+      setUploadingSlot(null);
+    }
   };
 
   const handleExport = () => {
@@ -110,31 +168,36 @@ export function ManagePage() {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result)) as SiteConfig;
         setDraft(parsed);
-        updateConfig(parsed);
-        showToast('Imported siteConfig.json successfully!');
+        const res = await updateConfig(parsed);
+        showToast(res.ok ? 'Imported & published!' : res.error || 'Import failed', res.ok ? 'ok' : 'err');
       } catch {
-        showToast('Invalid JSON file.');
+        showToast('Invalid JSON file.', 'err');
       }
     };
     reader.readAsText(file);
   };
 
-  const handleReset = () => {
-    resetConfig();
+  const handleReset = async () => {
+    await resetConfig();
     window.location.reload();
   };
+
+  if (!fbAuthReady) {
+    return (
+      <div className="warm-canvas-bg flex min-h-[70vh] items-center justify-center text-sm text-[#6B7280]">
+        Loading editor...
+      </div>
+    );
+  }
 
   if (!unlocked) {
     return (
       <div className="warm-canvas-bg flex min-h-[75vh] items-center justify-center px-5">
-        <form
-          onSubmit={handleUnlock}
-          className="w-full max-w-sm rounded-2xl border border-[#ECE7DE] bg-white p-7 shadow-sm space-y-5"
-        >
+        <div className="w-full max-w-sm rounded-2xl border border-[#ECE7DE] bg-white p-7 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFFBF2] border border-[#F5A623]/40 text-[#D9820B]">
               <Lock className="h-5 w-5" />
@@ -145,26 +208,43 @@ export function ManagePage() {
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#374151]">Editor Passcode</label>
-            <input
-              type="password"
-              required
-              value={passInput}
-              onChange={(e) => setPassInput(e.target.value)}
-              placeholder="Enter passcode"
-              className="w-full rounded-lg border border-[#ECE7DE] px-3.5 py-2.5 text-sm outline-none focus:border-[#F5A623]"
-            />
-            {authError && <p className="text-xs font-medium text-red-600">{authError}</p>}
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-[#F5A623] py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
-          >
-            Unlock Editor
-          </button>
-        </form>
+          {isFirebaseConfigured ? (
+            <div className="space-y-3">
+              <p className="text-xs text-[#4B5563]">
+                Sign in with your authorized Google account to edit content and upload photos.
+              </p>
+              {authError && <p className="text-xs font-medium text-red-600">{authError}</p>}
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                className="w-full rounded-lg bg-[#F5A623] py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+              >
+                Sign in with Google
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleUnlockPasscode} className="space-y-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#374151]">Editor Passcode</label>
+                <input
+                  type="password"
+                  required
+                  value={passInput}
+                  onChange={(e) => setPassInput(e.target.value)}
+                  placeholder="Enter passcode"
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3.5 py-2.5 text-sm outline-none focus:border-[#F5A623]"
+                />
+                {authError && <p className="text-xs font-medium text-red-600">{authError}</p>}
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded-lg bg-[#F5A623] py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+              >
+                Unlock Editor
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     );
   }
@@ -184,9 +264,21 @@ export function ManagePage() {
       {/* Header */}
       <div className="flex flex-col gap-4 border-b border-[#ECE7DE] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#111827]">Website Manager</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-extrabold text-[#111827]">Website Manager</h1>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                cloudConnected
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+              }`}
+            >
+              <Cloud className="h-3 w-3" />
+              <span>{cloudConnected ? 'Firestore Connected' : 'Local Mode'}</span>
+            </span>
+          </div>
           <p className="text-xs text-[#6B7280]">
-            Upload real photos, add dishes/venues/reviews, and click Save Changes.
+            {fbUser?.email ? `Signed in as ${fbUser.email}` : 'Upload photos, edit content, and click Save Changes.'}
           </p>
         </div>
 
@@ -200,11 +292,12 @@ export function ManagePage() {
           </Link>
           <button
             type="button"
+            disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5A623] px-4 py-2 text-xs font-bold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5A623] px-4 py-2 text-xs font-bold text-[#111827] hover:bg-[#E09112] disabled:opacity-60 cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" />
-            <span>Save Changes</span>
+            <span>{saving ? 'Saving...' : 'Save Changes'}</span>
           </button>
           <button
             type="button"
@@ -212,14 +305,20 @@ export function ManagePage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-3 py-2 text-xs font-semibold text-[#6B7280] hover:text-[#111827] cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
-            <span>Lock</span>
+            <span>Sign out</span>
           </button>
         </div>
       </div>
 
       {notice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
-          {notice}
+        <div
+          className={`rounded-lg border px-4 py-2.5 text-xs font-semibold ${
+            notice.type === 'err'
+              ? 'border-red-200 bg-red-50 text-red-900'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+          }`}
+        >
+          {notice.text}
         </div>
       )}
 
@@ -283,16 +382,17 @@ export function ManagePage() {
               <div className="flex flex-wrap gap-2">
                 <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#FFFBF2] cursor-pointer">
                   <Upload className="h-3.5 w-3.5" />
-                  <span>Upload Hero Photo</span>
+                  <span>{uploadingSlot === 'hero' ? 'Uploading...' : 'Upload Hero Photo'}</span>
                   <input
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    onChange={async (e) => {
+                    onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (!f) return;
-                      const url = await compressImageFile(f);
-                      setDraft({ ...draft, home: { ...draft.home, heroImage: url } });
+                      handleImageUpload(f, 'hero', 'hero', (url) =>
+                        setDraft((prev) => ({ ...prev, home: { ...prev.home, heroImage: url } }))
+                      );
                     }}
                   />
                 </label>
@@ -359,16 +459,17 @@ export function ManagePage() {
               <div className="flex flex-wrap gap-2">
                 <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#FFFBF2] cursor-pointer">
                   <Upload className="h-3.5 w-3.5" />
-                  <span>Upload About Photo</span>
+                  <span>{uploadingSlot === 'about' ? 'Uploading...' : 'Upload About Photo'}</span>
                   <input
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    onChange={async (e) => {
+                    onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (!f) return;
-                      const url = await compressImageFile(f);
-                      setDraft({ ...draft, home: { ...draft.home, aboutImage: url } });
+                      handleImageUpload(f, 'about', 'about', (url) =>
+                        setDraft((prev) => ({ ...prev, home: { ...prev.home, aboutImage: url } }))
+                      );
                     }}
                   />
                 </label>
@@ -421,81 +522,87 @@ export function ManagePage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                {cat.items.map((dish, dishIdx) => (
-                  <div
-                    key={`${dish.name}-${dishIdx}`}
-                    className="flex items-start gap-3 rounded-xl border border-[#ECE7DE] bg-[#FFFBF2]/40 p-3"
-                  >
-                    <div className="w-16 shrink-0 space-y-1.5">
-                      {dish.image ? (
-                        <img src={dish.image} alt={dish.name} className="h-14 w-16 rounded-lg object-cover" />
-                      ) : (
-                        <div className="h-14 w-16 rounded-lg border border-dashed border-[#D1D5DB] bg-white" />
-                      )}
-                      <label className="block text-center text-[10px] font-semibold text-[#D9820B] hover:underline cursor-pointer">
-                        Photo
+                {cat.items.map((dish, dishIdx) => {
+                  const slotId = `dish-${catIdx}-${dishIdx}`;
+                  return (
+                    <div
+                      key={`${dish.name}-${dishIdx}`}
+                      className="flex items-start gap-3 rounded-xl border border-[#ECE7DE] bg-[#FFFBF2]/40 p-3"
+                    >
+                      <div className="w-16 shrink-0 space-y-1.5">
+                        {dish.image ? (
+                          <img src={dish.image} alt={dish.name} className="h-14 w-16 rounded-lg object-cover" />
+                        ) : (
+                          <div className="h-14 w-16 rounded-lg border border-dashed border-[#D1D5DB] bg-white" />
+                        )}
+                        <label className="block text-center text-[10px] font-semibold text-[#D9820B] hover:underline cursor-pointer">
+                          {uploadingSlot === slotId ? '...' : 'Photo'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              handleImageUpload(f, 'dishes', slotId, (url) => {
+                                setDraft((prev) => {
+                                  const next = [...prev.foodMenu.categories];
+                                  const nextItems = [...next[catIdx].items];
+                                  nextItems[dishIdx] = { ...nextItems[dishIdx], image: url };
+                                  next[catIdx] = { ...next[catIdx], items: nextItems };
+                                  return { ...prev, foodMenu: { ...prev.foodMenu, categories: next } };
+                                });
+                              });
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      <div className="flex-1 space-y-1.5">
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={async (e) => {
-                            const f = e.target.files?.[0];
-                            if (!f) return;
-                            const url = await compressImageFile(f, 800, 0.78);
+                          type="text"
+                          value={dish.name}
+                          onChange={(e) => {
                             const next = [...draft.foodMenu.categories];
                             const nextItems = [...cat.items];
-                            nextItems[dishIdx] = { ...dish, image: url };
+                            nextItems[dishIdx] = { ...dish, name: e.target.value };
                             next[catIdx] = { ...cat, items: nextItems };
                             setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
                           }}
+                          className="w-full rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-xs font-semibold"
                         />
-                      </label>
-                    </div>
+                        <input
+                          type="text"
+                          value={dish.description || ''}
+                          onChange={(e) => {
+                            const next = [...draft.foodMenu.categories];
+                            const nextItems = [...cat.items];
+                            nextItems[dishIdx] = { ...dish, description: e.target.value };
+                            next[catIdx] = { ...cat, items: nextItems };
+                            setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                          }}
+                          placeholder="Optional short description"
+                          className="w-full rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-[11px]"
+                        />
+                      </div>
 
-                    <div className="flex-1 space-y-1.5">
-                      <input
-                        type="text"
-                        value={dish.name}
-                        onChange={(e) => {
+                      <button
+                        type="button"
+                        onClick={() => {
                           const next = [...draft.foodMenu.categories];
-                          const nextItems = [...cat.items];
-                          nextItems[dishIdx] = { ...dish, name: e.target.value };
-                          next[catIdx] = { ...cat, items: nextItems };
+                          next[catIdx] = {
+                            ...cat,
+                            items: cat.items.filter((_, i) => i !== dishIdx),
+                          };
                           setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
                         }}
-                        className="w-full rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-xs font-semibold"
-                      />
-                      <input
-                        type="text"
-                        value={dish.description || ''}
-                        onChange={(e) => {
-                          const next = [...draft.foodMenu.categories];
-                          const nextItems = [...cat.items];
-                          nextItems[dishIdx] = { ...dish, description: e.target.value };
-                          next[catIdx] = { ...cat, items: nextItems };
-                          setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
-                        }}
-                        placeholder="Optional short description"
-                        className="w-full rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-[11px]"
-                      />
+                        className="p-1 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = [...draft.foodMenu.categories];
-                        next[catIdx] = {
-                          ...cat,
-                          items: cat.items.filter((_, i) => i !== dishIdx),
-                        };
-                        setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
-                      }}
-                      className="p-1 text-red-600 hover:bg-red-50 rounded cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -556,18 +663,21 @@ export function ManagePage() {
                     )}
                     <label className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-[#ECE7DE] bg-white px-2 py-1 text-[11px] font-semibold text-[#111827] cursor-pointer">
                       <Upload className="h-3 w-3" />
-                      <span>Upload</span>
+                      <span>{uploadingSlot === `moment-${idx}` ? 'Uploading...' : 'Upload'}</span>
                       <input
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={async (e) => {
+                        onChange={(e) => {
                           const f = e.target.files?.[0];
                           if (!f) return;
-                          const url = await compressImageFile(f);
-                          const next = [...draft.moments.items];
-                          next[idx] = { ...item, image: url };
-                          setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                          handleImageUpload(f, 'moments', `moment-${idx}`, (url) => {
+                            setDraft((prev) => {
+                              const next = [...prev.moments.items];
+                              next[idx] = { ...next[idx], image: url };
+                              return { ...prev, moments: { ...prev.moments, items: next } };
+                            });
+                          });
                         }}
                       />
                     </label>
@@ -633,16 +743,17 @@ export function ManagePage() {
             <h2 className="text-sm font-bold text-[#111827]">Corporate Page Photo</h2>
             <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FFFBF2] cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
-              <span>Upload Corporate Setup Photo</span>
+              <span>{uploadingSlot === 'corp' ? 'Uploading...' : 'Upload Corporate Setup Photo'}</span>
               <input
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={async (e) => {
+                onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (!f) return;
-                  const url = await compressImageFile(f);
-                  setDraft({ ...draft, corporates: { ...draft.corporates, image: url } });
+                  handleImageUpload(f, 'corporate', 'corp', (url) =>
+                    setDraft((prev) => ({ ...prev, corporates: { ...prev.corporates, image: url } }))
+                  );
                 }}
               />
             </label>
@@ -883,7 +994,7 @@ export function ManagePage() {
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#374151]">Live Menu URL (MenuSlip Link)</label>
+            <label className="text-xs font-semibold text-[#374151]">Live Menu URL</label>
             <input
               type="url"
               value={draft.brand.menuUrl}
@@ -896,7 +1007,9 @@ export function ManagePage() {
             <input
               type="text"
               value={draft.brand.menuCtaLabel}
-              onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, menuCtaLabel: e.target.value } })}
+              onChange={(e) =>
+                setDraft({ ...draft, brand: { ...draft.brand, menuCtaLabel: e.target.value } })
+              }
               className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
             />
           </div>
@@ -923,23 +1036,48 @@ export function ManagePage() {
 
       {/* SECURITY & JSON TAB */}
       {tab === 'settings' && (
-        <div className="space-y-5 rounded-2xl border border-[#ECE7DE] bg-white p-6">
-          <div className="max-w-sm space-y-1.5">
-            <label className="text-xs font-semibold text-[#374151]">
-              Editor Passcode (`/manage`)
-            </label>
-            <input
-              type="text"
-              value={draft.manage?.passcode || 'JMC2002'}
-              onChange={(e) =>
-                setDraft({ ...draft, manage: { ...draft.manage, passcode: e.target.value } })
-              }
-              className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-            />
-            <p className="text-[11px] text-[#6B7280]">
-              Click Save Changes after updating the passcode.
-            </p>
-          </div>
+        <div className="space-y-6 rounded-2xl border border-[#ECE7DE] bg-white p-6">
+          {isFirebaseConfigured ? (
+            <form onSubmit={handleAddEditor} className="max-w-md space-y-2">
+              <label className="text-xs font-semibold text-[#374151]">
+                Authorize Client Google Email
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  required
+                  value={newEditorEmail}
+                  onChange={(e) => setNewEditorEmail(e.target.value)}
+                  placeholder="client@gmail.com"
+                  className="flex-1 rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5A623] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+                >
+                  <UserPlus className="h-3.5 w-3.5" />
+                  <span>Allow</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-[#6B7280]">
+                Once added, the client can sign in to `/manage` with their own Google account.
+              </p>
+            </form>
+          ) : (
+            <div className="max-w-sm space-y-1.5">
+              <label className="text-xs font-semibold text-[#374151]">
+                Local Editor Passcode
+              </label>
+              <input
+                type="text"
+                value={draft.manage?.passcode || 'JMC2002'}
+                onChange={(e) =>
+                  setDraft({ ...draft, manage: { ...draft.manage, passcode: e.target.value } })
+                }
+                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+              />
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-3 border-t border-[#ECE7DE] pt-5">
             <button
