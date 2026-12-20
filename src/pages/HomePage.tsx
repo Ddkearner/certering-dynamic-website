@@ -19,7 +19,7 @@ export function HomePage() {
       <section className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#111827] sm:text-5xl">
+            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[var(--site-ink)] sm:text-5xl">
               {home.heroHeadline}
             </h1>
             <p className="max-w-lg text-base leading-relaxed text-[#4B5563]">
@@ -30,14 +30,14 @@ export function HomePage() {
                 href={brand.menuUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-6 py-3.5 text-sm font-semibold text-[#111827] shadow-sm transition-colors hover:bg-[#E09112]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-semibold text-[var(--site-accent-text)] shadow-sm transition-opacity hover:opacity-90"
               >
                 <span>{brand.menuCtaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] hover:text-[#D9820B]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--site-ink)] hover:text-[var(--site-accent)]"
               >
                 <span>Free Catering Consultation</span>
                 <ArrowRight className="h-4 w-4" />
@@ -46,7 +46,10 @@ export function HomePage() {
           </div>
 
           <div className="relative lg:col-span-6 pb-8">
-            <div className="relative mx-auto max-w-md rounded-3xl border-2 border-[#F5A623]/40 bg-[#FFFBF2] p-3">
+            <div
+              className="relative mx-auto max-w-md rounded-3xl border-2 bg-[var(--site-warm-tint)] p-3"
+              style={{ borderColor: 'color-mix(in srgb, var(--site-accent) 40%, transparent)' }}
+            >
               {home.heroImage ? (
                 <img
                   src={home.heroImage}
@@ -62,11 +65,18 @@ export function HomePage() {
             <div className="relative z-10 mx-auto -mt-12 grid max-w-lg grid-cols-3 divide-x divide-[#ECE7DE] rounded-2xl border border-[#ECE7DE] bg-white px-3 py-4 shadow-lg shadow-slate-900/5">
               {home.heroStats.map((st, idx) => (
                 <div key={st.value} className="flex items-center justify-center gap-2 px-2">
-                  {idx === 0 && <Star className="h-5 w-5 shrink-0 fill-[#F5A623] text-[#F5A623]" />}
-                  {idx === 1 && <CalendarCheck className="h-5 w-5 shrink-0 text-[#D9820B]" />}
-                  {idx === 2 && <Play className="h-5 w-5 shrink-0 text-[#D9820B]" />}
+                  {idx === 0 && (
+                    <Star
+                      className="h-5 w-5 shrink-0"
+                      style={{ color: 'var(--site-accent)', fill: 'var(--site-accent)' }}
+                    />
+                  )}
+                  {idx === 1 && (
+                    <CalendarCheck className="h-5 w-5 shrink-0 text-[var(--site-accent)]" />
+                  )}
+                  {idx === 2 && <Play className="h-5 w-5 shrink-0 text-[var(--site-accent)]" />}
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#111827] sm:text-sm">
+                    <p className="truncate text-xs font-bold text-[var(--site-ink)] sm:text-sm">
                       {st.value}
                     </p>
                     <p className="truncate text-[11px] text-[#6B7280]">{st.label}</p>
@@ -82,10 +92,10 @@ export function HomePage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-sm font-semibold text-[#111827]">{home.aboutEyebrow}</p>
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl">
+            <p className="text-sm font-semibold text-[var(--site-ink)]">{home.aboutEyebrow}</p>
+            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[var(--site-ink)] sm:text-4xl">
               {home.aboutHeadingPrefix}{' '}
-              <span className="text-[#D9820B]">{home.aboutHeadingHighlight}</span>
+              <span className="text-[var(--site-accent)]">{home.aboutHeadingHighlight}</span>
             </h2>
             <p className="max-w-lg text-sm leading-relaxed text-[#4B5563] sm:text-base">
               {home.aboutSummary}
@@ -93,7 +103,7 @@ export function HomePage() {
             <div className="pt-1">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D9820B] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--site-accent)] hover:underline"
               >
                 <span>Read Our Story &amp; Credentials</span>
                 <ArrowRight className="h-4 w-4" />
@@ -121,7 +131,7 @@ export function HomePage() {
                   aria-label="Watch video"
                   className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors hover:bg-black/30"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#111827] shadow-lg">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[var(--site-ink)] shadow-lg">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </a>
@@ -130,7 +140,9 @@ export function HomePage() {
 
             {/* Overlapping Years Badge */}
             <div className="absolute bottom-0 left-0 rounded-2xl border border-[#ECE7DE] bg-white px-6 py-4 shadow-md">
-              <p className="text-3xl font-extrabold text-[#D9820B]">{brand.yearsCount}</p>
+              <p className="text-3xl font-extrabold text-[var(--site-accent)]">
+                {brand.yearsCount}
+              </p>
               <p className="text-xs font-semibold text-[#6B7280]">
                 Years · Since {brand.establishedYear}
               </p>
@@ -142,10 +154,10 @@ export function HomePage() {
       {/* SECTION 3: OUR MENU (Left Category Pills + Right 2x2 Dish Cards) */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="max-w-xl space-y-2">
-          <p className="text-sm font-semibold text-[#111827]">{home.menuEyebrow}</p>
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl">
+          <p className="text-sm font-semibold text-[var(--site-ink)]">{home.menuEyebrow}</p>
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[var(--site-ink)] sm:text-4xl">
             {home.menuHeadingPrefix}{' '}
-            <span className="text-[#D9820B]">{home.menuHeadingHighlight}</span>
+            <span className="text-[var(--site-accent)]">{home.menuHeadingHighlight}</span>
           </h2>
         </div>
 
@@ -161,12 +173,12 @@ export function HomePage() {
                   onClick={() => setActiveCatId(cat.id)}
                   className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm transition-all cursor-pointer ${
                     active
-                      ? 'border border-[#F5A623] bg-[#FFFBF2] font-semibold text-[#111827] shadow-xs'
-                      : 'border border-transparent font-medium text-[#4B5563] hover:bg-[#FFFBF2]/60 hover:text-[#111827]'
+                      ? 'border border-[var(--site-accent)] bg-[var(--site-warm-tint)] font-semibold text-[var(--site-ink)] shadow-xs'
+                      : 'border border-transparent font-medium text-[#4B5563] hover:bg-[var(--site-warm-tint)] hover:text-[var(--site-ink)]'
                   }`}
                 >
                   <span>{cat.name}</span>
-                  {active && <ArrowRight className="h-4 w-4 text-[#D9820B]" />}
+                  {active && <ArrowRight className="h-4 w-4 text-[var(--site-accent)]" />}
                 </button>
               );
             })}
@@ -174,7 +186,7 @@ export function HomePage() {
             <div className="pt-4">
               <Link
                 to={`/menu?cat=${encodeURIComponent(activeCategory?.id || '')}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D9820B] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--site-accent)] hover:underline"
               >
                 <span>Open Full Menu &amp; 4-Step Planner</span>
                 <ArrowRight className="h-4 w-4" />
@@ -200,14 +212,14 @@ export function HomePage() {
                     <div className="h-40 w-full animate-pulse bg-[#F5F1E8]" />
                   )}
                   {dish.tag && (
-                    <span className="absolute top-2.5 left-2.5 rounded-md bg-[#111827]/80 px-2.5 py-1 text-[10px] font-semibold text-white">
+                    <span className="absolute top-2.5 left-2.5 rounded-md bg-black/75 px-2.5 py-1 text-[10px] font-semibold text-white">
                       {dish.tag}
                     </span>
                   )}
                 </div>
 
                 <div className="px-1 pt-3.5 pb-1 space-y-1.5">
-                  <h3 className="text-sm font-bold text-[#111827]">{dish.name}</h3>
+                  <h3 className="text-sm font-bold text-[var(--site-ink)]">{dish.name}</h3>
                   {dish.description ? (
                     <p className="line-clamp-2 text-xs leading-relaxed text-[#6B7280]">
                       {dish.description}
@@ -229,23 +241,25 @@ export function HomePage() {
       <section className="border-t border-[#ECE7DE] bg-white/80">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 space-y-12">
           <div>
-            <h2 className="text-2xl font-extrabold text-[#111827]">{home.occasionsHeading}</h2>
+            <h2 className="text-2xl font-extrabold text-[var(--site-ink)]">
+              {home.occasionsHeading}
+            </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {home.occasions.map((occ) => (
                 <Link
                   key={occ}
                   to="/menu"
-                  className="flex items-center justify-between rounded-xl border border-[#ECE7DE] bg-white px-4 py-3.5 text-sm font-semibold text-[#111827] transition-colors hover:border-[#F5A623]"
+                  className="flex items-center justify-between rounded-xl border border-[#ECE7DE] bg-white px-4 py-3.5 text-sm font-semibold text-[var(--site-ink)] transition-colors hover:border-[var(--site-accent)]"
                 >
                   <span>{occ}</span>
-                  <ArrowRight className="h-4 w-4 text-[#D9820B]" />
+                  <ArrowRight className="h-4 w-4 text-[var(--site-accent)]" />
                 </Link>
               ))}
             </div>
           </div>
 
           <div className="space-y-5">
-            <h2 className="text-2xl font-extrabold text-[#111827]">
+            <h2 className="text-2xl font-extrabold text-[var(--site-ink)]">
               Certified Hygiene &amp; Quality
             </h2>
             <div className="grid gap-5 md:grid-cols-3">
@@ -259,7 +273,9 @@ export function HomePage() {
                       <ShieldCheck className="h-5 w-5 shrink-0" />
                       <h3 className="text-sm font-bold">{cred.label}</h3>
                     </div>
-                    <p className="text-xs font-semibold text-[#111827]">{cred.certNumber}</p>
+                    <p className="text-xs font-semibold text-[var(--site-ink)]">
+                      {cred.certNumber}
+                    </p>
                     <p className="text-xs leading-relaxed text-[#6B7280]">{cred.detail}</p>
                   </div>
                   {cred.pdfUrl && (
@@ -267,7 +283,7 @@ export function HomePage() {
                       href={cred.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D9820B] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--site-accent)] hover:underline"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       <span>View Official Certificate</span>
@@ -282,7 +298,9 @@ export function HomePage() {
 
       {/* SECTION 5: TESTIMONIALS (Real Data or Clean Skeletons) */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <h2 className="text-2xl font-extrabold text-[#111827]">{home.testimonialsHeading}</h2>
+        <h2 className="text-2xl font-extrabold text-[var(--site-ink)]">
+          {home.testimonialsHeading}
+        </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {home.testimonials.length > 0
             ? home.testimonials.map((t) => (
@@ -292,7 +310,7 @@ export function HomePage() {
                 >
                   <p className="text-sm leading-relaxed text-[#374151]">“{t.quote}”</p>
                   <div>
-                    <p className="text-sm font-bold text-[#111827]">{t.author}</p>
+                    <p className="text-sm font-bold text-[var(--site-ink)]">{t.author}</p>
                     <p className="text-xs text-[#6B7280]">{t.location}</p>
                   </div>
                 </blockquote>

@@ -78,6 +78,10 @@ export interface SiteConfig {
   };
   theme: {
     accentColor: string;
+    accentHoverColor: string;
+    accentTextColor: string;
+    warmTintColor: string;
+    inkColor: string;
   };
   seo: {
     title: string;

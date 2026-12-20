@@ -3,12 +3,14 @@
 @layer base {
   :root {
     --site-bg: #ffffff;
-    --site-warm-tint: #fffaf0;
+    --site-warm-tint: #fffbf2;
     --site-ink: #111827;
     --site-muted: #6b7280;
     --site-border: #ece7de;
     --site-accent: #f5a623;
-    --site-accent-deep: #d9820b;
+    --site-accent-hover: #e09112;
+    --site-accent-text: #111827;
+    --site-accent-glow: rgba(245, 166, 35, 0.11);
     --site-veg: #15803d;
   }
 
@@ -21,8 +23,8 @@
 
 .warm-canvas-bg {
   background:
-    radial-gradient(600px circle at 8% 18%, rgba(245, 166, 35, 0.09), transparent 70%),
-    radial-gradient(520px circle at 92% 48%, rgba(245, 166, 35, 0.1), transparent 70%),
-    radial-gradient(520px circle at 12% 82%, rgba(245, 166, 35, 0.08), transparent 70%),
+    radial-gradient(600px circle at 8% 18%, var(--site-accent-glow), transparent 70%),
+    radial-gradient(520px circle at 92% 48%, var(--site-accent-glow), transparent 70%),
+    radial-gradient(520px circle at 12% 82%, var(--site-accent-glow), transparent 70%),
     #ffffff;
 }

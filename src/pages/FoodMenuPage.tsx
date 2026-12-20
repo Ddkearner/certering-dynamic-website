@@ -83,12 +83,12 @@ export function FoodMenuPage() {
             {foodMenu.steps.map((s) => (
               <div
                 key={s.step}
-                className="rounded-xl border border-[#ECE7DE] bg-[#FFFBF2]/70 p-4 space-y-1.5"
+                className="rounded-xl border border-[#ECE7DE] bg-[var(--site-warm-tint)] p-4 space-y-1.5"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F5A623] text-xs font-bold text-[#111827]">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--site-accent)] text-xs font-bold text-[var(--site-accent-text)]">
                   {s.step}
                 </span>
-                <h3 className="text-sm font-bold text-[#111827]">{s.title}</h3>
+                <h3 className="text-sm font-bold text-[var(--site-ink)]">{s.title}</h3>
                 <p className="text-xs leading-relaxed text-[#4B5563]">{s.description}</p>
               </div>
             ))}
@@ -127,8 +127,8 @@ export function FoodMenuPage() {
                 onClick={() => setActiveCat('all')}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   activeCat === 'all'
-                    ? 'bg-[#F5A623] text-[#111827]'
-                    : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-[var(--site-accent)] text-[var(--site-accent-text)]'
+                    : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[var(--site-ink)]'
                 }`}
               >
                 All Categories
@@ -140,8 +140,8 @@ export function FoodMenuPage() {
                   onClick={() => setActiveCat(cat.id)}
                   className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     activeCat === cat.id
-                      ? 'bg-[#F5A623] text-[#111827]'
-                      : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[#111827]'
+                      ? 'bg-[var(--site-accent)] text-[var(--site-accent-text)]'
+                      : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[var(--site-ink)]'
                   }`}
                 >
                   {cat.name}
@@ -176,12 +176,12 @@ export function FoodMenuPage() {
                             onClick={() => toggleDish(dish.name)}
                             className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
                               picked
-                                ? 'border-[#F5A623] bg-[#FFFBF2] text-[#111827]'
+                                ? 'border-[var(--site-accent)] bg-[var(--site-warm-tint)] text-[var(--site-ink)]'
                                 : 'border-[#ECE7DE] bg-white text-[#374151] hover:border-[#D1D5DB]'
                             }`}
                           >
                             <span>{dish.name}</span>
-                            {picked && <Check className="h-4 w-4 shrink-0 text-[#D9820B]" />}
+                            {picked && <Check className="h-4 w-4 shrink-0 text-[var(--site-accent)]" />}
                           </button>
                         );
                       })}
@@ -242,7 +242,7 @@ export function FoodMenuPage() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-3 text-sm font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-4 py-3 text-sm font-semibold text-[var(--site-accent-text)] hover:opacity-90 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>Send Enquiry on WhatsApp</span>

@@ -21,7 +21,7 @@ export function CorporatesPage() {
             <div className="pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F5A623] px-5 py-3 text-sm font-semibold text-[#111827] hover:bg-[#E09112]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--site-accent)] px-5 py-3 text-sm font-semibold text-[var(--site-accent-text)] hover:opacity-90"
               >
                 <span>Request Corporate Proposal</span>
                 <ArrowRight className="h-4 w-4" />

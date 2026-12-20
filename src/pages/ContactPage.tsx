@@ -149,7 +149,7 @@ export function ContactPage() {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-5 py-3 text-sm font-semibold text-[#111827] hover:bg-[#E09112] cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-5 py-3 text-sm font-semibold text-[var(--site-accent-text)] hover:opacity-90 cursor-pointer"
             >
               <Send className="h-4 w-4" />
               <span>Send Enquiry on WhatsApp</span>

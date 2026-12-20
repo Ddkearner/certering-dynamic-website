@@ -22,7 +22,11 @@
     "footerQuote": "Because we at Jaina Mohan Caterers know you don't want to regret saying 'Oh! I could have eaten a bit more...'"
   },
   "theme": {
-    "accentColor": "#F5A623"
+    "accentColor": "#F5A623",
+    "accentHoverColor": "#E09112",
+    "accentTextColor": "#111827",
+    "warmTintColor": "#FFFBF2",
+    "inkColor": "#111827"
   },
   "seo": {
     "title": "Jaina Mohan Caterers & Halwai — Event Catering & Exclusive Events",

@@ -12,36 +12,40 @@ import { CorporatesPage } from './pages/CorporatesPage';
 import { ContactPage } from './pages/ContactPage';
 import { ManagePage } from './pages/ManagePage';
 
-function ScrollToTop() {
+function AppShell() {
   const { pathname } = useLocation();
+  const isManageRoute = pathname.startsWith('/manage');
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  return null;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      {!isManageRoute && <Navbar />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/menu" element={<FoodMenuPage />} />
+          <Route path="/venues" element={<VenuesPage />} />
+          <Route path="/moments" element={<EventsPage />} />
+          <Route path="/corporates" element={<CorporatesPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/manage" element={<ManagePage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </main>
+      {!isManageRoute && <Footer />}
+    </div>
+  );
 }
 
 export function App() {
   return (
     <SiteConfigProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/menu" element={<FoodMenuPage />} />
-              <Route path="/venues" element={<VenuesPage />} />
-              <Route path="/moments" element={<EventsPage />} />
-              <Route path="/corporates" element={<CorporatesPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/manage" element={<ManagePage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <AppShell />
       </BrowserRouter>
     </SiteConfigProvider>
   );

@@ -37,8 +37,8 @@ export function EventsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#F5A623] text-[#111827]'
-                    : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-[var(--site-accent)] text-[var(--site-accent-text)]'
+                    : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[var(--site-ink)]'
                 }`}
               >
                 {cat}

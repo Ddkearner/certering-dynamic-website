@@ -52,6 +52,16 @@ function mergeWithDefaults(raw: Partial<SiteConfig>): SiteConfig {
   };
 }
 
+function hexToGlow(hex: string): string {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return 'rgba(245, 166, 35, 0.11)';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  if ([r, g, b].some(Number.isNaN)) return 'rgba(245, 166, 35, 0.11)';
+  return `rgba(${r}, ${g}, ${b}, 0.11)`;
+}
+
 export function SiteConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<SiteConfig>(() => {
     try {
@@ -105,7 +115,13 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.title = config.seo.title;
-    document.documentElement.style.setProperty('--site-accent', config.theme.accentColor);
+    const root = document.documentElement.style;
+    root.setProperty('--site-accent', config.theme.accentColor || '#F5A623');
+    root.setProperty('--site-accent-hover', config.theme.accentHoverColor || '#E09112');
+    root.setProperty('--site-accent-text', config.theme.accentTextColor || '#111827');
+    root.setProperty('--site-warm-tint', config.theme.warmTintColor || '#FFFBF2');
+    root.setProperty('--site-ink', config.theme.inkColor || '#111827');
+    root.setProperty('--site-accent-glow', hexToGlow(config.theme.accentColor || '#F5A623'));
   }, [config]);
 
   const updateConfig = async (next: SiteConfig): Promise<SaveResult> => {

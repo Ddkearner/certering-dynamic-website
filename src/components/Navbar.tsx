@@ -30,7 +30,7 @@ export function Navbar() {
               className="h-9 w-9 rounded-lg border border-[#ECE7DE] bg-white object-contain p-0.5"
             />
           ) : null}
-          <span className="text-lg font-bold tracking-tight text-[#111827]">
+          <span className="text-lg font-bold tracking-tight text-[var(--site-ink)]">
             {config.brand.shortName}
           </span>
         </Link>
@@ -45,8 +45,8 @@ export function Navbar() {
                 to={item.to}
                 className={`text-sm transition-colors ${
                   active
-                    ? 'font-semibold text-[#111827]'
-                    : 'font-medium text-[#4B5563] hover:text-[#111827]'
+                    ? 'font-semibold text-[var(--site-ink)]'
+                    : 'font-medium text-[#4B5563] hover:text-[var(--site-ink)]'
                 }`}
               >
                 {item.label}
@@ -55,13 +55,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Amber CTA -> MenuSlip Menu Link */}
+        {/* Right Accent CTA -> MenuSlip Menu Link */}
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={config.brand.menuUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5A623] px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-xs transition-colors hover:bg-[#E09112]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--site-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--site-accent-text)] shadow-xs transition-opacity hover:opacity-90"
           >
             <span>{config.brand.menuCtaLabel}</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -73,7 +73,7 @@ export function Navbar() {
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
           aria-label="Toggle navigation"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#ECE7DE] text-[#111827] lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#ECE7DE] text-[var(--site-ink)] lg:hidden cursor-pointer"
         >
           {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -91,7 +91,7 @@ export function Navbar() {
                   to={item.to}
                   onClick={() => setDrawerOpen(false)}
                   className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                    active ? 'bg-[#FFFBF2] font-semibold text-[#111827]' : 'text-[#4B5563]'
+                    active ? 'bg-[var(--site-warm-tint)] font-semibold text-[var(--site-ink)]' : 'text-[#4B5563]'
                   }`}
                 >
                   {item.label}
@@ -103,7 +103,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setDrawerOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F5A623] px-4 py-2.5 text-center text-sm font-semibold text-[#111827]"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--site-accent)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--site-accent-text)]"
             >
               <span>{config.brand.menuCtaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
