@@ -1,0 +1,321 @@
+{
+  "manage": {
+    "passcode": "JMC2002"
+  },
+  "brand": {
+    "name": "Jaina Mohan Caterers & Halwai",
+    "shortName": "Jaina Mohan",
+    "city": "Agra",
+    "tagline": "3 Generations of Halwai Heritage Since 2002",
+    "dietBadge": "100% Pure Veg · No Onion / No Garlic · Jain Specialists",
+    "logoUrl": "/jmc-logo.png",
+    "phone": "+91 7018294946",
+    "secondaryPhone": "+91 9412159349",
+    "whatsappNumber": "917018294946",
+    "email": "",
+    "address": "25/17/1, Hamam Gate, Chakkipath, Chippitola, Agra, Uttar Pradesh - 282001",
+    "establishedYear": "2002",
+    "yearsCount": "22+",
+    "instagramHandle": "@jmcdelicacy",
+    "menuUrl": "https://menuslip.vercel.app/jaina-mohan-caterers",
+    "menuCtaLabel": "Plan Your Menu",
+    "footerQuote": "Because we at Jaina Mohan Caterers know you don't want to regret saying 'Oh! I could have eaten a bit more...'"
+  },
+  "theme": {
+    "accentColor": "#F5A623"
+  },
+  "seo": {
+    "title": "Jaina Mohan Caterers & Halwai — Event Catering & Exclusive Events",
+    "description": "3 generations of Halwai heritage since 2002. 100% Pure Veg, No Onion/No Garlic & Jain specialists across 18+ states. FSSAI, HACCP & ISO 9001:2015 certified."
+  },
+  "home": {
+    "heroHeadline": "Experience Culinary Excellence Like Never Before",
+    "heroSubheadline": "Event catering & exclusive events since 2002 with 3 generations of Halwai heritage. 100% Pure Vegetarian with no onion, no garlic & methodical Jain preparation across 18+ states.",
+    "heroImage": "",
+    "heroStats": [
+      { "value": "1,589 Reviews", "label": "4.9 ★ Google Rating" },
+      { "value": "+5K Events", "label": "18+ States Served" },
+      { "value": "+1.3M Views", "label": "+8.3K YT Subscribers" }
+    ],
+    "aboutEyebrow": "About Us",
+    "aboutHeadingPrefix": "Our Culinary Story:",
+    "aboutHeadingHighlight": "3 Generations of Halwai Heritage",
+    "aboutSummary": "At Jaina Mohan Caterers, we pledge to transform every event into an extraordinary culinary journey with our unparalleled service and exquisite, authentic cuisine — blending 3 generations of Halwai tradition with HACCP & ISO 9001:2015 standards.",
+    "aboutImage": "",
+    "aboutVideoUrl": "",
+    "menuEyebrow": "Our Menu",
+    "menuHeadingPrefix": "Find your",
+    "menuHeadingHighlight": "delicacies from our category",
+    "occasionsHeading": "Spice Up Your Occasions",
+    "occasions": [
+      "Marriage Related Parties",
+      "Lunch & Dinner Parties",
+      "Anniversary Celebrations",
+      "Corporate Services",
+      "Family Get-Together",
+      "Festival Celebrations"
+    ],
+    "testimonialsHeading": "Our Clients Say",
+    "testimonials": []
+  },
+  "about": {
+    "heading": "About Jaina Mohan Caterers & Halwai",
+    "introParagraphs": [
+      "From a background of traditional Indian chefs, popularly known as Halwais for the past 3 generations and serving celebrations since 2002, we employ all the morals and experiences of our elders whose rule of thumb has always given us an edge over others.",
+      "With +5K successful events across 18+ states, 4.9 ★ rating across 1,589 Google reviews, and +1.3M YouTube views (+8.3K subscribers), Jaina Mohan Caterers & Halwai is among Agra's most trusted names for large weddings, multi-day destination functions, and corporate dining.",
+      "Every menu is crafted around seasonal ingredients, authentic Indian Halwai flavours, and international counters — prepared under strict FSSAI, HACCP, and ISO 9001:2015 certified hygiene protocols."
+    ],
+    "ourServicesTitle": "Our Services",
+    "ourServicesText": "Full-range outdoor and indoor catering for multi-day weddings (Haldi, Mehendi, Sangeet, Carnival, Pattal & Reception), corporate seminars, and family celebrations.",
+    "ourMissionTitle": "Our Mission",
+    "ourMissionText": "Your happiness. We strive hard and go that extra mile to bring your guests that smiling and appeasing satisfaction after indulging in the finest dishes we offer.",
+    "ourValuesTitle": "Our Values",
+    "ourValuesText": "Authenticity is never compromised for novelty. Even as we innovate with fusion chaat (Zestora) and global flavours, we stay rooted in 3 generations of Indian Halwai tradition.",
+    "qualityTitle": "Quality Assurance",
+    "qualityText": "Established since 2002, we assure strict hygiene, dedicated utensils, and a 100% pure vegetarian treat with no onion, no garlic, and methodical Jain food preparation.",
+    "founderQuote": "At Jaina Mohan Caterers, we pledge to transform every event into an extraordinary culinary journey with our unparalleled service and exquisite, authentic cuisine. Let us enchant your senses and create unforgettable dining moments for you and your guests.",
+    "founderName": "Aayush Jain",
+    "founderRole": "MD, Jaina Mohan Caterers & Halwai",
+    "credentials": [
+      {
+        "label": "HACCP Certified",
+        "certNumber": "HACCP/25M03756",
+        "validTill": "23 July 2028",
+        "detail": "Hazard Analysis & Critical Control Points — MQA Certification Services (UKAF-CB-011)",
+        "pdfUrl": "/docs/haccp-certificate.pdf"
+      },
+      {
+        "label": "ISO 9001:2015 Certified",
+        "certNumber": "QMS/25M03782",
+        "validTill": "25 July 2028",
+        "detail": "Quality Management System — Corporate, Wedding, Social & Concession Catering",
+        "pdfUrl": "/docs/iso-9001-certificate.pdf"
+      },
+      {
+        "label": "FSSAI & Pure Veg / Jain",
+        "certNumber": "100% Vegetarian",
+        "validTill": "Active",
+        "detail": "No Onion, No Garlic & methodical Jain food kitchen lines"
+      }
+    ],
+    "teamHeading": "Our Scale & Reach",
+    "teamDescription": "3 generations of Halwai craft backed by trained captains, live-counter chefs, and pan-India logistics.",
+    "teamStats": [
+      { "count": "+5K", "role": "Events Served" },
+      { "count": "18+", "role": "States Covered" },
+      { "count": "4.9 ★", "role": "1,589 Google Reviews" },
+      { "count": "+1.3M", "role": "YouTube Views (+8.3K Subs)" }
+    ]
+  },
+  "foodMenu": {
+    "heading": "Master Menu & Live Planner",
+    "subheading": "Explore authentic delicacies from the Jaina Mohan Master Menu — from traditional UP & Rajasthani chaat to Zestora fusion counters and Halwai sweets.",
+    "plannerHeading": "Menu Planning Process",
+    "plannerSubheading": "Shortlist delicacies below or open our interactive Menu Planner directly.",
+    "steps": [
+      { "step": "1", "title": "Choose Occasion", "description": "Select your event date, guest count, and function type." },
+      { "step": "2", "title": "Mark Delicacies", "description": "Pick dishes across Chaat, Fusion Zestora, Snacks, Sweets & Drinks." },
+      { "step": "3", "title": "Send on WhatsApp", "description": "Share your shortlisted menu slip directly with our team." },
+      { "step": "4", "title": "Get Tailored Quote", "description": "Our team confirms availability and shares your custom plan." }
+    ],
+    "categories": [
+      {
+        "id": "up-nawaabi-chaat",
+        "name": "UP Ki Nawaabi Chaat Mehfil",
+        "items": [
+          {
+            "name": "Agra Ke Rambabu Ke Parathe",
+            "tag": "Agra Special",
+            "description": "Baked on a unique tawa and soaked in pure desi ghee, served with aloo ka saag, khatte kachalu & methi chutney."
+          },
+          {
+            "name": "Banarasi Palak Patta Chaat",
+            "tag": "Banaras Special",
+            "description": "Crisp besan-coated spinach leaves drizzled with chilled curd, sonth, mint chutney & house masalas."
+          },
+          {
+            "name": "Mathura Ka Pyaar Bedmi Poori",
+            "tag": "Mathura Special",
+            "description": "Traditional wheat & urad dal pooris served with piping hot aloo ka saag and methi chutney."
+          },
+          {
+            "name": "Laccha Tokri Chaat",
+            "tag": "Lucknow Special",
+            "description": "Golden-fried potato basket filled with spiced dahi, chutneys, masala aloo, sev, and pomegranate."
+          },
+          {
+            "name": "Banarasi Tamatar Ki Chaat",
+            "tag": "Banaras Special",
+            "description": "Slow-simmered pulpy tomatoes & potatoes with fried nuts, spices, and crisp namakpara."
+          },
+          {
+            "name": "Chena Dahi Rasgulla Chaat",
+            "tag": "Nawaabi Special",
+            "description": "Juicy chena balls served with rich whipped curd, sonth, and almond-pistachio laccha."
+          },
+          {
+            "name": "Gadhbad Chaat (Kanpur)",
+            "tag": "Kanpur Special",
+            "description": "A crunchy, tangy jumble of papdi, aloo, tikki, matra, chutneys, curd, and namkeen."
+          },
+          {
+            "name": "Brij Ki Mashhoor Lassi",
+            "tag": "Kullhad Special",
+            "description": "Creamy, hand-churned sweetened yogurt beverage served chilled in traditional kullhads."
+          }
+        ]
+      },
+      {
+        "id": "zestora-fusion",
+        "name": "Zestora — Fusion Chaat",
+        "items": [
+          {
+            "name": "Nitro-Freeze Fusion Dahi Bhalla Cone",
+            "tag": "Zestora Signature",
+            "description": "Spiced & creamed dahi poured with saunth, churned with liquid nitrogen into a customised waffle cone with sev & anar."
+          },
+          {
+            "name": "Progressive Waffle Tikki",
+            "tag": "Zestora Signature",
+            "description": "Fusionised waffle batter mixed with karari Indian aloo tikki, baked and topped with authentic chaat chutneys."
+          },
+          {
+            "name": "Progressive Khakhra Chaat",
+            "tag": "Zestora Signature",
+            "description": "Crispy Gujarati khakhra layered with charred exotic veggies, torch-melted mozzarella, and classic chickpea hummus dip."
+          },
+          {
+            "name": "Fusion Motichoor Laddu Chaat",
+            "tag": "Zestora Signature",
+            "description": "Hand-mashed motichoor laddu topped with nitro-frozen fusion curd chunks and mint froth."
+          },
+          {
+            "name": "Liquid Nitro-Fried Dhokhla Chaat",
+            "tag": "Zestora Signature",
+            "description": "Delicate dhokla muddled with fruits and nitrogen-frozen fusion curd, finished with sev & pomegranate."
+          }
+        ]
+      },
+      {
+        "id": "regional-indian",
+        "name": "Rajasthan, Punjab & Mumbai Streets",
+        "items": [
+          {
+            "name": "Rajwadi Dal Baati Churma",
+            "tag": "Rajasthan",
+            "description": "Flaky baked baati paired with rich ghee-soaked panchmel dal and sweet nutty churma."
+          },
+          {
+            "name": "Shaahi Malai Ghewar Live",
+            "tag": "Rajasthan",
+            "description": "Fresh honeycomb Rajasthani ghewar soaked in saffron syrup and crowned with malai rabri & dry fruits."
+          },
+          {
+            "name": "Royal Rajkachori",
+            "tag": "Rajasthan",
+            "description": "Grand crisp hollow puri stuffed with spiced potatoes, boiled moong, sweet curd, chutneys & namkeen."
+          },
+          {
+            "name": "Amritsari Tandoori Stuffed Kulcha",
+            "tag": "Punjab",
+            "description": "Crisp tandoori kulcha stuffed with spiced potatoes & herbs, served with slow-cooked Punjabi choley."
+          },
+          {
+            "name": "Mumbai Chi Bhaji with Maska Pav",
+            "tag": "Mumbai",
+            "description": "Special spiced vegetable bhaji garnished with butter and served alongside toasted maska pav."
+          },
+          {
+            "name": "Indori Bhutte Ki Kees & Poha",
+            "tag": "MP Special",
+            "description": "Grated sweet corn roasted in desi ghee with spices alongside steamed Indori poha."
+          }
+        ]
+      },
+      {
+        "id": "welcome-snacks",
+        "name": "Welcome Snacks & Starters",
+        "items": [
+          { "name": "Paneer Saucelick", "tag": "Pure Veg" },
+          { "name": "Paneer Tikka Achari", "tag": "Pure Veg" },
+          { "name": "Mushroom Stuff Tikka", "tag": "Pure Veg" },
+          { "name": "Chilly Paneer", "tag": "Pure Veg" },
+          { "name": "Haryali Tikki", "tag": "Pure Veg" },
+          { "name": "Mini Matar & Potali Samosa", "tag": "Pure Veg" },
+          { "name": "Veg. Sizzlers", "tag": "Pure Veg" },
+          { "name": "Cheese Ball & Spring Roll", "tag": "Pure Veg" }
+        ]
+      },
+      {
+        "id": "welcome-sweets",
+        "name": "Halwai Sweets & Mithai",
+        "items": [
+          { "name": "Chena Rasbhari", "tag": "Halwai Special" },
+          { "name": "Mini Gulab Jamun", "tag": "Halwai Special" },
+          { "name": "Petha Rasbhari", "tag": "Agra Special" },
+          { "name": "Mini Khoa Kesar Barfi", "tag": "Halwai Special" },
+          { "name": "Mini Pista Barfi", "tag": "Halwai Special" },
+          { "name": "Mini Kaju Roll & Kaju Barfi", "tag": "Halwai Special" }
+        ]
+      },
+      {
+        "id": "beverages-chai",
+        "name": "Juices, Shakes & Chai Pe Charcha",
+        "items": [
+          { "name": "Badam Thandai & Dahi Lassi", "tag": "Cold Beverage" },
+          { "name": "Fresh Mausami, Anar & Mix Fruit Juice", "tag": "Fresh Juice" },
+          { "name": "Pan Shake & Banana Almonds Shake", "tag": "Shake" },
+          { "name": "Ek Cup Chai Kullhad Wali (Adrak / Masala / Elaichi)", "tag": "24 Hour Counter" },
+          { "name": "Kashmiri Kahwa & Coffee Espresso", "tag": "Hot Drink" },
+          { "name": "Cream Tomato Soup & Dhania Shorba", "tag": "Hot Soup" }
+        ]
+      }
+    ]
+  },
+  "venues": {
+    "heading": "Venues & Coverage",
+    "subheading": "Indoor & outdoor catering delivered across 18+ states in India with complete mobile kitchen logistics.",
+    "featuredVenues": [],
+    "citiesServed": ["Agra", "18+ States Across India"]
+  },
+  "moments": {
+    "heading": "Captured Moments",
+    "subheading": "Real event celebrations, live counters, and wedding setups captured by our team (@jmcdelicacy).",
+    "categories": ["All", "Wedding", "Live Counters", "Corporate"],
+    "items": []
+  },
+  "corporates": {
+    "heading": "Corporate Services",
+    "intro": "End-to-end corporate catering services from food preparation, presentation, setup, and staff management — backed by HACCP (HACCP/25M03756) and ISO 9001:2015 (QMS/25M03782) certification.",
+    "relyOnHeading": "You May Rely on Us For",
+    "relyOnItems": [
+      "Board Meetings",
+      "Conferences",
+      "Company Meetings",
+      "Corporate Parties",
+      "Product Launches",
+      "Exhibitions & Fairs"
+    ],
+    "whyHeading": "Why Jaina Mohan Caterers?",
+    "whySubheading": "Trusted across 18+ states since 2002:",
+    "whyPoints": [
+      "100% Pure Vegetarian with No Onion, No Garlic & methodical Jain kitchen lines",
+      "HACCP (HACCP/25M03756) & ISO 9001:2015 (QMS/25M03782) certified processes",
+      "3 generations of traditional Halwai culinary heritage",
+      "Experienced operations managers for large & multi-day gatherings"
+    ],
+    "image": ""
+  },
+  "contact": {
+    "heading": "Free Catering Consultation",
+    "subheading": "Share your event date, city, and guest count — our team will get back to you on WhatsApp or call.",
+    "officeHours": "Mon – Sun · 10:00 AM – 8:30 PM",
+    "eventTypes": [
+      "Marriage Related Party",
+      "2-Day Multi-Function Wedding",
+      "Haldi / Mehendi / Sangeet",
+      "Corporate Seminar / Conference",
+      "Family Get-Together / Anniversary"
+    ]
+  }
+}
