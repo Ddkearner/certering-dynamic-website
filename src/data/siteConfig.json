@@ -19,6 +19,7 @@
     "instagramHandle": "@jmcdelicacy",
     "menuUrl": "https://menuslip.vercel.app/jaina-mohan-caterers",
     "menuCtaLabel": "Plan Your Menu",
+    "sheetWebhookUrl": "",
     "footerQuote": "Because we at Jaina Mohan Caterers know you don't want to regret saying 'Oh! I could have eaten a bit more...'"
   },
   "theme": {

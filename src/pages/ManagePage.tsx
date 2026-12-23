@@ -13,13 +13,32 @@ import {
   UserPlus,
   ShieldAlert,
   Palette,
+  FileSpreadsheet,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { collection, deleteDoc, doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  onSnapshot,
+  orderBy,
+  query,
+  setDoc,
+} from 'firebase/firestore';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { auth, db, googleProvider, isFirebaseConfigured } from '../lib/firebase';
 import { uploadSiteImage } from '../lib/mediaUpload';
+import {
+  GOOGLE_APPS_SCRIPT_CODE,
+  downloadLeadsCsv,
+  getLocalLeads,
+  testSheetWebhook,
+  type LeadPayload,
+} from '../lib/leadSync';
 import type { SiteConfig } from '../types/siteConfig';
 
 type TabKey =
@@ -30,6 +49,7 @@ type TabKey =
   | 'testimonials'
   | 'brand'
   | 'theme'
+  | 'sheets'
   | 'settings';
 
 const PRIMARY_ADMIN_EMAIL = 'courso.000.pe@gmail.com';
@@ -116,6 +136,9 @@ export function ManagePage() {
 
   const [newEditorEmail, setNewEditorEmail] = useState('');
   const [editorsList, setEditorsList] = useState<EditorRecord[]>([]);
+  const [leads, setLeads] = useState<LeadPayload[]>(() => getLocalLeads());
+  const [testingSheet, setTestingSheet] = useState(false);
+  const [copiedScript, setCopiedScript] = useState(false);
 
   useEffect(() => {
     setDraft(JSON.parse(JSON.stringify(config)));
@@ -183,6 +206,30 @@ export function ManagePage() {
   }, [isPrimaryAdmin]);
 
   const unlocked = isFirebaseConfigured ? Boolean(fbUser && isAuthorizedEditor) : passUnlocked;
+
+  // Subscribe to website enquiries/leads when unlocked
+  useEffect(() => {
+    if (!unlocked) return;
+    if (!db) {
+      setLeads(getLocalLeads());
+      return;
+    }
+    const q = query(collection(db, 'siteLeads'), orderBy('createdAt', 'desc'));
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const rows: LeadPayload[] = [];
+        snap.forEach((d) => {
+          rows.push({ id: d.id, ...(d.data() as Omit<LeadPayload, 'id'>) });
+        });
+        setLeads(rows);
+      },
+      () => {
+        setLeads(getLocalLeads());
+      }
+    );
+    return () => unsub();
+  }, [unlocked]);
 
   const showToast = (text: string, type: 'ok' | 'err' = 'ok') => {
     setNotice({ text, type });
@@ -413,6 +460,7 @@ export function ManagePage() {
     { key: 'testimonials', label: 'Client Reviews' },
     { key: 'brand', label: 'Brand & Contact' },
     { key: 'theme', label: 'Theme & Colors' },
+    { key: 'sheets', label: 'Google Sheet & Leads' },
     { key: 'settings', label: 'Access & JSON' },
   ];
 
@@ -1353,6 +1401,179 @@ export function ManagePage() {
               >
                 {draft.brand.menuCtaLabel}
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* GOOGLE SHEET & LEADS TAB */}
+        {tab === 'sheets' && (
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <FileSpreadsheet className="h-5 w-5 text-[#15803D]" />
+                    <h2 className="text-base font-bold text-[#111827]">
+                      Connect Google Sheet (Auto-Sync WhatsApp Enquiries)
+                    </h2>
+                  </div>
+                  <p className="text-xs text-[#6B7280]">
+                    Every Consultation or Menu Planner enquiry sent to WhatsApp will automatically append as a new row in your Google Sheet.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-[#374151]">
+                  Google Apps Script Web App URL
+                </label>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input
+                    type="url"
+                    value={draft.brand.sheetWebhookUrl || ''}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        brand: { ...draft.brand, sheetWebhookUrl: e.target.value },
+                      })
+                    }
+                    placeholder="https://script.google.com/macros/s/.../exec"
+                    className="flex-1 rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                  />
+                  <button
+                    type="button"
+                    disabled={testingSheet || !draft.brand.sheetWebhookUrl?.trim()}
+                    onClick={async () => {
+                      setTestingSheet(true);
+                      try {
+                        await testSheetWebhook(draft.brand.sheetWebhookUrl);
+                        showToast('Test row sent! Check your Google Sheet & click Save Changes.');
+                      } catch {
+                        showToast('Could not reach webhook URL.', 'err');
+                      } finally {
+                        setTestingSheet(false);
+                      }
+                    }}
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                  >
+                    {testingSheet ? 'Sending...' : 'Test Connection'}
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#6B7280]">
+                  Remember to click <strong>Save Changes</strong> above after pasting your URL.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-[#ECE7DE] bg-[#FAFAFA] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-[#111827]">
+                    2-Minute Setup (Free, No Third-Party App Needed)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(GOOGLE_APPS_SCRIPT_CODE);
+                      setCopiedScript(true);
+                      window.setTimeout(() => setCopiedScript(false), 2500);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
+                  >
+                    {copiedScript ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#15803D]" />
+                        <span>Copied Script</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy Apps Script</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <ol className="list-decimal pl-4 space-y-1 text-xs text-[#4B5563]">
+                  <li>Open your Google Sheet → click <strong>Extensions → Apps Script</strong>.</li>
+                  <li>Delete existing code, click <strong>Copy Apps Script</strong> above, paste it, and save.</li>
+                  <li>Click <strong>Deploy → New deployment → Web app</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>).</li>
+                  <li>Copy the Web App URL, paste it above, click <strong>Test Connection</strong>, and hit <strong>Save Changes</strong>.</li>
+                </ol>
+              </div>
+            </div>
+
+            {/* Enquiries Log + Excel (.csv) Download */}
+            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-base font-bold text-[#111827]">
+                    Saved Enquiries ({leads.length})
+                  </h2>
+                  <p className="text-xs text-[#6B7280]">
+                    Every WhatsApp submission is also backed up here for instant Excel export.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={leads.length === 0}
+                  onClick={() => downloadLeadsCsv(leads)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#15803D] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40 cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Excel (.csv)</span>
+                </button>
+              </div>
+
+              {leads.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-[#ECE7DE] p-6 text-center text-xs text-[#6B7280]">
+                  No enquiries submitted yet.
+                </p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[#ECE7DE] text-[#6B7280]">
+                        <th className="py-2 pr-3 font-semibold">Name</th>
+                        <th className="py-2 pr-3 font-semibold">Event Date</th>
+                        <th className="py-2 pr-3 font-semibold">City</th>
+                        <th className="py-2 pr-3 font-semibold">Guests</th>
+                        <th className="py-2 pr-3 font-semibold">Source</th>
+                        <th className="py-2 pr-3 font-semibold">Details / Dishes</th>
+                        <th className="py-2 font-semibold text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F3EFE6]">
+                      {leads.map((l, idx) => (
+                        <tr key={l.id || `${l.createdAt}-${idx}`}>
+                          <td className="py-2.5 pr-3 font-semibold text-[#111827]">{l.name}</td>
+                          <td className="py-2.5 pr-3 text-[#374151]">{l.eventDate}</td>
+                          <td className="py-2.5 pr-3 text-[#374151]">{l.city}</td>
+                          <td className="py-2.5 pr-3 text-[#374151]">{l.guests || '—'}</td>
+                          <td className="py-2.5 pr-3 text-[#6B7280]">{l.source}</td>
+                          <td className="py-2.5 pr-3 max-w-xs truncate text-[#4B5563]">
+                            {l.selectedDishes?.length
+                              ? `${l.selectedDishes.length} dishes: ${l.selectedDishes.join(', ')}`
+                              : l.notes || l.eventType}
+                          </td>
+                          <td className="py-2.5 text-right">
+                            {db && l.id && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (!db || !l.id) return;
+                                  await deleteDoc(doc(db, 'siteLeads', l.id));
+                                }}
+                                className="p-1 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                                aria-label="Delete enquiry"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         )}

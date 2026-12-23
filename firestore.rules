@@ -2,15 +2,26 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Publicly readable website configuration, writable ONLY by authorized editor emails
-    match /catererSite/{docId} {
-      allow read: if true;
-      allow write: if request.auth != null &&
+    function isAuthorizedEditor() {
+      return request.auth != null &&
         request.auth.token.email_verified == true &&
         (
           request.auth.token.email.lower() == 'courso.000.pe@gmail.com' ||
           exists(/databases/$(database)/documents/siteEditors/$(request.auth.token.email.lower()))
         );
+    }
+
+    // Publicly readable website configuration, writable ONLY by authorized editor emails
+    match /catererSite/{docId} {
+      allow read: if true;
+      allow write: if isAuthorizedEditor();
+    }
+
+    // Website leads / enquiries (public create when submitting form; only editors can read/delete)
+    match /siteLeads/{leadId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'city', 'eventDate', 'source', 'createdAt']) &&
+        request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 120;
+      allow read, delete: if isAuthorizedEditor();
     }
 
     // Editor allowlist: users can check their own doc; primary admin can list, add, and remove editors

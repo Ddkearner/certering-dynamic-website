@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { buildWhatsAppUrl } from '../data/config';
+import { submitLead } from '../lib/leadSync';
 
 export function ContactPage() {
   const { config } = useSiteConfig();
@@ -15,6 +16,20 @@ export function ContactPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    void submitLead(
+      {
+        source: 'Consultation Form',
+        name,
+        eventDate: date,
+        city,
+        eventType,
+        guests,
+        selectedDishes: [],
+        notes,
+      },
+      brand.sheetWebhookUrl
+    );
+
     const lines = [
       `Hello ${brand.name},`,
       `I would like a catering consultation:`,

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, Check, Send, RotateCcw } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { buildWhatsAppUrl } from '../data/config';
+import { submitLead } from '../lib/leadSync';
 
 export function FoodMenuPage() {
   const { config } = useSiteConfig();
@@ -46,6 +47,20 @@ export function FoodMenuPage() {
 
   const handleSendPlan = (e: FormEvent) => {
     e.preventDefault();
+    void submitLead(
+      {
+        source: 'Menu Planner',
+        name,
+        eventDate: date,
+        city,
+        eventType: 'Menu Planner Enquiry',
+        guests,
+        selectedDishes,
+        notes: '',
+      },
+      brand.sheetWebhookUrl
+    );
+
     const lines = [
       `Hello ${brand.name},`,
       `I have planned a menu enquiry from your website:`,

@@ -74,6 +74,7 @@ export interface SiteConfig {
     instagramHandle: string;
     menuUrl: string;
     menuCtaLabel: string;
+    sheetWebhookUrl: string;
     footerQuote: string;
   };
   theme: {
