@@ -3,6 +3,5 @@ dist
 .DS_Store
 .env
 *.local
-
-phase1/*.png
-phase1/*.zip
+phase1/
+phase2/
