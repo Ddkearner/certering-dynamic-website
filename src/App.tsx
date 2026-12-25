@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { SiteConfigProvider } from './context/SiteConfigContext';
 import { Navbar } from './components/Navbar';
@@ -10,7 +10,10 @@ import { VenuesPage } from './pages/VenuesPage';
 import { EventsPage } from './pages/EventsPage';
 import { CorporatesPage } from './pages/CorporatesPage';
 import { ContactPage } from './pages/ContactPage';
-import { ManagePage } from './pages/ManagePage';
+
+const ManagePage = lazy(() =>
+  import('./pages/ManagePage').then((mod) => ({ default: mod.ManagePage }))
+);
 
 function AppShell() {
   const { pathname } = useLocation();
@@ -32,7 +35,20 @@ function AppShell() {
           <Route path="/moments" element={<EventsPage />} />
           <Route path="/corporates" element={<CorporatesPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/manage" element={<ManagePage />} />
+          <Route
+            path="/manage"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex min-h-screen items-center justify-center text-sm text-[#6B7280]">
+                    Loading Site Manager...
+                  </div>
+                }
+              >
+                <ManagePage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

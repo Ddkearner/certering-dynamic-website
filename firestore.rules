@@ -7,6 +7,7 @@ service cloud.firestore {
         request.auth.token.email_verified == true &&
         (
           request.auth.token.email.lower() == 'courso.000.pe@gmail.com' ||
+          request.auth.token.email.lower() == 'jainamohancaterers12@gmail.com' ||
           exists(/databases/$(database)/documents/siteEditors/$(request.auth.token.email.lower()))
         );
     }
@@ -17,19 +18,27 @@ service cloud.firestore {
       allow write: if isAuthorizedEditor();
     }
 
-    // Website leads / enquiries (public create when submitting form; only editors can read/delete)
+    // Website leads / enquiries (public create with strict field & length validation; only editors can read/delete)
     match /siteLeads/{leadId} {
       allow create: if request.resource.data.keys().hasAll(['name', 'city', 'eventDate', 'source', 'createdAt']) &&
-        request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 120;
+        request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 120 &&
+        request.resource.data.city is string && request.resource.data.city.size() >= 1 && request.resource.data.city.size() <= 160 &&
+        request.resource.data.source in ['Consultation Form', 'Menu Planner'] &&
+        request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 64 &&
+        (!('phone' in request.resource.data) || (request.resource.data.phone is string && request.resource.data.phone.size() <= 30)) &&
+        (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 160));
       allow read, delete: if isAuthorizedEditor();
     }
 
-    // Editor allowlist: users can check their own doc; primary admin can list, add, and remove editors
+    // Editor allowlist: users can check their own doc; primary admins can list, add, and remove editors
     match /siteEditors/{email} {
       allow get: if request.auth != null && request.auth.token.email.lower() == email;
       allow list, write: if request.auth != null &&
         request.auth.token.email_verified == true &&
-        request.auth.token.email.lower() == 'courso.000.pe@gmail.com';
+        (
+          request.auth.token.email.lower() == 'courso.000.pe@gmail.com' ||
+          request.auth.token.email.lower() == 'jainamohancaterers12@gmail.com'
+        );
     }
   }
 }

@@ -12,15 +12,21 @@
     "phone": "+91 7018294946",
     "secondaryPhone": "+91 9412159349",
     "whatsappNumber": "917018294946",
-    "email": "",
-    "address": "25/17/1, Hamam Gate, Chakkipath, Chippitola, Agra, Uttar Pradesh - 282001",
+    "email": "jainamohancaterers12@gmail.com",
+    "address": "25/17/1, Hamam Gate, Chakkipath, Chippitola, Rakabganj, Bijli Ghar Road, Agra, Uttar Pradesh - 282001",
     "establishedYear": "2002",
-    "yearsCount": "22+",
+    "yearsCount": "24+",
     "instagramHandle": "@jmcdelicacy",
     "menuUrl": "https://menuslip.vercel.app/jaina-mohan-caterers",
     "menuCtaLabel": "Plan Your Menu",
     "sheetWebhookUrl": "",
-    "footerQuote": "Because we at Jaina Mohan Caterers know you don't want to regret saying 'Oh! I could have eaten a bit more...'"
+    "footerQuote": "Because we at Jaina Mohan Caterers know you don't want to regret saying 'Oh! I could have eaten a bit more...'",
+    "secondaryAddress": "Plot No. 24, 25, Khasra 472, Akbarpur, Barauli Ahir, Shamshabad Road, Agra, Uttar Pradesh - 282001",
+    "instagramUrl": "https://www.instagram.com/jmcdelicacy/",
+    "youtubeUrl": "https://www.youtube.com/@JainaMohanCaterers",
+    "fssaiNumber": "22718584000117",
+    "gstinNumber": "09ABMPJ0261F1ZT",
+    "udyamNumber": "UDYAM-UP-01-0147699"
   },
   "theme": {
     "accentColor": "#F5A623",
@@ -38,9 +44,18 @@
     "heroSubheadline": "Event catering & exclusive events since 2002 with 3 generations of Halwai heritage. 100% Pure Vegetarian with no onion, no garlic & methodical Jain preparation across 18+ states.",
     "heroImage": "",
     "heroStats": [
-      { "value": "1,589 Reviews", "label": "4.9 ★ Google Rating" },
-      { "value": "+5K Events", "label": "18+ States Served" },
-      { "value": "+1.3M Views", "label": "+8.3K YT Subscribers" }
+      {
+        "value": "1,589 Reviews",
+        "label": "4.9 ★ Google Rating"
+      },
+      {
+        "value": "+5K Events",
+        "label": "18+ States Served"
+      },
+      {
+        "value": "+1.3M Views",
+        "label": "+8.3K YT Subscribers"
+      }
     ],
     "aboutEyebrow": "About Us",
     "aboutHeadingPrefix": "Our Culinary Story:",
@@ -61,7 +76,80 @@
       "Festival Celebrations"
     ],
     "testimonialsHeading": "Our Clients Say",
-    "testimonials": []
+    "testimonials": [],
+    "heroSlides": [],
+    "milestoneRibbons": [
+      {
+        "text": "3 Generations of Halwai Heritage Since 2002 . . .",
+        "variant": "gold"
+      },
+      {
+        "text": "More than 5,000 events organised across 18+ states . . .",
+        "variant": "white"
+      },
+      {
+        "text": "4.9 ★ across 1,589 Google Reviews · +1.3M YouTube Views . . .",
+        "variant": "muted"
+      }
+    ],
+    "categoryHighlights": [
+      {
+        "countLabel": "35+",
+        "title": "Juices, Shakes & Coolers",
+        "categoryId": "juices-shakes-beverages"
+      },
+      {
+        "countLabel": "100+",
+        "title": "Halwai Sweets & Mithai",
+        "categoryId": "halwai-dryfruit-ghee-sweets"
+      },
+      {
+        "countLabel": "120+",
+        "title": "Regional & Nawaabi Chaat",
+        "categoryId": "up-nawaabi-chaat"
+      },
+      {
+        "countLabel": "16+",
+        "title": "Zestora Fusion Counters",
+        "categoryId": "zestora-fusion"
+      },
+      {
+        "countLabel": "40+",
+        "title": "The Bakery & Patisserie",
+        "categoryId": "the-bakery"
+      },
+      {
+        "countLabel": "19+",
+        "title": "Atlas Table Global Stations",
+        "categoryId": "atlas-soups-pizza-italian"
+      }
+    ],
+    "occasionCards": [
+      {
+        "title": "Marriage Related Parties",
+        "image": ""
+      },
+      {
+        "title": "Lunch & Dinner Parties",
+        "image": ""
+      },
+      {
+        "title": "Anniversary Celebrations",
+        "image": ""
+      },
+      {
+        "title": "Corporate Services",
+        "image": ""
+      },
+      {
+        "title": "Family Get-Together",
+        "image": ""
+      },
+      {
+        "title": "Festival Celebrations",
+        "image": ""
+      }
+    ]
   },
   "about": {
     "heading": "About Jaina Mohan Caterers & Halwai",
@@ -97,19 +185,47 @@
         "pdfUrl": "/docs/iso-9001-certificate.pdf"
       },
       {
-        "label": "FSSAI & Pure Veg / Jain",
-        "certNumber": "100% Vegetarian",
-        "validTill": "Active",
-        "detail": "No Onion, No Garlic & methodical Jain food kitchen lines"
+        "label": "FSSAI, Pure Veg & Udyam",
+        "certNumber": "FSSAI: 22718584000117",
+        "validTill": "Active · Udyam: UDYAM-UP-01-0147699",
+        "detail": "100% Pure Veg with No Onion / No Garlic & methodical Jain kitchen lines · GSTIN: 09ABMPJ0261F1ZT"
       }
     ],
     "teamHeading": "Our Scale & Reach",
     "teamDescription": "3 generations of Halwai craft backed by trained captains, live-counter chefs, and pan-India logistics.",
     "teamStats": [
-      { "count": "+5K", "role": "Events Served" },
-      { "count": "18+", "role": "States Covered" },
-      { "count": "4.9 ★", "role": "1,589 Google Reviews" },
-      { "count": "+1.3M", "role": "YouTube Views (+8.3K Subs)" }
+      {
+        "count": "+5K",
+        "role": "Events Served"
+      },
+      {
+        "count": "18+",
+        "role": "States Covered"
+      },
+      {
+        "count": "4.9 ★",
+        "role": "1,589 Google Reviews"
+      },
+      {
+        "count": "+1.3M",
+        "role": "YouTube Views (+8.3K Subs)"
+      }
+    ],
+    "introImage": "",
+    "teamMembers": [
+      {
+        "id": "md-aayush",
+        "name": "Aayush Jain",
+        "role": "Managing Director (JMC)",
+        "image": "",
+        "isLead": true
+      },
+      {
+        "id": "owner-sanjeev",
+        "name": "Sanjeev Kumar Jain",
+        "role": "Proprietor & Heritage Mentor",
+        "image": ""
+      }
     ]
   },
   "foodMenu": {
@@ -118,176 +234,2117 @@
     "plannerHeading": "Menu Planning Process",
     "plannerSubheading": "Shortlist delicacies below or open our interactive Menu Planner directly.",
     "steps": [
-      { "step": "1", "title": "Choose Occasion", "description": "Select your event date, guest count, and function type." },
-      { "step": "2", "title": "Mark Delicacies", "description": "Pick dishes across Chaat, Fusion Zestora, Snacks, Sweets & Drinks." },
-      { "step": "3", "title": "Send on WhatsApp", "description": "Share your shortlisted menu slip directly with our team." },
-      { "step": "4", "title": "Get Tailored Quote", "description": "Our team confirms availability and shares your custom plan." }
+      {
+        "step": "1",
+        "title": "Choose Occasion",
+        "description": "Select your event date, guest count, and function type."
+      },
+      {
+        "step": "2",
+        "title": "Mark Delicacies",
+        "description": "Pick dishes across Chaat, Fusion Zestora, Snacks, Sweets & Drinks."
+      },
+      {
+        "step": "3",
+        "title": "Send on WhatsApp",
+        "description": "Share your shortlisted menu slip directly with our team."
+      },
+      {
+        "step": "4",
+        "title": "Get Tailored Quote",
+        "description": "Our team confirms availability and shares your custom plan."
+      }
     ],
     "categories": [
+      {
+        "id": "welcome-snacks",
+        "name": "Welcome Snacks & Starters",
+        "items": [
+          {
+            "name": "Paneer Saucelick",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Chilly Paneer",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Haryali Tikki",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Veg. Chaap",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Cheese Ball",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Spring Roll",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Gold Coin",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Canopy (Canape)",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Kalmi Vada",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Mini Matar Samosa",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Potli Samosa",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Sewaiyan Potato",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Stuffed Potato",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Vermicelli Roll",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Finger Chips",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Veg. Sizzlers",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Chilly Honey Potato",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Cocktail Stick",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Salt & Pepper",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Babycorn Golden Fry",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Veg. Momos",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Mirch Chilly Paneer",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Grill Paneer (Live Stall)",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Paneer Tikka Achari",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Mushroom Tikka",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Mushroom Stuffed Tikka",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Batata Roll Cutlet",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Bread Cheese Roll",
+            "tag": "Pure Veg"
+          },
+          {
+            "name": "Khatte Meethe Aloo Sauce",
+            "tag": "Pure Veg"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "welcome-sweets",
+        "name": "Welcome Sweets (Mini Mithai)",
+        "items": [
+          {
+            "name": "Chena Rasbhari",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Gulab Jamun",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Petha Rasbhari",
+            "tag": "Agra Special"
+          },
+          {
+            "name": "Badam Ka Badam",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Pista Barfi",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Kaju Roll",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Khoa Kesar Barfi",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Kaju Barfi",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Mini Pista Bhindi",
+            "tag": "Halwai Special"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "juices-shakes-beverages",
+        "name": "Fresh Juices, Shakes & Cold Beverages",
+        "items": [
+          {
+            "name": "Fresh Mausami Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Fresh Pineapple Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Fresh Orange Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Fresh Anar (Pomegranate) Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Fresh Watermelon Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Mix Fruit Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Fresh Vegetable Juice",
+            "tag": "Fresh Juice"
+          },
+          {
+            "name": "Cheeku Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Strawberry Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Mango Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Papaya Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Banana Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Pineapple Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Pan Shake",
+            "tag": "Signature Shake"
+          },
+          {
+            "name": "Kiwi Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Narial Pani (Coconut Water)",
+            "tag": "Fresh"
+          },
+          {
+            "name": "Sharifa (Custard Apple) Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Vanilla Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Aloo Bukhara Shake (Seasonal)",
+            "tag": "Seasonal"
+          },
+          {
+            "name": "Butterscotch Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Chocolate Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Khas Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Litchi Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Guava Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Banana Almond Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Fruit Punch",
+            "tag": "Cold Beverage"
+          },
+          {
+            "name": "Rose Shake",
+            "tag": "Shake"
+          },
+          {
+            "name": "Cold Drink Variety",
+            "tag": "Cold Beverage"
+          },
+          {
+            "name": "Soda Shikanji",
+            "tag": "Cold Beverage"
+          },
+          {
+            "name": "Cold Coffee",
+            "tag": "Cold Beverage"
+          },
+          {
+            "name": "Jaljeera",
+            "tag": "Cold Beverage"
+          },
+          {
+            "name": "Badam Thandai",
+            "tag": "Royal Beverage"
+          },
+          {
+            "name": "Dahi Lassi",
+            "tag": "Cold Beverage"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "ice-cream-chuski",
+        "name": "Chuski, Roller Ice-Cream & Coolers",
+        "items": [
+          {
+            "name": "Ice-Cream Variety",
+            "tag": "Dessert"
+          },
+          {
+            "name": "Chuski",
+            "tag": "Street Classic"
+          },
+          {
+            "name": "Kala Khatta Chuski",
+            "tag": "Street Classic"
+          },
+          {
+            "name": "Chuski Malai",
+            "tag": "Street Classic"
+          },
+          {
+            "name": "Fruit Roller Ice-Cream",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Solah Maje",
+            "tag": "Specialty"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "hot-drinks-soups",
+        "name": "Soups, Shorba & Hot Beverages",
+        "items": [
+          {
+            "name": "Cream of Tomato Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Spinya (Spinach) Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Liminnitium Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Kachumber Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Green Peas Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Sweet Corn Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Vegetable Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Noodle Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Tomato Dhania Shorba",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Mushroom Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Chinese Thukpa Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Almond Soup",
+            "tag": "Hot Soup"
+          },
+          {
+            "name": "Coffee Espresso",
+            "tag": "Hot Drink"
+          },
+          {
+            "name": "Doodh Kadhai Chai",
+            "tag": "Hot Drink"
+          },
+          {
+            "name": "Lemon Tea & Green Tea",
+            "tag": "Hot Drink"
+          },
+          {
+            "name": "Kashmiri Kahwa",
+            "tag": "Hot Drink"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "daawat-e-dilli",
+        "name": "Chaat Culture — Daawat-e-Dilli",
+        "items": [
+          {
+            "name": "Lajpat Nagar Special 'Ram Ladoo'",
+            "tag": "Delhi Special",
+            "description": "Crispy moong dal fritters topped with grated radish, tangy chutneys, and a squeeze of lemon."
+          },
+          {
+            "name": "Navratan Fruit Kulia Chaat",
+            "tag": "Delhi Special",
+            "description": "Hollowed fruits filled with spicy tangy masala and pomegranate — an artistic Delhi-style chaat."
+          },
+          {
+            "name": "Purani Dilli Se Kathi Kebab with Rumali Roti",
+            "tag": "Old Delhi",
+            "description": "Soya granules curry and paneer combination served hot with soft rumali roti."
+          },
+          {
+            "name": "'Fatehchand Ki Kachori' Civil Lines Se",
+            "tag": "Delhi Special",
+            "description": "Crispy, flavorful kachoris served with spicy chole and tangy chutneys."
+          },
+          {
+            "name": "Lotan Ji Ke Choley Kulche",
+            "tag": "Delhi Special",
+            "description": "Fiery, flavorful choley served with soft kulchas — an iconic Old Delhi street classic."
+          },
+          {
+            "name": "'Bhola Shankar Kachori' Shahdara Wale",
+            "tag": "Delhi Special",
+            "description": "Crispy khasta kachori served with choley, tomato, cucumber, topped with sonth, grapes, banana & pomegranate."
+          },
+          {
+            "name": "Khasta Kachori with Aloo Bhaji",
+            "tag": "Delhi Special",
+            "description": "Flaky kachoris stuffed with spiced lentils, served with tangy masaledar aloo bhaji."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
       {
         "id": "up-nawaabi-chaat",
         "name": "UP Ki Nawaabi Chaat Mehfil",
         "items": [
           {
-            "name": "Agra Ke Rambabu Ke Parathe",
+            "name": "Agra Ki Galiyon Se Gol Gappe",
             "tag": "Agra Special",
-            "description": "Baked on a unique tawa and soaked in pure desi ghee, served with aloo ka saag, khatte kachalu & methi chutney."
+            "description": "Wheat and semolina puffs served with an assortment of flavored waters."
           },
           {
-            "name": "Banarasi Palak Patta Chaat",
-            "tag": "Banaras Special",
-            "description": "Crisp besan-coated spinach leaves drizzled with chilled curd, sonth, mint chutney & house masalas."
+            "name": "Agra Ke Rambabu Ke Parathe",
+            "tag": "Agra Special",
+            "description": "Baked on a unique tawa and soaked in desi ghee, served with aloo ka saag, khatte kachalu & methi chutney."
+          },
+          {
+            "name": "Mathura Ka Rasila Chaat Sangam",
+            "tag": "Mathura Special",
+            "description": "Signature Mathura-style chaat platter."
+          },
+          {
+            "name": "Mathura Ka Moong Dal Paneer Chilla",
+            "tag": "Mathura Special",
+            "description": "Crispy moong dal chilla with paneer stuffing, served with saunth & mint chutney."
           },
           {
             "name": "Mathura Ka Pyaar Bedmi Poori",
             "tag": "Mathura Special",
-            "description": "Traditional wheat & urad dal pooris served with piping hot aloo ka saag and methi chutney."
-          },
-          {
-            "name": "Laccha Tokri Chaat",
-            "tag": "Lucknow Special",
-            "description": "Golden-fried potato basket filled with spiced dahi, chutneys, masala aloo, sev, and pomegranate."
-          },
-          {
-            "name": "Banarasi Tamatar Ki Chaat",
-            "tag": "Banaras Special",
-            "description": "Slow-simmered pulpy tomatoes & potatoes with fried nuts, spices, and crisp namakpara."
-          },
-          {
-            "name": "Chena Dahi Rasgulla Chaat",
-            "tag": "Nawaabi Special",
-            "description": "Juicy chena balls served with rich whipped curd, sonth, and almond-pistachio laccha."
-          },
-          {
-            "name": "Gadhbad Chaat (Kanpur)",
-            "tag": "Kanpur Special",
-            "description": "A crunchy, tangy jumble of papdi, aloo, tikki, matra, chutneys, curd, and namkeen."
+            "description": "Traditional wheat & urad dal poori served with piping hot aloo ka saag & methi chutney."
           },
           {
             "name": "Brij Ki Mashhoor Lassi",
             "tag": "Kullhad Special",
-            "description": "Creamy, hand-churned sweetened yogurt beverage served chilled in traditional kullhads."
+            "description": "Creamy sweetened yogurt beverage served chilled in traditional kullhads."
+          },
+          {
+            "name": "Ghaziabad Ka Veg Moonglet",
+            "tag": "UP Special",
+            "description": "Savory moonglet flavored with bell pepper, ginger, coriander & vegetables, served with sonth & mint chutney."
           }
-        ]
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "banaras-kanpur-chaat",
+        "name": "Banaras Ke Ghaat & Kanpur Street Chaat",
+        "items": [
+          {
+            "name": "Banarasi Palak Patta Chaat",
+            "tag": "Banaras Special",
+            "description": "Spinach leaves coated in besan batter, crisp fried and drizzled with curd, chutneys & masalas."
+          },
+          {
+            "name": "Banarasi Tamatar Ki Chaat",
+            "tag": "Jain Option Available",
+            "description": "Pulpy simmered tomatoes and potatoes with fried nuts & spices, topped with crisp namakpara."
+          },
+          {
+            "name": "Banarasi Khajoor Ki Chaat",
+            "tag": "Banaras Special",
+            "description": "Dates stuffed with cashews & almonds, roasted on tawa, dipped in rich curd, sonth & bhujia."
+          },
+          {
+            "name": "Gadhbad Chaat (Kanpur)",
+            "tag": "Kanpur Special",
+            "description": "Crunchy, tangy jumble of papdi, aloo, tikki, matra, chutneys, dahi and namkeen."
+          },
+          {
+            "name": "Kanpuri Dhaniya Aloo",
+            "tag": "Kanpur Special",
+            "description": "Spicy mashed potatoes tossed with fresh coriander, lemon juice and green chillies."
+          },
+          {
+            "name": "Dal Muradabadi with Biscuiti Roti",
+            "tag": "UP Special",
+            "description": "Yellow moong dal cooked with turmeric, salt and butter, served with crisp biscuiti roti."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "lucknow-nawabi-chaat",
+        "name": "Nawabi Zaayka-e-Lucknow",
+        "items": [
+          {
+            "name": "Matar Ki Tikki",
+            "tag": "Lucknow Special",
+            "description": "Crispy green peas patty served with sonth, mint chutney, motia masala, laccha & pomegranate."
+          },
+          {
+            "name": "Laccha Tokri Chaat",
+            "tag": "Lucknow Special",
+            "description": "Golden-fried potato basket filled with dahi, chutneys, masala aloo, sev and pomegranate."
+          },
+          {
+            "name": "English Tawa Dry Fruit Chaat",
+            "tag": "Signature",
+            "description": "Bell pepper, broccoli, sweet corn, mushroom, babycorn, carrot, peas, almonds, cashews, raisins & makhana roasted on tawa."
+          },
+          {
+            "name": "Thandi Dahi Makhana Chaat",
+            "tag": "Fasting / Pure Veg",
+            "description": "Roasted makhana with apple, grapes, pineapple, pomegranate, cashews, almonds & raisins in rich curd."
+          },
+          {
+            "name": "Gujiya Papri Chaat",
+            "tag": "Lucknow Special",
+            "description": "Soft dry-fruit stuffed dumplings paired with crispy papri, rich curd & toppings."
+          },
+          {
+            "name": "Chena Dahi Rasgulla Chaat",
+            "tag": "Nawabi Special",
+            "description": "Juicy chena balls served with rich whipped curd, sonth & badam-pista laccha."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "mumbai-masala-junction",
+        "name": "Mumbai Masala Junction",
+        "items": [
+          {
+            "name": "Bombay Pani Puri",
+            "tag": "Mumbai Street",
+            "description": "Puffed puris stuffed with ragda, boiled potatoes and sweet-spicy water."
+          },
+          {
+            "name": "Dahi Puri",
+            "tag": "Mumbai Street",
+            "description": "Semolina balls filled with chilled yogurt, tangy chutneys and spices."
+          },
+          {
+            "name": "Mini Vada Pav on Tawa",
+            "tag": "Jain Option Available",
+            "description": "Pillowy pav stuffed with golden fried batata vada, tamarind & coriander chutneys and spiced masala."
+          },
+          {
+            "name": "Mumbai Chi Bhaji with Maska Pav",
+            "tag": "Mumbai Street",
+            "description": "Special thick vegetable bhaji garnished with butter, served with toasted maska pav."
+          },
+          {
+            "name": "Sev Puri",
+            "tag": "Jain Option Available",
+            "description": "Crisp puris topped with spiced potato-tomato mix, chutneys and fine sev."
+          },
+          {
+            "name": "Bombay Ragda Pattice",
+            "tag": "Mumbai Street",
+            "description": "Crispy potato patties served with white pea curry and sweet, spicy & tangy chutneys."
+          },
+          {
+            "name": "Bombay Bhel Puri",
+            "tag": "Jain Option Available",
+            "description": "Puffed rice and crushed crunchy puri tossed with coriander and tamarind chutneys."
+          },
+          {
+            "name": "Bun Samosa Chaat",
+            "tag": "Mumbai Street",
+            "description": "Spiced potato-pea samosa tucked inside warm buttered buns."
+          },
+          {
+            "name": "Bun Maska Pav",
+            "tag": "Irani Cafe Classic",
+            "description": "Soft pav buns slathered generously with creamy white butter."
+          },
+          {
+            "name": "Tawa Pulao",
+            "tag": "Mumbai Street",
+            "description": "Rice and mixed vegetables sautéed on tawa with pav bhaji masala and herbs."
+          },
+          {
+            "name": "Bombay Sandwich",
+            "tag": "Mumbai Street",
+            "description": "Layered fresh vegetables, green chutney and sandwich masala between toasted bread slices."
+          },
+          {
+            "name": "Misal Pav",
+            "tag": "Jain Option Available",
+            "description": "Maharashtrian sprouts curry topped with crunchy farsan and served with soft pav."
+          },
+          {
+            "name": "Ragda Samosa Chaat",
+            "tag": "Jain Option Available",
+            "description": "Crushed crispy samosa topped with hot tangy ragda, chutneys and sev."
+          },
+          {
+            "name": "Chinese Bhel",
+            "tag": "Indo-Chinese",
+            "description": "Crispy fried noodles tossed in tangy sauces, spices and chopped vegetables."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "rangilo-rajasthan",
+        "name": "Rangilo Rajasthan Ka Zaykaa",
+        "items": [
+          {
+            "name": "Kesariya Rajbhog Bhalla",
+            "tag": "Rajasthan Royal",
+            "description": "Dry-fruit and paneer stuffed bhalla served with rich curd, sonth & badam-pista laccha."
+          },
+          {
+            "name": "Jodhpuri Mirchiwada",
+            "tag": "Jodhpur Special",
+            "description": "Stuffed green chilli fritter with potato-cauliflower filling, served hot with mint & tamarind chutney."
+          },
+          {
+            "name": "Jodhpuri Kanjiwada",
+            "tag": "Marwari Classic",
+            "description": "Moong dal vadas steeped in tangy mustard-flavored probiotic kanji."
+          },
+          {
+            "name": "Royal Rajkachori",
+            "tag": "Rajasthan Royal",
+            "description": "Grand crisp hollow puri stuffed with spiced potatoes, boiled moong, chutneys, sweet curd & namkeen."
+          },
+          {
+            "name": "Dal Moth Kachori",
+            "tag": "Jain Option Available",
+            "description": "Crisp kachori paired with tangy moth dal curry, rice, green chutney and spicy masala."
+          },
+          {
+            "name": "Rajasthani Kadhi Kachori Chaat",
+            "tag": "Rajasthan Special",
+            "description": "Beaten curd and spiced kadhi over kachori with chutneys, coriander & pomegranate."
+          },
+          {
+            "name": "Pyaaz Kachori (Standard Veg / Jain Alt)",
+            "tag": "Jain Option Available",
+            "description": "Flaky deep-fried Rajasthani kachori with spiced filling, served with tangy chutneys."
+          },
+          {
+            "name": "Kadhi Samosa Chaat",
+            "tag": "Rajasthan Special",
+            "description": "Crispy samosas dunked in spiced Rajasthani kadhi, topped with sweet chutney & crunchy sev."
+          },
+          {
+            "name": "Papad Chaat",
+            "tag": "Jain Option Available",
+            "description": "Roasted or fried papad topped with tangy chutneys, diced tomatoes, spices & sev."
+          },
+          {
+            "name": "Chana Jor Garam",
+            "tag": "Jain Option Available",
+            "description": "Flattened spiced black gram crisps tossed with tomatoes, green chillies, lemon & masala."
+          },
+          {
+            "name": "Rajwadi Dal Baati Churma",
+            "tag": "Rajasthan Royal",
+            "description": "Flaky baked baati paired with ghee-soaked panchmel dal and sweet nutty churma."
+          },
+          {
+            "name": "Shaahi Malai Ghewar Live",
+            "tag": "Live Counter",
+            "description": "Fresh honeycomb Rajasthani ghewar soaked in saffron syrup and crowned with malai rabri & dry fruits."
+          },
+          {
+            "name": "Jodhpuri Makhaniya Lassi",
+            "tag": "Jodhpur Special",
+            "description": "Creamy yogurt lassi topped with white butter (makhan), saffron, cardamom and dry fruits."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "pind-da-swaad-punjab",
+        "name": "Pind Da Swaad (Punjab) & Bachpan Cart",
+        "items": [
+          {
+            "name": "Choley Bhature",
+            "tag": "Jain Option Available",
+            "description": "Fluffy golden bhature served with slow-cooked Punjabi choley, pickle & masaledar aloo."
+          },
+          {
+            "name": "Amritsari Tandoori Stuffed Kulcha with Choley",
+            "tag": "Punjab Special",
+            "description": "Crisp leavened tandoori kulcha stuffed with spiced potatoes, served with choley & chutneys."
+          },
+          {
+            "name": "Amritsari Bhurji Magic with Maska Bread",
+            "tag": "Punjab Special",
+            "description": "Spiced crumbled paneer bhurji cooked with herbs, served with crisp buttered bread."
+          },
+          {
+            "name": "Pind Wali Paneer Tikki",
+            "tag": "Punjab Special",
+            "description": "Shallow-fried golden paneer & potato tikkis served with tangy chutneys."
+          },
+          {
+            "name": "Ambala Gol Gappe",
+            "tag": "Punjab Special",
+            "description": "Wheat and semolina puffs served with Ambala-style flavored waters."
+          },
+          {
+            "name": "Nutri Kulcha",
+            "tag": "Punjab Special",
+            "description": "Spiced soya nutri filling served with freshly baked soft kulchas."
+          },
+          {
+            "name": "Rajma Tikki",
+            "tag": "Jain Option Available",
+            "description": "Spiced red kidney bean patties pan-seared crisp, served with mint chutney."
+          },
+          {
+            "name": "Bheega Kulcha",
+            "tag": "Jain Option Available",
+            "description": "Soft Amritsari kulchas soaked in spicy Punjabi choley, green chutney & lemon juice."
+          },
+          {
+            "name": "Bachpan Ki Masaledaar Yaadein (Amritsari Aam Papad Cart)",
+            "tag": "Nostalgia Cart",
+            "description": "Sun-dried spiced mango papad, anardana goli, dry kiwi & pineapple rings, tamarind balls, khatti meethi goli, sweet saunf & churans."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "kolkata-e-khaas",
+        "name": "Kolkata-e-Khaas",
+        "items": [
+          {
+            "name": "Kolkata Puchka",
+            "tag": "Kolkata Special",
+            "description": "Crisp wheat puffs served with pudina & imli paani and spiced potato stuffing."
+          },
+          {
+            "name": "Desi Ghugni Tadka Chaat",
+            "tag": "Jain Option Available",
+            "description": "Spiced yellow peas topped with chillies, tamarind chutney and fresh coriander."
+          },
+          {
+            "name": "Rasgulla Chaat",
+            "tag": "Kolkata Special",
+            "description": "Soft rasgullas served with rich curd, sonth & badam-pista laccha."
+          },
+          {
+            "name": "Jhal Muri Express",
+            "tag": "Kolkata Special",
+            "description": "Puffed rice tossed with mustard oil, veggies, spices & roasted peanuts."
+          },
+          {
+            "name": "Sprouts Moth Masala Chaat",
+            "tag": "Healthy Chaat",
+            "description": "Sprouted moth beans tossed with tangy spices, tomatoes, lemon and green chutney."
+          },
+          {
+            "name": "Churmur Masala Chaat",
+            "tag": "Kolkata Special",
+            "description": "Crushed golgappa puris, mashed potatoes, tamarind chutney and Kolkata spice mix."
+          },
+          {
+            "name": "Kolkata Club Kachori",
+            "tag": "Kolkata Classic",
+            "description": "Mini moong dal kachoris served piping hot with spicy aloo sabzi."
+          },
+          {
+            "name": "Kolkata Victoria Vada",
+            "tag": "Kolkata Special",
+            "description": "Crisp deep-fried moong dal fritters served hot with tangy chutney."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "gujarat-no-swaad",
+        "name": "Gujarat No Swaad",
+        "items": [
+          {
+            "name": "Masala Dabeli",
+            "tag": "Gujarat Special",
+            "description": "Spiced dabeli potato filling in toasted bun topped with pomegranate & roasted peanuts."
+          },
+          {
+            "name": "Tangy Dhokla Chaat",
+            "tag": "Gujarat Special",
+            "description": "Soft fluffy dhoklas tossed with sweet & green chutneys, crunchy sev & pomegranate."
+          },
+          {
+            "name": "Gujarati Khakhra Chaat",
+            "tag": "Jain Option Available",
+            "description": "Crisp khakhra pieces topped with tangy chutneys, tomatoes, sev & aromatic spices."
+          },
+          {
+            "name": "Jalebi Fafda",
+            "tag": "Gujarat Classic",
+            "description": "Crunchy fafda served with hot syrupy jalebi and spicy raw papaya sambharo."
+          },
+          {
+            "name": "Gujarati Thali Counter",
+            "tag": "Gujarat Special",
+            "description": "Wholesome platter of Gujarati kadhi, fafda, khaman dhokla, jalebi, green chillies & khamani sev."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "mp-shaahi-zaika",
+        "name": "MP Ka Shaahi Zaika",
+        "items": [
+          {
+            "name": "Indori Bhutte Ki Kees",
+            "tag": "Indore Special",
+            "description": "Grated sweet corn roasted in pure desi ghee with mild spices."
+          },
+          {
+            "name": "Indori Poha",
+            "tag": "Indore Special",
+            "description": "Steamed flattened rice topped with ratlami sev, pomegranate & jeeravan."
+          },
+          {
+            "name": "Water Chestnut (Singhara) Chaat",
+            "tag": "Jain Option Available",
+            "description": "Water chestnuts tossed with tomatoes, green chillies, coriander, lemon & chaat masala."
+          },
+          {
+            "name": "Garadu Chaat (Winter Special)",
+            "tag": "Winter Special",
+            "description": "Crisp fried yam chunks tossed with lemon, chaat masala & Indori spice mix."
+          },
+          {
+            "name": "Indori Khopra Patties",
+            "tag": "Indore Special",
+            "description": "Crisp potato patties stuffed with spiced coconut filling."
+          },
+          {
+            "name": "Chuara Chatni Chaat",
+            "tag": "MP Special",
+            "description": "Sun-dried dates served with a variety of tangy house chutneys."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "eat-hatke-fusion",
+        "name": "Eat Hatke (Modern Indian Fusion)",
+        "items": [
+          {
+            "name": "Indo-Mexican Nachos Corn Chaat",
+            "tag": "Jain Option Available",
+            "description": "Crispy nachos layered with spiced sweetcorn, tomatoes, chillies, tangy chutneys & cheese blend."
+          },
+          {
+            "name": "Lotus Stem Jhalmuri",
+            "tag": "Jain Option Available",
+            "description": "Crisp fried lotus stem tossed with peanuts, tomato, lemon juice & sweet chilli vinaigrette."
+          },
+          {
+            "name": "Mexican Rajma Tacos",
+            "tag": "Fusion",
+            "description": "Crispy taco shell filled with Indian-spiced rajma, fresh salsa, cheese & mint chutney."
+          },
+          {
+            "name": "Beetroot Paneer Tikki",
+            "tag": "Healthy Fusion",
+            "description": "Pan-seared beetroot & paneer patties with vibrant spices."
+          },
+          {
+            "name": "Avocado Sev Puri",
+            "tag": "Jain Option Available",
+            "description": "Classic sev puri elevated with smashed avocado, tangy chutneys & crisp sev."
+          },
+          {
+            "name": "Waffle Papdi Chaat",
+            "tag": "Fusion",
+            "description": "Waffle-shaped crisp papdi topped with spiced yogurt, chutneys, potatoes & crunchy sev."
+          },
+          {
+            "name": "Russian Fruit Cream",
+            "tag": "Chilled Dessert",
+            "description": "Whipped cream blended with seasonal fruits, nuts and a hint of vanilla."
+          },
+          {
+            "name": "Mini Idli Chaat",
+            "tag": "Jain Option Available",
+            "description": "Pan-fried crisp mini idlis in sesame tadka topped with curd, chutney & sev."
+          },
+          {
+            "name": "Nimbooz Achari Paneer Quesadilla with Beetroot Raita",
+            "tag": "Fusion",
+            "description": "Grilled tortillas filled with achari paneer, lemon drizzle & melted cheese."
+          },
+          {
+            "name": "Mediterranean Trio",
+            "tag": "Global Fusion",
+            "description": "Crispy chickpea falafels served with creamy hummus and warm fluffy pita bread."
+          },
+          {
+            "name": "Cheese Corn Chaat",
+            "tag": "Fusion",
+            "description": "Juicy sweetcorn tossed in tangy spices, melted cheese, herbs & crispy papdi."
+          },
+          {
+            "name": "Thai Raw Papaya Chaat",
+            "tag": "Fusion",
+            "description": "Shredded raw papaya tossed with Thai herbs, roasted peanuts, lime juice & Indian spices."
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "chai-pe-charcha-maggi",
+        "name": "Chai Pe Charcha (24-Hr), Maggi Bar & Namkeen",
+        "items": [
+          {
+            "name": "Ek Cup Chai Kullhad Wali (Adrak / Masala / Elaichi)",
+            "tag": "24 Hour Counter"
+          },
+          {
+            "name": "Green Tea",
+            "tag": "24 Hour Counter"
+          },
+          {
+            "name": "Hot Coffee",
+            "tag": "24 Hour Counter"
+          },
+          {
+            "name": "Plain Maggi",
+            "tag": "Maggi Bar"
+          },
+          {
+            "name": "Veg Loaded Maggi",
+            "tag": "Maggi Bar"
+          },
+          {
+            "name": "Ohh Sooo Cheesy Maggi",
+            "tag": "Maggi Bar"
+          },
+          {
+            "name": "Peri Peri Maggi",
+            "tag": "Maggi Bar"
+          },
+          {
+            "name": "Ajwaini Mathri",
+            "tag": "Namkeen"
+          },
+          {
+            "name": "Crispy Papri",
+            "tag": "Namkeen"
+          },
+          {
+            "name": "Almora Laal Aloo Bhujia",
+            "tag": "Namkeen"
+          },
+          {
+            "name": "Sampoorn Bharat Mishran Navratan Namkeen",
+            "tag": "Namkeen"
+          },
+          {
+            "name": "Bikaneri Bhujia",
+            "tag": "Namkeen"
+          },
+          {
+            "name": "Masala Moongfali",
+            "tag": "Namkeen"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "cookies-munchies",
+        "name": "Cookies & Munchies Counter",
+        "items": [
+          {
+            "name": "Choco Chip Cookies",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Choco Nut Cookies",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Fruit & Nut Cookies",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Butter Cookies",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Ajwain Puffs",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Rusk",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Bun Maska Pav (Fresh Cream & White Butter)",
+            "tag": "Cafe Classic"
+          },
+          {
+            "name": "Coleslaw Sandwich",
+            "tag": "Cafe Classic",
+            "description": "Creamy shredded cabbage & carrot coleslaw spread on fresh bread."
+          },
+          {
+            "name": "Beetroot Chips",
+            "tag": "Healthy Snack"
+          },
+          {
+            "name": "Corn Chips",
+            "tag": "Healthy Snack"
+          },
+          {
+            "name": "Spinach Chips",
+            "tag": "Healthy Snack"
+          },
+          {
+            "name": "Peri Peri Makhana",
+            "tag": "Healthy Snack"
+          },
+          {
+            "name": "Pudina Makhana",
+            "tag": "Healthy Snack"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
       },
       {
         "id": "zestora-fusion",
-        "name": "Zestora — Fusion Chaat",
+        "name": "Zestora — Molecular & Progressive Fusion Chaat",
         "items": [
           {
             "name": "Nitro-Freeze Fusion Dahi Bhalla Cone",
             "tag": "Zestora Signature",
-            "description": "Spiced & creamed dahi poured with saunth, churned with liquid nitrogen into a customised waffle cone with sev & anar."
+            "description": "Spiced & creamed dahi poured with saunth, churned with liquid nitrogen into a customized waffle cone with sev & pomegranate."
           },
           {
             "name": "Progressive Waffle Tikki",
             "tag": "Zestora Signature",
-            "description": "Fusionised waffle batter mixed with karari Indian aloo tikki, baked and topped with authentic chaat chutneys."
+            "description": "Fusion waffle batter mixed with crisp Indian aloo tikki, baked and topped with authentic chaat toppings."
           },
           {
             "name": "Progressive Khakhra Chaat",
             "tag": "Zestora Signature",
-            "description": "Crispy Gujarati khakhra layered with charred exotic veggies, torch-melted mozzarella, and classic chickpea hummus dip."
+            "description": "Crispy Gujarati khakhra stuffed with tandoori-style muddled veggies, live torch-melted mozzarella & classic chickpea hummus dip."
           },
           {
             "name": "Fusion Motichoor Laddu Chaat",
             "tag": "Zestora Signature",
-            "description": "Hand-mashed motichoor laddu topped with nitro-frozen fusion curd chunks and mint froth."
+            "description": "Hand-mashed motichoor laddu topped with nitro-frozen fusion curd chunks, smoky effect & mint sauce froth."
           },
           {
-            "name": "Liquid Nitro-Fried Dhokhla Chaat",
+            "name": "Liquid Nitro-Fried Dhokla Chaat",
             "tag": "Zestora Signature",
-            "description": "Delicate dhokla muddled with fruits and nitrogen-frozen fusion curd, finished with sev & pomegranate."
+            "description": "Delicate dhokla muddled with fruits and nitrogen-frozen fusion curd, garnished with sev & pomegranate."
+          },
+          {
+            "name": "Fusion Italian Cone Pizza Chaat",
+            "tag": "Zestora Signature",
+            "description": "On-the-go mini cones filled with exotic veggies, melting mozzarella & cheddar cheese, topped with pesto sauce."
+          },
+          {
+            "name": "Fusion Nachos Chaat",
+            "tag": "Zestora Signature",
+            "description": "Crunchy nachos topped with baked tomato, jalapenos, olives, babycorn, mushroom & bell peppers, served with cheesy dip."
+          },
+          {
+            "name": "Progressive Pizza Golgappa Chaat",
+            "tag": "Zestora Signature",
+            "description": "Crisp golgappas stuffed with mozzarella, cheddar, jalapeno, olives, mushrooms, bell peppers, basil & oregano."
+          },
+          {
+            "name": "Fusion Quinoa & Avocado Chaat in Live Baked Cone",
+            "tag": "Zestora Signature",
+            "description": "Sautéed spiced quinoa with zucchini, bell peppers, mango salsa & avocado chunks in a live-baked waffle cone."
+          },
+          {
+            "name": "Fusion Ghewar Chaat",
+            "tag": "Zestora Signature",
+            "description": "Traditional ghewar topped with fusion curd, mint sauce, saunth, sev, cilantro & pomegranate."
+          },
+          {
+            "name": "Fusion Aloo Jalebi Chaat",
+            "tag": "Zestora Signature",
+            "description": "Baked mashed potato jalebi crisp-fried and dunked into fusion curd, saunth, mint sauce, sev & chana jor."
+          },
+          {
+            "name": "Nitro-Fried Palak Patta Chaat",
+            "tag": "Zestora Signature",
+            "description": "Crisp fried spinach leaves dunked in liquid nitrogen, delicately crushed and topped with smoky frozen curd, mint & gur saunth."
+          },
+          {
+            "name": "Progressive Khasta Tart & Edamame Beans Chaat",
+            "tag": "Zestora Signature",
+            "description": "Handmade khasta tarts layered with pineapple salsa & edamame beans, garnished with microgreens & edible flowers."
+          },
+          {
+            "name": "Progressive Italian Tacos Chaat",
+            "tag": "Zestora Signature",
+            "description": "Live heated taco shells with tandoori mayo, exotic veggies, torch-grilled cottage cheese & microgreens."
+          },
+          {
+            "name": "Burrata Cheese Papdi Fusion Chaat",
+            "tag": "Zestora Signature",
+            "description": "Crisp fenugreek papdi topped with creamy burrata cheese, avocado mousse, avocado slices, microgreens & edible flowers."
+          },
+          {
+            "name": "Multigrains Healthy Diet Grilled Chaat",
+            "tag": "Zestora Signature",
+            "description": "Muesli, corn flakes & chocos churned with flavored yogurts, garnished with flax seeds, sprouts & microgreens."
           }
-        ]
+        ],
+        "pillar": "Zestora Fusion"
       },
       {
-        "id": "regional-indian",
-        "name": "Rajasthan, Punjab & Mumbai Streets",
+        "id": "salads-pasta",
+        "name": "Salads & Cold Pasta Bar",
         "items": [
           {
-            "name": "Rajwadi Dal Baati Churma",
-            "tag": "Rajasthan",
-            "description": "Flaky baked baati paired with rich ghee-soaked panchmel dal and sweet nutty churma."
+            "name": "Spanish Rose Pasta Salad",
+            "tag": "Salad Bar"
           },
           {
-            "name": "Shaahi Malai Ghewar Live",
-            "tag": "Rajasthan",
-            "description": "Fresh honeycomb Rajasthani ghewar soaked in saffron syrup and crowned with malai rabri & dry fruits."
+            "name": "Red Sauce Pasta Salad",
+            "tag": "Salad Bar"
           },
           {
-            "name": "Royal Rajkachori",
-            "tag": "Rajasthan",
-            "description": "Grand crisp hollow puri stuffed with spiced potatoes, boiled moong, sweet curd, chutneys & namkeen."
+            "name": "Cream Butter Sauce Pasta Salad",
+            "tag": "Salad Bar"
           },
           {
-            "name": "Amritsari Tandoori Stuffed Kulcha",
-            "tag": "Punjab",
-            "description": "Crisp tandoori kulcha stuffed with spiced potatoes & herbs, served with slow-cooked Punjabi choley."
+            "name": "Veggie Pasta Salad",
+            "tag": "Salad Bar"
           },
           {
-            "name": "Mumbai Chi Bhaji with Maska Pav",
-            "tag": "Mumbai",
-            "description": "Special spiced vegetable bhaji garnished with butter and served alongside toasted maska pav."
+            "name": "Chinese Pineapple Pasta",
+            "tag": "Salad Bar"
           },
           {
-            "name": "Indori Bhutte Ki Kees & Poha",
-            "tag": "MP Special",
-            "description": "Grated sweet corn roasted in desi ghee with spices alongside steamed Indori poha."
+            "name": "Russian Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Fresh Fruit Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Bikaneri Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Ankurit Lobia Salad",
+            "tag": "Sprouts"
+          },
+          {
+            "name": "Ankurit Hara Chana Salad",
+            "tag": "Sprouts"
+          },
+          {
+            "name": "Ankurit Moth Salad",
+            "tag": "Sprouts"
+          },
+          {
+            "name": "Ankurit Moong Dahi Salad",
+            "tag": "Sprouts"
+          },
+          {
+            "name": "Pineapple Potato Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Green Peas Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Chatpata Kheera Matar Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Cabbage Capsicum Mixed Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Green Kachumber Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Cabbage Carrot Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Fruit Cream Salad",
+            "tag": "Salad Bar"
+          },
+          {
+            "name": "Babycorn, Sweet Corn & Broccoli Salad",
+            "tag": "Salad Bar"
           }
-        ]
+        ],
+        "pillar": "Indian Heritage & Halwai"
       },
       {
-        "id": "welcome-snacks",
-        "name": "Welcome Snacks & Starters",
+        "id": "main-course-paneer-kofta",
+        "name": "Main Course — Paneer & Kofta Specials",
         "items": [
-          { "name": "Paneer Saucelick", "tag": "Pure Veg" },
-          { "name": "Paneer Tikka Achari", "tag": "Pure Veg" },
-          { "name": "Mushroom Stuff Tikka", "tag": "Pure Veg" },
-          { "name": "Chilly Paneer", "tag": "Pure Veg" },
-          { "name": "Haryali Tikki", "tag": "Pure Veg" },
-          { "name": "Mini Matar & Potali Samosa", "tag": "Pure Veg" },
-          { "name": "Veg. Sizzlers", "tag": "Pure Veg" },
-          { "name": "Cheese Ball & Spring Roll", "tag": "Pure Veg" }
-        ]
+          {
+            "name": "Paneer Ki Bahar",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Paneer Butter Masala",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Paneer Pasanda",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Paneer Kadhai",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Jain Paneer Special",
+            "tag": "Jain Special"
+          },
+          {
+            "name": "Shahi Mumtaz Paneer",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Coin Paneer",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Masala Stuffed Litchi",
+            "tag": "Specialty"
+          },
+          {
+            "name": "Paneer Methi Malai",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Paneer Mughlai",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Palak Paneer",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Shahi Paneer",
+            "tag": "Paneer"
+          },
+          {
+            "name": "Malai Kofta",
+            "tag": "Kofta"
+          },
+          {
+            "name": "Sanjh Savera Kofta",
+            "tag": "Kofta"
+          },
+          {
+            "name": "Narangi Kofta",
+            "tag": "Kofta"
+          },
+          {
+            "name": "Nargis Kofta",
+            "tag": "Kofta"
+          },
+          {
+            "name": "Palak Kofta",
+            "tag": "Kofta"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
       },
       {
-        "id": "welcome-sweets",
-        "name": "Halwai Sweets & Mithai",
+        "id": "main-course-vegetables-dal",
+        "name": "Main Course — Seasonal Veg, Dal & Jhol",
         "items": [
-          { "name": "Chena Rasbhari", "tag": "Halwai Special" },
-          { "name": "Mini Gulab Jamun", "tag": "Halwai Special" },
-          { "name": "Petha Rasbhari", "tag": "Agra Special" },
-          { "name": "Mini Khoa Kesar Barfi", "tag": "Halwai Special" },
-          { "name": "Mini Pista Barfi", "tag": "Halwai Special" },
-          { "name": "Mini Kaju Roll & Kaju Barfi", "tag": "Halwai Special" }
-        ]
+          {
+            "name": "Stuffed Tinda",
+            "tag": "Veg"
+          },
+          {
+            "name": "Tinda Katema",
+            "tag": "Veg"
+          },
+          {
+            "name": "Tinda Kaju Masala",
+            "tag": "Veg"
+          },
+          {
+            "name": "Gobhi Masala",
+            "tag": "Veg"
+          },
+          {
+            "name": "Aloo Gobhi",
+            "tag": "Veg"
+          },
+          {
+            "name": "Gobhi Matar",
+            "tag": "Veg"
+          },
+          {
+            "name": "Gobhi Kashmiri",
+            "tag": "Veg"
+          },
+          {
+            "name": "Gobhi Kadhai",
+            "tag": "Veg"
+          },
+          {
+            "name": "Navratan Mix",
+            "tag": "Hariyali"
+          },
+          {
+            "name": "Navratan Curry",
+            "tag": "Hariyali"
+          },
+          {
+            "name": "Annakoot",
+            "tag": "Traditional"
+          },
+          {
+            "name": "Babycorn Sabji",
+            "tag": "Veg"
+          },
+          {
+            "name": "Chena Rasbhari Sabji",
+            "tag": "Halwai Special"
+          },
+          {
+            "name": "Kashmiri Dum Aloo",
+            "tag": "Aloo"
+          },
+          {
+            "name": "Aloo Dum",
+            "tag": "Aloo"
+          },
+          {
+            "name": "Stuffed Aloo",
+            "tag": "Aloo"
+          },
+          {
+            "name": "Dal Makhani",
+            "tag": "Dal"
+          },
+          {
+            "name": "Dal Bukhara",
+            "tag": "Dal"
+          },
+          {
+            "name": "Dal Urad Chana",
+            "tag": "Dal"
+          },
+          {
+            "name": "Dal Arhar",
+            "tag": "Dal"
+          },
+          {
+            "name": "Aloo Lipatma",
+            "tag": "Traditional"
+          },
+          {
+            "name": "Matar Methi Malai",
+            "tag": "Matar"
+          },
+          {
+            "name": "Matar Masala",
+            "tag": "Matar"
+          },
+          {
+            "name": "Matar Khoa",
+            "tag": "Matar"
+          },
+          {
+            "name": "Matar Sukhe",
+            "tag": "Matar"
+          },
+          {
+            "name": "Matar Mushroom",
+            "tag": "Matar"
+          },
+          {
+            "name": "Mushroom Masala",
+            "tag": "Veg"
+          },
+          {
+            "name": "Arbi Makhana Jhol",
+            "tag": "Jhol"
+          },
+          {
+            "name": "Chilgoza Jhol",
+            "tag": "Jhol"
+          },
+          {
+            "name": "Matar Paneer Jhol",
+            "tag": "Jhol"
+          },
+          {
+            "name": "Chhena Goli Jhol",
+            "tag": "Jhol"
+          },
+          {
+            "name": "Dal Dry Urad",
+            "tag": "Dal"
+          },
+          {
+            "name": "Dal Panchmel",
+            "tag": "Dal"
+          },
+          {
+            "name": "Rajma",
+            "tag": "Dal"
+          },
+          {
+            "name": "Chhole & Pindi Chana",
+            "tag": "Dal"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
       },
       {
-        "id": "beverages-chai",
-        "name": "Juices, Shakes & Chai Pe Charcha",
+        "id": "desi-rasoi-paratha-rice",
+        "name": "Desi Rasoi, Health Counter, Paranthas & Rice",
         "items": [
-          { "name": "Badam Thandai & Dahi Lassi", "tag": "Cold Beverage" },
-          { "name": "Fresh Mausami, Anar & Mix Fruit Juice", "tag": "Fresh Juice" },
-          { "name": "Pan Shake & Banana Almonds Shake", "tag": "Shake" },
-          { "name": "Ek Cup Chai Kullhad Wali (Adrak / Masala / Elaichi)", "tag": "24 Hour Counter" },
-          { "name": "Kashmiri Kahwa & Coffee Espresso", "tag": "Hot Drink" },
-          { "name": "Cream Tomato Soup & Dhania Shorba", "tag": "Hot Soup" }
-        ]
+          {
+            "name": "Desi Dal Tadka (Arhar / Urad Chana)",
+            "tag": "Desi Rasoi"
+          },
+          {
+            "name": "Sada & Missi Roti with Kadhi Pakori & Steam Rice",
+            "tag": "Desi Rasoi"
+          },
+          {
+            "name": "Sem Aloo (Seasonal)",
+            "tag": "Seasonal"
+          },
+          {
+            "name": "American Corn with Tomato & Capsicum",
+            "tag": "Health Counter"
+          },
+          {
+            "name": "Palak Corn",
+            "tag": "Health Counter"
+          },
+          {
+            "name": "Corn with Rice",
+            "tag": "Health Counter"
+          },
+          {
+            "name": "Aloo Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Muli Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Matar Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Paneer Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Dal Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Mewa Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Fruit Parantha",
+            "tag": "Parantha"
+          },
+          {
+            "name": "Veg. Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Jeera Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Meethe Chawal (Zarda)",
+            "tag": "Rice"
+          },
+          {
+            "name": "Sada Chawal",
+            "tag": "Rice"
+          },
+          {
+            "name": "Kashmiri Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Matar Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Kesar Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Mewa Pulao",
+            "tag": "Rice"
+          },
+          {
+            "name": "Methi Aloo (Seasonal) & Tawa Bhaji",
+            "tag": "Desi Rasoi"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "south-indian-counter",
+        "name": "South Indian Live Counter",
+        "items": [
+          {
+            "name": "Ghee Podi Dosa",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Butter Masala Dosa",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Mysore Dosa",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Paneer Masala Dosa",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Sambhar Vada",
+            "tag": "South Indian"
+          },
+          {
+            "name": "Thatte Idli",
+            "tag": "South Indian"
+          },
+          {
+            "name": "Mini Idli",
+            "tag": "South Indian"
+          },
+          {
+            "name": "Kesari Bhaat (Sweet Semolina Kesar Halwa)",
+            "tag": "South Indian"
+          },
+          {
+            "name": "Khara Bhaat (Savoury Semolina Upma)",
+            "tag": "South Indian"
+          },
+          {
+            "name": "South Indian Dahi Vada",
+            "tag": "South Indian"
+          },
+          {
+            "name": "Masala Uttapam",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Vegetable Uttapam",
+            "tag": "Live Counter"
+          },
+          {
+            "name": "Lemon Rice (with Coconut, Coriander & Tomato Chutneys)",
+            "tag": "South Indian"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "rajasthani-counter",
+        "name": "Rajasthani Traditional Counter",
+        "items": [
+          {
+            "name": "Panchmel Dal & Tikkad",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Gatte Ki Sabji & Sukhe Aloo",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Baati (2 Types) with Churma Sada & Kesar Churma",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Kheer",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Mewa Kachori & Nasirabad Ka Kachoda",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Rajasthani Kadhi",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Ker Sangri",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Papita Sabji & Amrood Sabji",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Papad Sabji & Haldi Matar",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Mirch Kutta & Mirch Karonda",
+            "tag": "Rajasthani"
+          },
+          {
+            "name": "Ajwaini Roti & Kasmoli Hari Chutney",
+            "tag": "Rajasthani"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "punjab-da-dhaba",
+        "name": "Punjab Da Dhaba Counter",
+        "items": [
+          {
+            "name": "Amritsari Chana",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Amritsari Kulcha",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Punjabi Rajma",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Punjabi Kadhi",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Baingan Bharta",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Soya Chaap",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Rumali Roti",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Sarson Ka Saag & Makke Di Roti (Seasonal)",
+            "tag": "Winter Special"
+          },
+          {
+            "name": "Chur-Chur Naan with Gud & Makhan",
+            "tag": "Dhaba"
+          },
+          {
+            "name": "Taaza Chhach (with Mooli, Imli & Jain/Regular Chutneys)",
+            "tag": "Jain Option Available"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "the-bakery",
+        "name": "The Bakery — Chocolates, Pizzas, Cakes & Desserts",
+        "items": [
+          {
+            "name": "Artisanal Chocolates (Crackle, Honey Peanut, Roasted Almond, Chocolate Bomb, Pistachio & Rose Petals, Kunafa, White Chocolate, Tutti Frutti)",
+            "tag": "Chocolates"
+          },
+          {
+            "name": "Veggie Overload Pizza, Margherita Pizza & Farmhouse Pizza",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Garlic Bread, Mini Burger & Choco Lava",
+            "tag": "Jain Option Available"
+          },
+          {
+            "name": "Tarts (Lemon, Chocolate, Strawberry, Chocolate Hazelnut)",
+            "tag": "Patisserie"
+          },
+          {
+            "name": "Mousse Cups (Butterscotch, Chocolate, Strawberry)",
+            "tag": "Patisserie"
+          },
+          {
+            "name": "Dry Cakes (Chocolate, Vanilla, Fruit, Dry Fruit, Marble, Rava, Upside-Down Pineapple)",
+            "tag": "Bakery"
+          },
+          {
+            "name": "Churros with Chocolate Sauce",
+            "tag": "Live Dessert"
+          },
+          {
+            "name": "Dora Cake with Almond, Nutella, Mocha Milk Cake & Banana Bread",
+            "tag": "Patisserie"
+          },
+          {
+            "name": "Brownies (Chocolate, Oreo, Walnut)",
+            "tag": "Patisserie"
+          },
+          {
+            "name": "Cheesecakes (Nutella, Strawberry, Blueberry, Biscoff)",
+            "tag": "Patisserie"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "indian-breads-tandoor-kadhai",
+        "name": "Indian Breads — Tandoor Se & Kadhai",
+        "items": [
+          {
+            "name": "Baby Naan, Stuffed Naan, Sada Naan, Fruit Naan & Family Naan",
+            "tag": "Tandoor"
+          },
+          {
+            "name": "Kandahari Naan & Kabuli Naan",
+            "tag": "Tandoor"
+          },
+          {
+            "name": "Ajwain Lachcha Parantha & Pudina Lachcha Parantha",
+            "tag": "Tandoor"
+          },
+          {
+            "name": "Tandoori Roti, Missi Roti, Makka Roti & Rumali Roti",
+            "tag": "Tandoor"
+          },
+          {
+            "name": "Mirchi Parantha & Biscuiti Roti",
+            "tag": "Tandoor"
+          },
+          {
+            "name": "Sada Puri, Missi Puri, Palak Puri & Bedai Dal Puri",
+            "tag": "Kadhai"
+          },
+          {
+            "name": "Mini Dal Kachori, Paneer Bonda, Aloo Bonda, Matar Samosa & Papad",
+            "tag": "Kadhai"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "halwai-dryfruit-ghee-sweets",
+        "name": "Halwai Mithai — Dry Fruit & Pure Ghee Specials",
+        "items": [
+          {
+            "name": "Pista Barfi, Pista Laddoo, Pista Bedai & Pista Anarkali",
+            "tag": "Dry Fruit Special"
+          },
+          {
+            "name": "Pista Bhindi & Pista Singhada",
+            "tag": "Dry Fruit Special"
+          },
+          {
+            "name": "Badam Kesar Katli, Badam Katori, Badam Gujiya & Badam Ka Badam",
+            "tag": "Dry Fruit Special"
+          },
+          {
+            "name": "Kaju Kesar Bati, Kaju Bedha, Kaju Gujiya & Kaju Roll",
+            "tag": "Dry Fruit Special"
+          },
+          {
+            "name": "Kaju Seb, Kaju Cassata, Kaju Strawberry & Kaju Aam",
+            "tag": "Dry Fruit Special"
+          },
+          {
+            "name": "Desi Ghee Imarti & Jalebi (Kesar, Pineapple, Sada)",
+            "tag": "Ghee Special"
+          },
+          {
+            "name": "Malai Puri, Mohan Bati & Mohan Thal",
+            "tag": "Ghee Special"
+          },
+          {
+            "name": "Gulab Jamun, Kala Jamun & Pantua",
+            "tag": "Ghee Special"
+          },
+          {
+            "name": "Ghewar (Bada & Chota), Kantedar Gujiya & Garm Mewa Bati",
+            "tag": "Ghee Special"
+          },
+          {
+            "name": "Kesar Moti Dana, Urad Dal Guldana & Churma Ladoo",
+            "tag": "Ghee Special"
+          },
+          {
+            "name": "Kaju Mysore Pak & Pista Mysore Pak",
+            "tag": "Ghee Special"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "halwai-halwa-chhena-makkhan",
+        "name": "Halwa, Bengal Chhena, Makkhan & Kulfi",
+        "items": [
+          {
+            "name": "Hot Halwa (Moong Dal, Urad Dal, Gajar, Suji, Pista, Badam, Akhrot, Anjeer)",
+            "tag": "Hot Halwa"
+          },
+          {
+            "name": "Cold Fruit Halwa (Pineapple, Strawberry, Kiwi, Mango, Mixed Fruit, Lauki/Ghiya)",
+            "tag": "Cold Halwa"
+          },
+          {
+            "name": "Bengal Ki Bahar (Doodh Pakori, Aam Rabri, Rasmalai)",
+            "tag": "Bengali Mithai"
+          },
+          {
+            "name": "Chhena Specials (Rajbhog, Sponge, Fruit Cream Chhena, Anurodh, Anarkali, Chhena & Malai Sandwich, Malai Roll, Malai Rasgulla)",
+            "tag": "Bengali Mithai"
+          },
+          {
+            "name": "Agra Khurchan Specials (Khurchan Samosa, Khurchan Laddu, Khurchan Roll, Aam & Malai Gujiya)",
+            "tag": "Agra Special"
+          },
+          {
+            "name": "Makkhan & Petha Specials (Makhan Tarbooz/Cheeku/Samosa/Laddu/Bati/Gujiya/Imarti, Petha Beeda/Santra/Angoor, Cream Gilori/Roll, Cold Parmal/Tinda)",
+            "tag": "Halwai Craft"
+          },
+          {
+            "name": "Kulfi & Mawa Specials (Aam, Santra & Tilli Kulfi, Sundae, Kambal Ice Cream, Milk Cake, Kesar/Malai/Chocolate Barfi)",
+            "tag": "Kulfi & Mawa"
+          }
+        ],
+        "pillar": "Indian Heritage & Halwai"
+      },
+      {
+        "id": "atlas-soups-pizza-italian",
+        "name": "Atlas Table — International Soups, Woodfired Pizza & Italian",
+        "items": [
+          {
+            "name": "Burmese Khao Suey Soup",
+            "tag": "Atlas Table",
+            "description": "Curried coconut spiced broth served with green onion, pok choy, broccoli, crispy noodles & condiments."
+          },
+          {
+            "name": "Cream of Tomato & Basil / Cream of Broccoli & Almond / Exotic Sweet Corn Soup",
+            "tag": "Atlas Table",
+            "description": "Served with oven-baked soup sticks, butter chiplets & dinner rolls."
+          },
+          {
+            "name": "Pizza Italiano Live Station",
+            "tag": "Atlas Table",
+            "description": "Sundried Tomato Neapolitan, Quattro Formaggi White, Turkish Smoked Cheese Pide, Woodfired Margherita Godfather, Calzone Pesto, Sundried Tomato Arugula & Bella Italiano."
+          },
+          {
+            "name": "Lasagna & Baked Comforts",
+            "tag": "Atlas Table",
+            "description": "Mediterranean Grilled Vegetable Lasagna, Baked Florentine & Corn, and Mac n Cheese baked live in individual self-bake casseroles."
+          },
+          {
+            "name": "Italian Pasta Milano",
+            "tag": "Atlas Table",
+            "description": "Handmade Smoked Cheese Ravioli, Spaghetti in Trio Mushroom Ragout, Fettuccine Alfredo, Orecchiette Rose, plus Penne/Fusilli/Farfalle with Arabiatta, Marinara, Pesto & Garlic Bread."
+          }
+        ],
+        "pillar": "Atlas Table Global"
+      },
+      {
+        "id": "atlas-asian-sushi-dimsum-bao",
+        "name": "Atlas Table — Japanese Sushi, Dimsum, Teppanyaki, Wok & Bao",
+        "items": [
+          {
+            "name": "Japanese Sushi Yard",
+            "tag": "Atlas Table",
+            "description": "Purple Rice Avocado, Tri-Pepper Maki, Tempura Asparagus Maki, California Uramaki, Cucumber Toyohashi & Charred Haricot Bean Sushi with wasabi, soy & gari."
+          },
+          {
+            "name": "Crystal Dimsum Station",
+            "tag": "Atlas Table",
+            "description": "Fire Spiced Cheese, Wild Mushroom & Miso Butter, Smoked Soya & Pepper Beet Hargow, Pink Salt & White Fungus Kothe, Scallion & Soya Five-Spiced Dumplings."
+          },
+          {
+            "name": "Teppanyaki Tok Tok Live",
+            "tag": "Atlas Table",
+            "description": "Silken Tofu & Pok Choy soba noodles, White Fungi stir fry, Teriyaki Beans & Shiitake Mushroom, and Japanese Ishiyaki Fried Rice prepared live."
+          },
+          {
+            "name": "Oriental Wok Station",
+            "tag": "Atlas Table",
+            "description": "Stir-Fried Asian Greens in XO Sauce, Exotic Veg Red Thai Curry, Jasmine Lemongrass Rice, Pad Thai Noodles, Burnt Garlic Fried Rice & Shanghai Cottage Cheese Dumplings."
+          },
+          {
+            "name": "Vietnamese Crystal Rolls",
+            "tag": "Jain Option Available",
+            "description": "Fresh rice-paper wraps packed with asparagus, haricot beans, tri-peppers, mushroom, okra, spinach & broccoli with Soya Ginger, Nuoc Cham & Hoisin dips."
+          },
+          {
+            "name": "Cantonese Crispy Wontons",
+            "tag": "Atlas Table",
+            "description": "Tri-pepper & cheese, white fungus & scallion, spicy exotic veg, and Thai-style tofu & red cabbage wontons with smoked chilli & Thai dips."
+          },
+          {
+            "name": "The Bao Station (Taiwanese Gua Bao)",
+            "tag": "Jain Option Available",
+            "description": "Live steamed fluffy bao stuffed with Thai Chilli Soya, Enoki & Teriyaki Asparagus, Peri-Peri Oyster Mushroom or Schezwan Cottage Cheese."
+          }
+        ],
+        "pillar": "Atlas Table Global"
+      },
+      {
+        "id": "atlas-mediterranean-mexican-american",
+        "name": "Atlas Table — Mediterranean, Mexican, American Grills & Cheese Bar",
+        "items": [
+          {
+            "name": "Mediterranean Shawarma & Mezze",
+            "tag": "Jain Option Available",
+            "description": "Cottage Cheese Halloumi & Vegan Mock Meat Soya Shawarma with Classic & Beetroot Hummus, Garlic Labneh, Tahini, Muhammara, Tabbouleh, Baba Ganoush & Soft Khubus."
+          },
+          {
+            "name": "American Grills",
+            "tag": "Atlas Table",
+            "description": "Cajun Spiced Corn on the Cob, Peri-Peri Sweet Potato BBQ, Jerk Spiced Potatoes with Dill Sour Cream, Sweet Potato Marshmallow Skewers & Peri-Peri Pineapple Steak."
+          },
+          {
+            "name": "Mexican Taco, Burrito, Enchilada & Nachos",
+            "tag": "Jain Option Available",
+            "description": "Pulled Soya BBQ Crispy Taco, Jerk Cottage Cheese Enchilada, Chipotle Bean Soft Taco, Smoked Corn Burrito with Guacamole, Sour Cream & Charred Tomato Salsa."
+          },
+          {
+            "name": "Tapas & Cheese Bar",
+            "tag": "Atlas Table",
+            "description": "Brie, Edam, Smoked Mozzarella, Cream Cheese, Red Cheddar & Emmental boards with crackers, marinated olives, sourdough loaf, California grapes, apricots & tri-peppers."
+          }
+        ],
+        "pillar": "Atlas Table Global"
+      },
+      {
+        "id": "atlas-sliders-skewers-sub-avocado",
+        "name": "Atlas Table — Sliders, Skewers, Veggie Subway & Avocado Bay",
+        "items": [
+          {
+            "name": "The Slider / Burger Zone",
+            "tag": "Atlas Table",
+            "description": "Shredded Spiced Soya Sliders, Exotic Mashed Veggie & Potato Sliders, and Grilled BBQ Cottage Cheese Sliders."
+          },
+          {
+            "name": "The Vegan Crown Skewers",
+            "tag": "Atlas Table",
+            "description": "Thai-spiced Soya Satay, Balsamic Exotic Veggies & Tofu Skewers, Peri-Peri Cottage Cheese & Mushroom Skewers, and BBQ Babycorn & Broccoli Skewers."
+          },
+          {
+            "name": "Veggie Subway Station",
+            "tag": "Jain Option Available",
+            "description": "Veg Seekh Sub, Chatpata Chana Sub, Paneer Tikka Sub & Mexican Patty Sub on fresh multigrain, honey oat & parmesan oregano breads."
+          },
+          {
+            "name": "Avocado Bay",
+            "tag": "Atlas Table",
+            "description": "Grilled Avocado & Pineapple Salad, Avocado & Mushroom Coconut Cream Tarts, Avocado Tahini Sourdough Toast, Cheesy Nachos with Guacamole & Honey-Herb Avocado."
+          }
+        ],
+        "pillar": "Atlas Table Global"
       }
+    ],
+    "minPax": 300,
+    "locations": [
+      "Agra",
+      "Delhi NCR / UP",
+      "Rajasthan / Jaipur",
+      "Outstation (18+ States)"
     ]
   },
   "venues": {
     "heading": "Venues & Coverage",
     "subheading": "Indoor & outdoor catering delivered across 18+ states in India with complete mobile kitchen logistics.",
     "featuredVenues": [],
-    "citiesServed": ["Agra", "18+ States Across India"]
+    "citiesServed": [
+      "Agra",
+      "Mathura",
+      "Delhi NCR",
+      "Jaipur",
+      "Udaipur",
+      "Lucknow",
+      "Kanpur",
+      "Indore",
+      "18+ States Across India"
+    ],
+    "otherVenuesGroups": [
+      {
+        "region": "Agra & Braj Region",
+        "venues": [
+          {
+            "name": "Custom Banquet / Farmhouses across Fatehabad Road & Taj Nagri",
+            "phone": "+91 7018294946"
+          },
+          {
+            "name": "Hotel Lawns, Clubs & Community Halls in Agra & Mathura",
+            "phone": "+91 9412159349"
+          }
+        ]
+      },
+      {
+        "region": "North India & Delhi NCR",
+        "venues": [
+          {
+            "name": "Delhi NCR, Noida, Gurugram & Faridabad Venues",
+            "phone": "+91 7018294946"
+          },
+          {
+            "name": "Lucknow, Kanpur, Banaras & Bareilly Gatherings",
+            "phone": "+91 9412159349"
+          }
+        ]
+      },
+      {
+        "region": "Destination Weddings (18+ States)",
+        "venues": [
+          {
+            "name": "Jaipur, Udaipur, Jodhpur & Pushkar Heritage Properties",
+            "phone": "+91 7018294946"
+          },
+          {
+            "name": "Jim Corbett, Mussoorie, Indore, Kolkata & Pan-India Mobile Kitchens",
+            "phone": "+91 9412159349"
+          }
+        ]
+      }
+    ]
   },
   "moments": {
     "heading": "Captured Moments",
     "subheading": "Real event celebrations, live counters, and wedding setups captured by our team (@jmcdelicacy).",
-    "categories": ["All", "Wedding", "Live Counters", "Corporate"],
-    "items": []
+    "categories": [
+      "All",
+      "Wedding",
+      "Live Counters",
+      "Corporate"
+    ],
+    "items": [],
+    "pageSize": 12
   },
   "corporates": {
     "heading": "Corporate Services",
@@ -305,11 +2362,41 @@
     "whySubheading": "Trusted across 18+ states since 2002:",
     "whyPoints": [
       "100% Pure Vegetarian with No Onion, No Garlic & methodical Jain kitchen lines",
-      "HACCP (HACCP/25M03756) & ISO 9001:2015 (QMS/25M03782) certified processes",
-      "3 generations of traditional Halwai culinary heritage",
-      "Experienced operations managers for large & multi-day gatherings"
+      "HACCP (HACCP/25M03756) & ISO 9001:2015 (QMS/25M03782) certified hygiene protocols",
+      "FSSAI licensed (22718584000117) & MSME Udyam registered enterprise since 2002",
+      "3 generations of Halwai craft plus Zestora & Atlas Table global cuisines",
+      "Experienced captains & event operations managers for large & multi-day gatherings",
+      "Full mobile kitchen logistics across Agra, Delhi NCR & 18+ states in India"
     ],
-    "image": ""
+    "image": "",
+    "relyOnCards": [
+      {
+        "title": "Board Meetings",
+        "image": ""
+      },
+      {
+        "title": "Conferences",
+        "image": ""
+      },
+      {
+        "title": "Company Meetings",
+        "image": ""
+      },
+      {
+        "title": "Corporate Parties",
+        "image": ""
+      },
+      {
+        "title": "Product Launches",
+        "image": ""
+      },
+      {
+        "title": "Exhibitions & Fairs",
+        "image": ""
+      }
+    ],
+    "clientLogosHeading": "Trusted Across Celebrations & Corporate Gatherings",
+    "clientLogos": []
   },
   "contact": {
     "heading": "Free Catering Consultation",
@@ -321,6 +2408,7 @@
       "Haldi / Mehendi / Sangeet",
       "Corporate Seminar / Conference",
       "Family Get-Together / Anniversary"
-    ]
+    ],
+    "mapEmbedUrl": "https://maps.google.com/maps?q=27.178634344468747,78.01318531063717&z=16&output=embed"
   }
 }

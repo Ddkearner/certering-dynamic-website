@@ -115,6 +115,12 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.title = config.seo.title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', config.seo.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', config.seo.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', config.seo.description);
     const root = document.documentElement.style;
     root.setProperty('--site-accent', config.theme.accentColor || '#F5A623');
     root.setProperty('--site-accent-hover', config.theme.accentHoverColor || '#E09112');

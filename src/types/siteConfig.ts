@@ -8,6 +8,8 @@ export interface DishItem {
 export interface DishCategory {
   id: string;
   name: string;
+  image?: string;
+  pillar?: string;
   items: DishItem[];
 }
 
@@ -18,6 +20,7 @@ export interface EventPhoto {
   venue: string;
   guests: string;
   image: string;
+  videoUrl?: string;
 }
 
 export interface TestimonialItem {
@@ -40,11 +43,61 @@ export interface TeamStat {
   role: string;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  image: string;
+  isLead?: boolean;
+}
+
+export interface HeroSlide {
+  id: string;
+  image: string;
+  title?: string;
+  subtitle?: string;
+}
+
+export interface OccasionCard {
+  title: string;
+  image?: string;
+  subtitle?: string;
+}
+
+export interface MilestoneRibbon {
+  text: string;
+  variant: 'gold' | 'white' | 'muted';
+}
+
+export interface CategoryHighlight {
+  countLabel: string;
+  title: string;
+  image?: string;
+  categoryId?: string;
+}
+
 export interface VenueCard {
   name: string;
   area: string;
   phone: string;
   capacity?: string;
+  image?: string;
+}
+
+export interface VenueDirectoryGroup {
+  region: string;
+  venues: { name: string; phone?: string }[];
+}
+
+export interface CorporateRelyItem {
+  title: string;
+  image?: string;
+}
+
+export interface CorporateClientLogo {
+  id: string;
+  name: string;
+  logoUrl: string;
 }
 
 export interface PlanningStep {
@@ -69,9 +122,16 @@ export interface SiteConfig {
     whatsappNumber: string;
     email: string;
     address: string;
+    secondaryAddress?: string;
     establishedYear: string;
     yearsCount: string;
     instagramHandle: string;
+    instagramUrl?: string;
+    youtubeUrl?: string;
+    facebookUrl?: string;
+    fssaiNumber?: string;
+    gstinNumber?: string;
+    udyamNumber?: string;
     menuUrl: string;
     menuCtaLabel: string;
     sheetWebhookUrl: string;
@@ -92,6 +152,7 @@ export interface SiteConfig {
     heroHeadline: string;
     heroSubheadline: string;
     heroImage: string;
+    heroSlides?: HeroSlide[];
     heroStats: { value: string; label: string }[];
     aboutEyebrow: string;
     aboutHeadingPrefix: string;
@@ -99,16 +160,20 @@ export interface SiteConfig {
     aboutSummary: string;
     aboutImage: string;
     aboutVideoUrl: string;
+    milestoneRibbons?: MilestoneRibbon[];
     menuEyebrow: string;
     menuHeadingPrefix: string;
     menuHeadingHighlight: string;
+    categoryHighlights?: CategoryHighlight[];
     occasionsHeading: string;
     occasions: string[];
+    occasionCards?: OccasionCard[];
     testimonialsHeading: string;
     testimonials: TestimonialItem[];
   };
   about: {
     heading: string;
+    introImage?: string;
     introParagraphs: string[];
     ourServicesTitle: string;
     ourServicesText: string;
@@ -124,6 +189,7 @@ export interface SiteConfig {
     credentials: CredentialItem[];
     teamHeading: string;
     teamDescription: string;
+    teamMembers?: TeamMember[];
     teamStats: TeamStat[];
   };
   foodMenu: {
@@ -131,6 +197,8 @@ export interface SiteConfig {
     subheading: string;
     plannerHeading: string;
     plannerSubheading: string;
+    minPax?: number;
+    locations?: string[];
     steps: PlanningStep[];
     categories: DishCategory[];
   };
@@ -138,12 +206,14 @@ export interface SiteConfig {
     heading: string;
     subheading: string;
     featuredVenues: VenueCard[];
+    otherVenuesGroups?: VenueDirectoryGroup[];
     citiesServed: string[];
   };
   moments: {
     heading: string;
     subheading: string;
     categories: string[];
+    pageSize?: number;
     items: EventPhoto[];
   };
   corporates: {
@@ -151,15 +221,19 @@ export interface SiteConfig {
     intro: string;
     relyOnHeading: string;
     relyOnItems: string[];
+    relyOnCards?: CorporateRelyItem[];
     whyHeading: string;
     whySubheading: string;
     whyPoints: string[];
+    clientLogosHeading?: string;
+    clientLogos?: CorporateClientLogo[];
     image: string;
   };
   contact: {
     heading: string;
     subheading: string;
     officeHours: string;
+    mapEmbedUrl?: string;
     eventTypes: string[];
   };
 }

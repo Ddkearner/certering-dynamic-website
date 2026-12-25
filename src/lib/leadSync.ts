@@ -5,7 +5,10 @@ export interface LeadPayload {
   id?: string;
   source: 'Consultation Form' | 'Menu Planner';
   name: string;
+  phone?: string;
+  email?: string;
   eventDate: string;
+  location?: string;
   city: string;
   eventType: string;
   guests: string;
@@ -26,7 +29,10 @@ export const GOOGLE_APPS_SCRIPT_CODE = `function doPost(e) {
         'Timestamp',
         'Source',
         'Name',
+        'Phone',
+        'Email',
         'Event Date',
+        'Location',
         'City / Venue',
         'Event Type',
         'Guests',
@@ -39,7 +45,10 @@ export const GOOGLE_APPS_SCRIPT_CODE = `function doPost(e) {
       data.createdAt || new Date().toISOString(),
       data.source || '',
       data.name || '',
+      data.phone || '',
+      data.email || '',
       data.eventDate || '',
+      data.location || '',
       data.city || '',
       data.eventType || '',
       data.guests || '',
@@ -75,7 +84,6 @@ export async function submitLead(
     createdAt: new Date().toISOString(),
   };
 
-  // Save locally as backup
   try {
     const existing = getLocalLeads();
     localStorage.setItem(LOCAL_LEADS_KEY, JSON.stringify([payload, ...existing].slice(0, 200)));
@@ -83,7 +91,6 @@ export async function submitLead(
     // Ignore quota errors
   }
 
-  // Push to connected Google Sheet / Webhook (non-blocking for WhatsApp redirect)
   const cleanUrl = (sheetWebhookUrl || '').trim();
   if (cleanUrl) {
     fetch(cleanUrl, {
@@ -95,7 +102,6 @@ export async function submitLead(
     }).catch(() => {});
   }
 
-  // Save to Firestore siteLeads collection for /manage table & Excel export
   if (db) {
     addDoc(collection(db, 'siteLeads'), payload).catch(() => {});
   }
@@ -112,10 +118,13 @@ export async function testSheetWebhook(sheetWebhookUrl: string): Promise<boolean
       createdAt: new Date().toISOString(),
       source: 'Test Connection',
       name: 'Sample Test Entry',
+      phone: '+91 7018294946',
+      email: 'jainamohancaterers12@gmail.com',
       eventDate: new Date().toISOString().slice(0, 10),
+      location: 'Agra',
       city: 'Agra',
       eventType: 'Test Sync',
-      guests: '250',
+      guests: '350',
       selectedDishes: ['Paneer Saucelick', 'Chena Rasbhari'],
       notes: 'Connected from /manage',
     }),
@@ -128,7 +137,10 @@ export function downloadLeadsCsv(leads: LeadPayload[]): void {
     'Timestamp',
     'Source',
     'Name',
+    'Phone',
+    'Email',
     'Event Date',
+    'Location',
     'City / Venue',
     'Event Type',
     'Guests',
@@ -143,7 +155,10 @@ export function downloadLeadsCsv(leads: LeadPayload[]): void {
       l.createdAt,
       l.source,
       l.name,
+      l.phone || '',
+      l.email || '',
       l.eventDate,
+      l.location || '',
       l.city,
       l.eventType,
       l.guests,

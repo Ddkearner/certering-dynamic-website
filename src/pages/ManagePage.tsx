@@ -39,20 +39,27 @@ import {
   testSheetWebhook,
   type LeadPayload,
 } from '../lib/leadSync';
+import {
+  AboutSectionEditor,
+  CorporatesSectionEditor,
+  HomeExtendedSection,
+} from '../components/manage/ManageExtendedEditors';
 import type { SiteConfig } from '../types/siteConfig';
 
 type TabKey =
   | 'home'
+  | 'about'
   | 'menu'
   | 'moments'
   | 'venues'
+  | 'corporates'
   | 'testimonials'
   | 'brand'
   | 'theme'
   | 'sheets'
   | 'settings';
 
-const PRIMARY_ADMIN_EMAIL = 'courso.000.pe@gmail.com';
+const PRIMARY_ADMIN_EMAILS = ['courso.000.pe@gmail.com', 'jainamohancaterers12@gmail.com'];
 const AUTH_SESSION_KEY = 'jmc_manage_unlocked_v1';
 
 interface EditorRecord {
@@ -69,12 +76,20 @@ const THEME_PRESETS: {
   inkColor: string;
 }[] = [
   {
-    name: 'Saffron Gold (Default)',
+    name: 'Saffron Gold (Halwai Default)',
     accentColor: '#F5A623',
     accentHoverColor: '#E09112',
     accentTextColor: '#111827',
     warmTintColor: '#FFFBF2',
     inkColor: '#111827',
+  },
+  {
+    name: 'Gala Classic Blue',
+    accentColor: '#0D55A1',
+    accentHoverColor: '#093E77',
+    accentTextColor: '#FFFFFF',
+    warmTintColor: '#F0F6FC',
+    inkColor: '#002740',
   },
   {
     name: 'Royal Crimson',
@@ -100,14 +115,6 @@ const THEME_PRESETS: {
     warmTintColor: '#FFF7ED',
     inkColor: '#1C1917',
   },
-  {
-    name: 'Classic Charcoal',
-    accentColor: '#111827',
-    accentHoverColor: '#1F2937',
-    accentTextColor: '#FFFFFF',
-    warmTintColor: '#F8FAFC',
-    inkColor: '#111827',
-  },
 ];
 
 export function ManagePage() {
@@ -130,6 +137,9 @@ export function ManagePage() {
 
   const [draft, setDraft] = useState<SiteConfig>(() => JSON.parse(JSON.stringify(config)));
   const [tab, setTab] = useState<TabKey>('home');
+  const [selectedMenuCatId, setSelectedMenuCatId] = useState<string>(
+    config.foodMenu.categories[0]?.id || ''
+  );
   const [saving, setSaving] = useState(false);
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
@@ -157,7 +167,7 @@ export function ManagePage() {
         return;
       }
       const email = (user.email || '').toLowerCase();
-      if (email === PRIMARY_ADMIN_EMAIL) {
+      if (PRIMARY_ADMIN_EMAILS.includes(email)) {
         setIsAuthorizedEditor(true);
         setFbAuthReady(true);
         return;
@@ -181,9 +191,8 @@ export function ManagePage() {
     return () => unsub();
   }, []);
 
-  const isPrimaryAdmin = (fbUser?.email || '').toLowerCase() === PRIMARY_ADMIN_EMAIL;
+  const isPrimaryAdmin = PRIMARY_ADMIN_EMAILS.includes((fbUser?.email || '').toLowerCase());
 
-  // Subscribe to authorized editors list for primary admin
   useEffect(() => {
     if (!db || !isPrimaryAdmin) {
       setEditorsList([]);
@@ -207,7 +216,6 @@ export function ManagePage() {
 
   const unlocked = isFirebaseConfigured ? Boolean(fbUser && isAuthorizedEditor) : passUnlocked;
 
-  // Subscribe to website enquiries/leads when unlocked
   useEffect(() => {
     if (!unlocked) return;
     if (!db) {
@@ -371,7 +379,6 @@ export function ManagePage() {
     );
   }
 
-  // Signed in with an unauthorized Gmail
   if (isFirebaseConfigured && fbUser && !isAuthorizedEditor) {
     return (
       <div className="warm-canvas-bg flex min-h-screen items-center justify-center px-5">
@@ -453,21 +460,28 @@ export function ManagePage() {
   }
 
   const tabs: { key: TabKey; label: string }[] = [
-    { key: 'home', label: 'Home & Photos' },
-    { key: 'menu', label: 'Menu & Dish Photos' },
-    { key: 'moments', label: 'Moments & Corporates' },
+    { key: 'home', label: 'Home & Slides' },
+    { key: 'about', label: 'About & Team' },
+    { key: 'menu', label: `Menu (${draft.foodMenu.categories.length})` },
     { key: 'venues', label: 'Venues' },
-    { key: 'testimonials', label: 'Client Reviews' },
-    { key: 'brand', label: 'Brand & Contact' },
+    { key: 'moments', label: 'Moments' },
+    { key: 'corporates', label: 'Corporates' },
+    { key: 'testimonials', label: 'Reviews' },
+    { key: 'brand', label: 'Brand, Contact & SEO' },
     { key: 'theme', label: 'Theme & Colors' },
-    { key: 'sheets', label: 'Google Sheet & Leads' },
+    { key: 'sheets', label: `Leads (${leads.length})` },
     { key: 'settings', label: 'Access & JSON' },
   ];
 
+  const activeCatIdx = Math.max(
+    0,
+    draft.foodMenu.categories.findIndex((c) => c.id === selectedMenuCatId)
+  );
+  const activeMenuCat = draft.foodMenu.categories[activeCatIdx];
+
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
-      <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8 space-y-6">
-        {/* Distraction-Free Top Bar */}
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-6">
         <div className="flex flex-col gap-4 border-b border-[#ECE7DE] pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -486,7 +500,7 @@ export function ManagePage() {
             <p className="text-xs text-[#6B7280]">
               {fbUser?.email
                 ? `Signed in as ${fbUser.email}`
-                : 'Upload photos, edit content, and click Save Changes.'}
+                : 'Edit any page, upload photos, and click Save Changes.'}
             </p>
           </div>
 
@@ -534,14 +548,13 @@ export function ManagePage() {
           </div>
         )}
 
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-[#ECE7DE] pb-3">
+        <div className="flex flex-wrap gap-1.5 border-b border-[#ECE7DE] pb-3">
           {tabs.map((t) => (
             <button
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 tab === t.key
                   ? 'bg-[#111827] text-white'
                   : 'border border-[#ECE7DE] bg-white text-[#4B5563] hover:text-[#111827]'
@@ -552,7 +565,7 @@ export function ManagePage() {
           ))}
         </div>
 
-        {/* HOME & PHOTOS TAB */}
+        {/* HOME & SLIDES TAB */}
         {tab === 'home' && (
           <div className="space-y-6">
             <div className="grid gap-6 rounded-2xl border border-[#ECE7DE] bg-white p-6 md:grid-cols-2">
@@ -579,7 +592,7 @@ export function ManagePage() {
               </div>
 
               <div className="space-y-3">
-                <h2 className="text-sm font-bold text-[#111827]">Hero Photo</h2>
+                <h2 className="text-sm font-bold text-[#111827]">Fallback Single Hero Photo</h2>
                 {draft.home.heroImage ? (
                   <img
                     src={draft.home.heroImage}
@@ -588,7 +601,7 @@ export function ManagePage() {
                   />
                 ) : (
                   <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-[#D1D5DB] bg-[#FFFBF2] text-xs text-[#6B7280]">
-                    No hero photo uploaded (Skeleton shown to visitors)
+                    Royal Halwai badge card shown until photo uploaded
                   </div>
                 )}
                 <div className="flex flex-wrap gap-2">
@@ -623,7 +636,7 @@ export function ManagePage() {
 
             <div className="grid gap-6 rounded-2xl border border-[#ECE7DE] bg-white p-6 md:grid-cols-2">
               <div className="space-y-3">
-                <h2 className="text-sm font-bold text-[#111827]">About Story Section</h2>
+                <h2 className="text-sm font-bold text-[#111827]">Home Story Summary</h2>
                 <input
                   type="text"
                   value={draft.home.aboutHeadingHighlight}
@@ -656,7 +669,7 @@ export function ManagePage() {
               </div>
 
               <div className="space-y-3">
-                <h2 className="text-sm font-bold text-[#111827]">About Kitchen / Team Photo</h2>
+                <h2 className="text-sm font-bold text-[#111827]">Home Story Photo</h2>
                 {draft.home.aboutImage ? (
                   <img
                     src={draft.home.aboutImage}
@@ -665,13 +678,13 @@ export function ManagePage() {
                   />
                 ) : (
                   <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-[#D1D5DB] bg-[#FFFBF2] text-xs text-[#6B7280]">
-                    No about photo uploaded (Skeleton shown to visitors)
+                    MD Quote card shown until photo uploaded
                   </div>
                 )}
                 <div className="flex flex-wrap gap-2">
                   <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer">
                     <Upload className="h-3.5 w-3.5" />
-                    <span>{uploadingSlot === 'about' ? 'Uploading...' : 'Upload About Photo'}</span>
+                    <span>{uploadingSlot === 'about' ? 'Uploading...' : 'Upload Story Photo'}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -697,45 +710,195 @@ export function ManagePage() {
                 </div>
               </div>
             </div>
+
+            <HomeExtendedSection
+              draft={draft}
+              setDraft={setDraft}
+              uploadingSlot={uploadingSlot}
+              onUploadImage={handleImageUpload}
+            />
           </div>
         )}
 
-        {/* MENU & DISH PHOTOS TAB */}
+        {/* ABOUT & TEAM TAB */}
+        {tab === 'about' && (
+          <AboutSectionEditor
+            draft={draft}
+            setDraft={setDraft}
+            uploadingSlot={uploadingSlot}
+            onUploadImage={handleImageUpload}
+          />
+        )}
+
+        {/* MENU & DISH PHOTOS TAB (Scalable Category Picker for 34+ Categories) */}
         {tab === 'menu' && (
           <div className="space-y-6">
-            {draft.foodMenu.categories.map((cat, catIdx) => (
-              <div key={cat.id} className="rounded-2xl border border-[#ECE7DE] bg-white p-5 space-y-4">
-                <div className="flex items-center justify-between gap-3">
+            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="text-xs font-bold text-[#374151]">Select Category:</label>
+                  <select
+                    value={activeMenuCat?.id || ''}
+                    onChange={(e) => setSelectedMenuCatId(e.target.value)}
+                    className="rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm font-semibold"
+                  >
+                    {draft.foodMenu.categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} ({c.items.length})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newId = `cat-${Date.now()}`;
+                    setDraft({
+                      ...draft,
+                      foodMenu: {
+                        ...draft.foodMenu,
+                        categories: [
+                          ...draft.foodMenu.categories,
+                          { id: newId, name: 'New Category', pillar: 'Indian Heritage & Halwai', items: [] },
+                        ],
+                      },
+                    });
+                    setSelectedMenuCatId(newId);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs font-semibold cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Category</span>
+                </button>
+              </div>
+
+              <div className="grid gap-3 border-t border-[#F3EFE6] pt-4 sm:grid-cols-3">
+                <div>
+                  <label className="text-[11px] font-semibold text-[#6B7280]">Minimum Pax</label>
+                  <input
+                    type="number"
+                    value={draft.foodMenu.minPax || 300}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        foodMenu: { ...draft.foodMenu, minPax: Number(e.target.value) || 300 },
+                      })
+                    }
+                    className="w-full rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-[11px] font-semibold text-[#6B7280]">
+                    Planner Locations (comma-separated)
+                  </label>
                   <input
                     type="text"
-                    value={cat.name}
-                    onChange={(e) => {
-                      const next = [...draft.foodMenu.categories];
-                      next[catIdx] = { ...cat, name: e.target.value };
-                      setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
-                    }}
-                    className="font-bold text-base text-[#111827] border-b border-transparent focus:border-[#F5A623] outline-none"
+                    value={(draft.foodMenu.locations || []).join(', ')}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        foodMenu: {
+                          ...draft.foodMenu,
+                          locations: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
+                        },
+                      })
+                    }
+                    className="w-full rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs"
                   />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const next = [...draft.foodMenu.categories];
-                      next[catIdx] = {
-                        ...cat,
-                        items: [...cat.items, { name: 'New Dish', tag: 'Pure Veg', description: '' }],
-                      };
-                      setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Add Dish</span>
-                  </button>
+                </div>
+              </div>
+            </div>
+
+            {activeMenuCat && (
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3EFE6] pb-4">
+                  <div className="flex flex-wrap items-center gap-3 flex-1">
+                    <input
+                      type="text"
+                      value={activeMenuCat.name}
+                      onChange={(e) => {
+                        const next = [...draft.foodMenu.categories];
+                        next[activeCatIdx] = { ...activeMenuCat, name: e.target.value };
+                        setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                      }}
+                      className="font-bold text-base text-[#111827] border-b border-[#ECE7DE] focus:border-[#F5A623] outline-none min-w-56"
+                    />
+                    <select
+                      value={activeMenuCat.pillar || 'Indian Heritage & Halwai'}
+                      onChange={(e) => {
+                        const next = [...draft.foodMenu.categories];
+                        next[activeCatIdx] = { ...activeMenuCat, pillar: e.target.value };
+                        setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                      }}
+                      className="rounded-lg border border-[#ECE7DE] px-2.5 py-1.5 text-xs"
+                    >
+                      <option value="Indian Heritage & Halwai">Indian Heritage &amp; Halwai</option>
+                      <option value="Zestora Fusion">Zestora Fusion</option>
+                      <option value="Atlas Table Global">Atlas Table Global</option>
+                    </select>
+                    <label className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#D9820B] cursor-pointer">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>
+                        {uploadingSlot === `cat-${activeCatIdx}`
+                          ? 'Uploading...'
+                          : activeMenuCat.image
+                          ? 'Change Cat Photo'
+                          : 'Upload Cat Photo'}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          handleImageUpload(f, 'categories', `cat-${activeCatIdx}`, (url) => {
+                            setDraft((prev) => {
+                              const next = [...prev.foodMenu.categories];
+                              next[activeCatIdx] = { ...next[activeCatIdx], image: url };
+                              return { ...prev, foodMenu: { ...prev.foodMenu, categories: next } };
+                            });
+                          });
+                        }}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = [...draft.foodMenu.categories];
+                        next[activeCatIdx] = {
+                          ...activeMenuCat,
+                          items: [...activeMenuCat.items, { name: 'New Dish', tag: 'Pure Veg', description: '' }],
+                        };
+                        setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Add Dish</span>
+                    </button>
+                    {draft.foodMenu.categories.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const filtered = draft.foodMenu.categories.filter((_, i) => i !== activeCatIdx);
+                          setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: filtered } });
+                          setSelectedMenuCatId(filtered[0]?.id || '');
+                        }}
+                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
+                      >
+                        Delete Cat
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {cat.items.map((dish, dishIdx) => {
-                    const slotId = `dish-${catIdx}-${dishIdx}`;
+                  {activeMenuCat.items.map((dish, dishIdx) => {
+                    const slotId = `dish-${activeCatIdx}-${dishIdx}`;
                     return (
                       <div
                         key={`${dish.name}-${dishIdx}`}
@@ -759,9 +922,9 @@ export function ManagePage() {
                                 handleImageUpload(f, 'dishes', slotId, (url) => {
                                   setDraft((prev) => {
                                     const next = [...prev.foodMenu.categories];
-                                    const nextItems = [...next[catIdx].items];
+                                    const nextItems = [...next[activeCatIdx].items];
                                     nextItems[dishIdx] = { ...nextItems[dishIdx], image: url };
-                                    next[catIdx] = { ...next[catIdx], items: nextItems };
+                                    next[activeCatIdx] = { ...next[activeCatIdx], items: nextItems };
                                     return { ...prev, foodMenu: { ...prev.foodMenu, categories: next } };
                                   });
                                 });
@@ -771,26 +934,41 @@ export function ManagePage() {
                         </div>
 
                         <div className="flex-1 space-y-1.5">
-                          <input
-                            type="text"
-                            value={dish.name}
-                            onChange={(e) => {
-                              const next = [...draft.foodMenu.categories];
-                              const nextItems = [...cat.items];
-                              nextItems[dishIdx] = { ...dish, name: e.target.value };
-                              next[catIdx] = { ...cat, items: nextItems };
-                              setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
-                            }}
-                            className="w-full rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-xs font-semibold"
-                          />
+                          <div className="flex gap-1.5">
+                            <input
+                              type="text"
+                              value={dish.name}
+                              onChange={(e) => {
+                                const next = [...draft.foodMenu.categories];
+                                const nextItems = [...activeMenuCat.items];
+                                nextItems[dishIdx] = { ...dish, name: e.target.value };
+                                next[activeCatIdx] = { ...activeMenuCat, items: nextItems };
+                                setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                              }}
+                              className="flex-1 rounded border border-[#ECE7DE] bg-white px-2.5 py-1 text-xs font-semibold"
+                            />
+                            <input
+                              type="text"
+                              value={dish.tag || ''}
+                              onChange={(e) => {
+                                const next = [...draft.foodMenu.categories];
+                                const nextItems = [...activeMenuCat.items];
+                                nextItems[dishIdx] = { ...dish, tag: e.target.value };
+                                next[activeCatIdx] = { ...activeMenuCat, items: nextItems };
+                                setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
+                              }}
+                              placeholder="Tag"
+                              className="w-28 rounded border border-[#ECE7DE] bg-white px-2 py-1 text-[11px]"
+                            />
+                          </div>
                           <input
                             type="text"
                             value={dish.description || ''}
                             onChange={(e) => {
                               const next = [...draft.foodMenu.categories];
-                              const nextItems = [...cat.items];
+                              const nextItems = [...activeMenuCat.items];
                               nextItems[dishIdx] = { ...dish, description: e.target.value };
-                              next[catIdx] = { ...cat, items: nextItems };
+                              next[activeCatIdx] = { ...activeMenuCat, items: nextItems };
                               setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
                             }}
                             placeholder="Optional short description"
@@ -802,13 +980,14 @@ export function ManagePage() {
                           type="button"
                           onClick={() => {
                             const next = [...draft.foodMenu.categories];
-                            next[catIdx] = {
-                              ...cat,
-                              items: cat.items.filter((_, i) => i !== dishIdx),
+                            next[activeCatIdx] = {
+                              ...activeMenuCat,
+                              items: activeMenuCat.items.filter((_, i) => i !== dishIdx),
                             };
                             setDraft({ ...draft, foodMenu: { ...draft.foodMenu, categories: next } });
                           }}
                           className="p-1 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                          aria-label="Remove dish"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -817,195 +996,65 @@ export function ManagePage() {
                   })}
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-
-        {/* MOMENTS & CORPORATES TAB */}
-        {tab === 'moments' && (
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-[#111827]">Captured Moments Photos</h2>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      moments: {
-                        ...draft.moments,
-                        items: [
-                          ...draft.moments.items,
-                          {
-                            id: `m-${Date.now()}`,
-                            title: 'Event Title',
-                            category: 'Wedding',
-                            venue: 'Agra',
-                            guests: '',
-                            image: '',
-                          },
-                        ],
-                      },
-                    })
-                  }
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Event Photo</span>
-                </button>
-              </div>
-
-              {draft.moments.items.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">
-                  No photos added yet. Visitors currently see clean skeleton cards. Click “Add Event Photo” to upload real photos.
-                </p>
-              ) : (
-                draft.moments.items.map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className="grid gap-3 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4 sm:grid-cols-12"
-                  >
-                    <div className="sm:col-span-3 space-y-2">
-                      {item.image ? (
-                        <img src={item.image} alt={item.title} className="h-24 w-full rounded-lg object-cover" />
-                      ) : (
-                        <div className="flex h-24 items-center justify-center rounded-lg border border-dashed border-[#D1D5DB] bg-white text-[11px] text-[#6B7280]">
-                          No photo
-                        </div>
-                      )}
-                      <label className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-[#ECE7DE] bg-white px-2 py-1 text-[11px] font-semibold text-[#111827] cursor-pointer">
-                        <Upload className="h-3 w-3" />
-                        <span>{uploadingSlot === `moment-${idx}` ? 'Uploading...' : 'Upload'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (!f) return;
-                            handleImageUpload(f, 'moments', `moment-${idx}`, (url) => {
-                              setDraft((prev) => {
-                                const next = [...prev.moments.items];
-                                next[idx] = { ...next[idx], image: url };
-                                return { ...prev, moments: { ...prev.moments, items: next } };
-                              });
-                            });
-                          }}
-                        />
-                      </label>
-                    </div>
-                    <div className="sm:col-span-8 grid gap-2 sm:grid-cols-2">
-                      <input
-                        type="text"
-                        value={item.title}
-                        onChange={(e) => {
-                          const next = [...draft.moments.items];
-                          next[idx] = { ...item, title: e.target.value };
-                          setDraft({ ...draft, moments: { ...draft.moments, items: next } });
-                        }}
-                        placeholder="Title"
-                        className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-sm sm:col-span-2"
-                      />
-                      <input
-                        type="text"
-                        value={item.category}
-                        onChange={(e) => {
-                          const next = [...draft.moments.items];
-                          next[idx] = { ...item, category: e.target.value };
-                          setDraft({ ...draft, moments: { ...draft.moments, items: next } });
-                        }}
-                        placeholder="Category (Wedding / Live Counters / Corporate)"
-                        className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
-                      />
-                      <input
-                        type="text"
-                        value={item.venue}
-                        onChange={(e) => {
-                          const next = [...draft.moments.items];
-                          next[idx] = { ...item, venue: e.target.value };
-                          setDraft({ ...draft, moments: { ...draft.moments, items: next } });
-                        }}
-                        placeholder="Venue / City"
-                        className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
-                      />
-                    </div>
-                    <div className="sm:col-span-1 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setDraft({
-                            ...draft,
-                            moments: {
-                              ...draft.moments,
-                              items: draft.moments.items.filter((_, i) => i !== idx),
-                            },
-                          })
-                        }
-                        className="h-8 w-8 inline-flex items-center justify-center rounded text-red-600 hover:bg-red-50 cursor-pointer"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-3">
-              <h2 className="text-sm font-bold text-[#111827]">Corporate Page Photo</h2>
-              <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer">
-                <Upload className="h-3.5 w-3.5" />
-                <span>{uploadingSlot === 'corp' ? 'Uploading...' : 'Upload Corporate Setup Photo'}</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (!f) return;
-                    handleImageUpload(f, 'corporate', 'corp', (url) =>
-                      setDraft((prev) => ({ ...prev, corporates: { ...prev.corporates, image: url } }))
-                    );
-                  }}
-                />
-              </label>
-            </div>
+            )}
           </div>
         )}
 
         {/* VENUES TAB */}
         {tab === 'venues' && (
-          <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-[#111827]">Served Venues</h2>
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft({
-                    ...draft,
-                    venues: {
-                      ...draft.venues,
-                      featuredVenues: [
-                        ...draft.venues.featuredVenues,
-                        { name: '', area: 'Agra', phone: draft.brand.phone, capacity: '' },
-                      ],
-                    },
-                  })
-                }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Add Venue</span>
-              </button>
-            </div>
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-[#111827]">Associated Venues (Photo Cards)</h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      venues: {
+                        ...draft.venues,
+                        featuredVenues: [
+                          ...draft.venues.featuredVenues,
+                          { name: '', area: 'Agra', phone: draft.brand.phone, capacity: '', image: '' },
+                        ],
+                      },
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Venue</span>
+                </button>
+              </div>
 
-            {draft.venues.featuredVenues.length === 0 ? (
-              <p className="text-xs text-[#6B7280]">
-                No venues added yet. Visitors see clean skeleton cards until you add real venues here.
-              </p>
-            ) : (
-              draft.venues.featuredVenues.map((v, idx) => (
-                <div key={idx} className="grid gap-2 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-3 sm:grid-cols-4">
+              {draft.venues.featuredVenues.map((v, idx) => (
+                <div key={idx} className="grid gap-3 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-3 sm:grid-cols-12 items-center">
+                  <div className="sm:col-span-2 space-y-1">
+                    {v.image ? (
+                      <img src={v.image} alt={v.name} className="h-14 w-full rounded object-cover" />
+                    ) : (
+                      <div className="h-14 w-full rounded border border-dashed border-[#D1D5DB] bg-white" />
+                    )}
+                    <label className="block text-center text-[10px] font-semibold text-[#D9820B] cursor-pointer">
+                      {uploadingSlot === `venue-${idx}` ? '...' : 'Upload Photo'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          handleImageUpload(f, 'venues', `venue-${idx}`, (url) => {
+                            setDraft((prev) => {
+                              const next = [...prev.venues.featuredVenues];
+                              next[idx] = { ...next[idx], image: url };
+                              return { ...prev, venues: { ...prev.venues, featuredVenues: next } };
+                            });
+                          });
+                        }}
+                      />
+                    </label>
+                  </div>
                   <input
                     type="text"
                     value={v.name}
@@ -1015,7 +1064,7 @@ export function ManagePage() {
                       setDraft({ ...draft, venues: { ...draft.venues, featuredVenues: next } });
                     }}
                     placeholder="Venue Name"
-                    className="rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
+                    className="sm:col-span-3 rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
                   />
                   <input
                     type="text"
@@ -1026,7 +1075,7 @@ export function ManagePage() {
                       setDraft({ ...draft, venues: { ...draft.venues, featuredVenues: next } });
                     }}
                     placeholder="City / Area"
-                    className="rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
+                    className="sm:col-span-2 rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
                   />
                   <input
                     type="text"
@@ -1037,40 +1086,218 @@ export function ManagePage() {
                       setDraft({ ...draft, venues: { ...draft.venues, featuredVenues: next } });
                     }}
                     placeholder="Phone"
-                    className="rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
+                    className="sm:col-span-2 rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
                   />
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={v.capacity || ''}
-                      onChange={(e) => {
-                        const next = [...draft.venues.featuredVenues];
-                        next[idx] = { ...v, capacity: e.target.value };
-                        setDraft({ ...draft, venues: { ...draft.venues, featuredVenues: next } });
-                      }}
-                      placeholder="Capacity"
-                      className="w-full rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDraft({
-                          ...draft,
-                          venues: {
-                            ...draft.venues,
-                            featuredVenues: draft.venues.featuredVenues.filter((_, i) => i !== idx),
-                          },
-                        })
-                      }
-                      className="p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+                  <input
+                    type="text"
+                    value={v.capacity || ''}
+                    onChange={(e) => {
+                      const next = [...draft.venues.featuredVenues];
+                      next[idx] = { ...v, capacity: e.target.value };
+                      setDraft({ ...draft, venues: { ...draft.venues, featuredVenues: next } });
+                    }}
+                    placeholder="Capacity"
+                    className="sm:col-span-2 rounded-lg border border-[#ECE7DE] bg-white px-2.5 py-1.5 text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        venues: {
+                          ...draft.venues,
+                          featuredVenues: draft.venues.featuredVenues.filter((_, i) => i !== idx),
+                        },
+                      })
+                    }
+                    className="sm:col-span-1 p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer justify-self-end"
+                    aria-label="Remove venue"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                 </div>
-              ))
-            )}
+              ))}
+            </div>
+
+            <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-3">
+              <h2 className="text-sm font-bold text-[#111827]">Cities Served (comma-separated)</h2>
+              <input
+                type="text"
+                value={draft.venues.citiesServed.join(', ')}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    venues: {
+                      ...draft.venues,
+                      citiesServed: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
+                    },
+                  })
+                }
+                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+              />
+            </div>
           </div>
+        )}
+
+        {/* MOMENTS TAB */}
+        {tab === 'moments' && (
+          <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-bold text-[#111827]">Captured Moments Photos &amp; Reels</h2>
+                <p className="text-xs text-[#6B7280]">Items per page: {draft.moments.pageSize || 12}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    moments: {
+                      ...draft.moments,
+                      items: [
+                        ...draft.moments.items,
+                        {
+                          id: `m-${Date.now()}`,
+                          title: 'Event Title',
+                          category: 'Wedding',
+                          venue: 'Agra',
+                          guests: '',
+                          image: '',
+                          videoUrl: '',
+                        },
+                      ],
+                    },
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add Event Photo</span>
+              </button>
+            </div>
+
+            {draft.moments.items.map((item, idx) => (
+              <div
+                key={item.id}
+                className="grid gap-3 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4 sm:grid-cols-12"
+              >
+                <div className="sm:col-span-3 space-y-2">
+                  {item.image ? (
+                    <img src={item.image} alt={item.title} className="h-24 w-full rounded-lg object-cover" />
+                  ) : (
+                    <div className="flex h-24 items-center justify-center rounded-lg border border-dashed border-[#D1D5DB] bg-white text-[11px] text-[#6B7280]">
+                      No photo
+                    </div>
+                  )}
+                  <label className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-[#ECE7DE] bg-white px-2 py-1 text-[11px] font-semibold cursor-pointer">
+                    <Upload className="h-3 w-3" />
+                    <span>{uploadingSlot === `moment-${idx}` ? 'Uploading...' : 'Upload'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (!f) return;
+                        handleImageUpload(f, 'moments', `moment-${idx}`, (url) => {
+                          setDraft((prev) => {
+                            const next = [...prev.moments.items];
+                            next[idx] = { ...next[idx], image: url };
+                            return { ...prev, moments: { ...prev.moments, items: next } };
+                          });
+                        });
+                      }}
+                    />
+                  </label>
+                </div>
+                <div className="sm:col-span-8 grid gap-2 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) => {
+                      const next = [...draft.moments.items];
+                      next[idx] = { ...item, title: e.target.value };
+                      setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                    }}
+                    placeholder="Title"
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-sm sm:col-span-2"
+                  />
+                  <input
+                    type="text"
+                    value={item.category}
+                    onChange={(e) => {
+                      const next = [...draft.moments.items];
+                      next[idx] = { ...item, category: e.target.value };
+                      setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                    }}
+                    placeholder="Category (Wedding / Live Counters / Corporate)"
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={item.venue}
+                    onChange={(e) => {
+                      const next = [...draft.moments.items];
+                      next[idx] = { ...item, venue: e.target.value };
+                      setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                    }}
+                    placeholder="Venue / City"
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={item.guests}
+                    onChange={(e) => {
+                      const next = [...draft.moments.items];
+                      next[idx] = { ...item, guests: e.target.value };
+                      setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                    }}
+                    placeholder="Guests (e.g. 1,200 Guests)"
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+                  />
+                  <input
+                    type="url"
+                    value={item.videoUrl || ''}
+                    onChange={(e) => {
+                      const next = [...draft.moments.items];
+                      next[idx] = { ...item, videoUrl: e.target.value };
+                      setDraft({ ...draft, moments: { ...draft.moments, items: next } });
+                    }}
+                    placeholder="Optional Reel / YouTube URL"
+                    className="rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-1 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        moments: {
+                          ...draft.moments,
+                          items: draft.moments.items.filter((_, i) => i !== idx),
+                        },
+                      })
+                    }
+                    className="h-8 w-8 inline-flex items-center justify-center rounded text-red-600 hover:bg-red-50 cursor-pointer"
+                    aria-label="Remove moment"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* CORPORATES TAB */}
+        {tab === 'corporates' && (
+          <CorporatesSectionEditor
+            draft={draft}
+            setDraft={setDraft}
+            uploadingSlot={uploadingSlot}
+            onUploadImage={handleImageUpload}
+          />
         )}
 
         {/* CLIENT REVIEWS TAB */}
@@ -1092,156 +1319,231 @@ export function ManagePage() {
                     },
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Review</span>
               </button>
             </div>
 
-            {draft.home.testimonials.length === 0 ? (
-              <p className="text-xs text-[#6B7280]">
-                No reviews added yet. Visitors see clean skeleton review cards until real client reviews are added.
-              </p>
-            ) : (
-              draft.home.testimonials.map((t, idx) => (
-                <div key={t.id} className="space-y-2 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4">
-                  <textarea
-                    rows={2}
-                    value={t.quote}
+            {draft.home.testimonials.map((t, idx) => (
+              <div key={t.id} className="space-y-2 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4">
+                <textarea
+                  rows={2}
+                  value={t.quote}
+                  onChange={(e) => {
+                    const next = [...draft.home.testimonials];
+                    next[idx] = { ...t, quote: e.target.value };
+                    setDraft({ ...draft, home: { ...draft.home, testimonials: next } });
+                  }}
+                  placeholder="Client Review Quote"
+                  className="w-full rounded-lg border border-[#ECE7DE] bg-white px-3 py-2 text-xs"
+                />
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={t.author}
                     onChange={(e) => {
                       const next = [...draft.home.testimonials];
-                      next[idx] = { ...t, quote: e.target.value };
+                      next[idx] = { ...t, author: e.target.value };
                       setDraft({ ...draft, home: { ...draft.home, testimonials: next } });
                     }}
-                    placeholder="Client Review Quote"
-                    className="w-full rounded-lg border border-[#ECE7DE] bg-white px-3 py-2 text-xs"
+                    placeholder="Client Name"
+                    className="flex-1 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
                   />
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={t.author}
-                      onChange={(e) => {
-                        const next = [...draft.home.testimonials];
-                        next[idx] = { ...t, author: e.target.value };
-                        setDraft({ ...draft, home: { ...draft.home, testimonials: next } });
-                      }}
-                      placeholder="Client Name"
-                      className="flex-1 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
-                    />
-                    <input
-                      type="text"
-                      value={t.location}
-                      onChange={(e) => {
-                        const next = [...draft.home.testimonials];
-                        next[idx] = { ...t, location: e.target.value };
-                        setDraft({ ...draft, home: { ...draft.home, testimonials: next } });
-                      }}
-                      placeholder="City / Event"
-                      className="flex-1 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDraft({
-                          ...draft,
-                          home: {
-                            ...draft.home,
-                            testimonials: draft.home.testimonials.filter((_, i) => i !== idx),
-                          },
-                        })
-                      }
-                      className="p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+                  <input
+                    type="text"
+                    value={t.location}
+                    onChange={(e) => {
+                      const next = [...draft.home.testimonials];
+                      next[idx] = { ...t, location: e.target.value };
+                      setDraft({ ...draft, home: { ...draft.home, testimonials: next } });
+                    }}
+                    placeholder="City / Company / Event"
+                    className="flex-1 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        home: {
+                          ...draft.home,
+                          testimonials: draft.home.testimonials.filter((_, i) => i !== idx),
+                        },
+                      })
+                    }
+                    className="p-1.5 text-red-600 hover:bg-red-50 rounded cursor-pointer"
+                    aria-label="Remove review"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                 </div>
-              ))
-            )}
+              </div>
+            ))}
           </div>
         )}
 
-        {/* BRAND & CONTACT TAB */}
+        {/* BRAND, CONTACT & SEO TAB */}
         {tab === 'brand' && (
-          <div className="grid gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-6 sm:grid-cols-2">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Business Name</label>
-              <input
-                type="text"
-                value={draft.brand.name}
-                onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, name: e.target.value } })}
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
+          <div className="space-y-6">
+            <div className="grid gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-6 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Business Name</label>
+                <input
+                  type="text"
+                  value={draft.brand.name}
+                  onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, name: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Short Name (Navbar)</label>
+                <input
+                  type="text"
+                  value={draft.brand.shortName}
+                  onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, shortName: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Primary Phone</label>
+                <input
+                  type="text"
+                  value={draft.brand.phone}
+                  onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, phone: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Secondary Phone</label>
+                <input
+                  type="text"
+                  value={draft.brand.secondaryPhone}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, secondaryPhone: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">WhatsApp Number (with 91)</label>
+                <input
+                  type="text"
+                  value={draft.brand.whatsappNumber}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, whatsappNumber: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Official Email</label>
+                <input
+                  type="email"
+                  value={draft.brand.email}
+                  onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, email: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Instagram URL</label>
+                <input
+                  type="url"
+                  value={draft.brand.instagramUrl || ''}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, instagramUrl: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">YouTube URL</label>
+                <input
+                  type="url"
+                  value={draft.brand.youtubeUrl || ''}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, youtubeUrl: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1 sm:col-span-2">
+                <label className="text-xs font-semibold text-[#374151]">Head Office Address</label>
+                <input
+                  type="text"
+                  value={draft.brand.address}
+                  onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, address: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1 sm:col-span-2">
+                <label className="text-xs font-semibold text-[#374151]">Akbarpur Unit Address</label>
+                <input
+                  type="text"
+                  value={draft.brand.secondaryAddress || ''}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, secondaryAddress: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1 sm:col-span-2">
+                <label className="text-xs font-semibold text-[#374151]">Footer Signature Quote</label>
+                <input
+                  type="text"
+                  value={draft.brand.footerQuote}
+                  onChange={(e) =>
+                    setDraft({ ...draft, brand: { ...draft.brand, footerQuote: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
             </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Short Name (Navbar)</label>
-              <input
-                type="text"
-                value={draft.brand.shortName}
-                onChange={(e) =>
-                  setDraft({ ...draft, brand: { ...draft.brand, shortName: e.target.value } })
-                }
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Primary Phone</label>
-              <input
-                type="text"
-                value={draft.brand.phone}
-                onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, phone: e.target.value } })}
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">WhatsApp Number (with 91)</label>
-              <input
-                type="text"
-                value={draft.brand.whatsappNumber}
-                onChange={(e) =>
-                  setDraft({ ...draft, brand: { ...draft.brand, whatsappNumber: e.target.value } })
-                }
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Live Menu URL</label>
-              <input
-                type="url"
-                value={draft.brand.menuUrl}
-                onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, menuUrl: e.target.value } })}
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Menu Button Label</label>
-              <input
-                type="text"
-                value={draft.brand.menuCtaLabel}
-                onChange={(e) =>
-                  setDraft({ ...draft, brand: { ...draft.brand, menuCtaLabel: e.target.value } })
-                }
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#374151]">Email (optional)</label>
-              <input
-                type="email"
-                value={draft.brand.email}
-                onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, email: e.target.value } })}
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-[#374151]">Address</label>
-              <input
-                type="text"
-                value={draft.brand.address}
-                onChange={(e) => setDraft({ ...draft, brand: { ...draft.brand, address: e.target.value } })}
-                className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-sm"
-              />
+
+            <div className="grid gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-6 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Office Hours</label>
+                <input
+                  type="text"
+                  value={draft.contact.officeHours}
+                  onChange={(e) =>
+                    setDraft({ ...draft, contact: { ...draft.contact, officeHours: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">Google Map Embed URL</label>
+                <input
+                  type="url"
+                  value={draft.contact.mapEmbedUrl || ''}
+                  onChange={(e) =>
+                    setDraft({ ...draft, contact: { ...draft.contact, mapEmbedUrl: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">SEO Page Title</label>
+                <input
+                  type="text"
+                  value={draft.seo.title}
+                  onChange={(e) => setDraft({ ...draft, seo: { ...draft.seo, title: e.target.value } })}
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#374151]">SEO Meta Description</label>
+                <input
+                  type="text"
+                  value={draft.seo.description}
+                  onChange={(e) =>
+                    setDraft({ ...draft, seo: { ...draft.seo, description: e.target.value } })
+                  }
+                  className="w-full rounded-lg border border-[#ECE7DE] px-3 py-2 text-xs"
+                />
+              </div>
             </div>
           </div>
         )}
@@ -1252,7 +1554,7 @@ export function ManagePage() {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Palette className="h-4 w-4 text-[#6B7280]" />
-                <h2 className="text-sm font-bold text-[#111827]">Quick Color Presets</h2>
+                <h2 className="text-sm font-bold text-[#111827]">Quick Color Presets (Including Gala Blue)</h2>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {THEME_PRESETS.map((preset) => {
@@ -1379,7 +1681,6 @@ export function ManagePage() {
               </div>
             </div>
 
-            {/* Live Mini Preview */}
             <div
               className="rounded-xl border border-[#ECE7DE] p-5 space-y-3"
               style={{ backgroundColor: draft.theme.warmTintColor }}
@@ -1409,18 +1710,16 @@ export function ManagePage() {
         {tab === 'sheets' && (
           <div className="space-y-6">
             <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-5">
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <FileSpreadsheet className="h-5 w-5 text-[#15803D]" />
-                    <h2 className="text-base font-bold text-[#111827]">
-                      Connect Google Sheet (Auto-Sync WhatsApp Enquiries)
-                    </h2>
-                  </div>
-                  <p className="text-xs text-[#6B7280]">
-                    Every Consultation or Menu Planner enquiry sent to WhatsApp will automatically append as a new row in your Google Sheet.
-                  </p>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <FileSpreadsheet className="h-5 w-5 text-[#15803D]" />
+                  <h2 className="text-base font-bold text-[#111827]">
+                    Connect Google Sheet (Auto-Sync WhatsApp Enquiries)
+                  </h2>
                 </div>
+                <p className="text-xs text-[#6B7280]">
+                  Every Consultation or Menu Planner enquiry sent to WhatsApp will automatically append as a new row in your Google Sheet.
+                </p>
               </div>
 
               <div className="space-y-2">
@@ -1459,9 +1758,6 @@ export function ManagePage() {
                     {testingSheet ? 'Sending...' : 'Test Connection'}
                   </button>
                 </div>
-                <p className="text-[11px] text-[#6B7280]">
-                  Remember to click <strong>Save Changes</strong> above after pasting your URL.
-                </p>
               </div>
 
               <div className="rounded-xl border border-[#ECE7DE] bg-[#FAFAFA] p-4 space-y-3">
@@ -1500,7 +1796,6 @@ export function ManagePage() {
               </div>
             </div>
 
-            {/* Enquiries Log + Excel (.csv) Download */}
             <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -1532,10 +1827,11 @@ export function ManagePage() {
                     <thead>
                       <tr className="border-b border-[#ECE7DE] text-[#6B7280]">
                         <th className="py-2 pr-3 font-semibold">Name</th>
+                        <th className="py-2 pr-3 font-semibold">Phone</th>
+                        <th className="py-2 pr-3 font-semibold">Email</th>
                         <th className="py-2 pr-3 font-semibold">Event Date</th>
-                        <th className="py-2 pr-3 font-semibold">City</th>
+                        <th className="py-2 pr-3 font-semibold">City / Venue</th>
                         <th className="py-2 pr-3 font-semibold">Guests</th>
-                        <th className="py-2 pr-3 font-semibold">Source</th>
                         <th className="py-2 pr-3 font-semibold">Details / Dishes</th>
                         <th className="py-2 font-semibold text-right">Action</th>
                       </tr>
@@ -1544,10 +1840,11 @@ export function ManagePage() {
                       {leads.map((l, idx) => (
                         <tr key={l.id || `${l.createdAt}-${idx}`}>
                           <td className="py-2.5 pr-3 font-semibold text-[#111827]">{l.name}</td>
+                          <td className="py-2.5 pr-3 text-[#374151]">{l.phone || '—'}</td>
+                          <td className="py-2.5 pr-3 text-[#374151]">{l.email || '—'}</td>
                           <td className="py-2.5 pr-3 text-[#374151]">{l.eventDate}</td>
                           <td className="py-2.5 pr-3 text-[#374151]">{l.city}</td>
                           <td className="py-2.5 pr-3 text-[#374151]">{l.guests || '—'}</td>
-                          <td className="py-2.5 pr-3 text-[#6B7280]">{l.source}</td>
                           <td className="py-2.5 pr-3 max-w-xs truncate text-[#4B5563]">
                             {l.selectedDishes?.length
                               ? `${l.selectedDishes.length} dishes: ${l.selectedDishes.join(', ')}`
@@ -1611,12 +1908,17 @@ export function ManagePage() {
                     </form>
 
                     <div className="space-y-2 max-w-md">
-                      <div className="flex items-center justify-between rounded-lg border border-[#ECE7DE] bg-slate-50 px-3.5 py-2.5">
-                        <div>
-                          <p className="text-xs font-semibold text-[#111827]">{PRIMARY_ADMIN_EMAIL}</p>
-                          <p className="text-[11px] text-[#6B7280]">Primary Owner (Always Active)</p>
+                      {PRIMARY_ADMIN_EMAILS.map((owner) => (
+                        <div
+                          key={owner}
+                          className="flex items-center justify-between rounded-lg border border-[#ECE7DE] bg-slate-50 px-3.5 py-2.5"
+                        >
+                          <div>
+                            <p className="text-xs font-semibold text-[#111827]">{owner}</p>
+                            <p className="text-[11px] text-[#6B7280]">Primary Owner (Always Active)</p>
+                          </div>
                         </div>
-                      </div>
+                      ))}
 
                       {editorsList.map((ed) => (
                         <div
@@ -1641,7 +1943,7 @@ export function ManagePage() {
                   </>
                 ) : (
                   <p className="text-xs text-[#6B7280]">
-                    Only the primary owner ({PRIMARY_ADMIN_EMAIL}) can add or remove editors.
+                    Only primary owners ({PRIMARY_ADMIN_EMAILS.join(', ')}) can add or remove editors.
                   </p>
                 )}
               </div>

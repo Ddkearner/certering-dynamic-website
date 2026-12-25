@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /manage
+
+Sitemap: https://www.jainamohan.in/sitemap.xml

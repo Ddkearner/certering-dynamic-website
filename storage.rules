@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthorizedStorageEditor() {
+      return request.auth != null &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email.lower() == 'courso.000.pe@gmail.com' ||
+          request.auth.token.email.lower() == 'jainamohancaterers12@gmail.com'
+        );
+    }
+
+    match /catererSite/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthorizedStorageEditor() &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+  }
+}

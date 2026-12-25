@@ -21,6 +21,10 @@
   }
 }
 
+.font-display-script {
+  font-family: 'Great Vibes', Georgia, serif;
+}
+
 .warm-canvas-bg {
   background:
     radial-gradient(600px circle at 8% 18%, var(--site-accent-glow), transparent 70%),
