@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Play, Camera, Youtube } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 import type { EventPhoto } from '../types/siteConfig';
 
 export function EventsPage() {
@@ -76,7 +77,7 @@ export function EventsPage() {
                   className="group relative overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white text-left transition-shadow hover:shadow-md cursor-pointer"
                 >
                   <div className="relative overflow-hidden">
-                    <img
+                    <SmartImage
                       src={ev.image}
                       alt={ev.title}
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"

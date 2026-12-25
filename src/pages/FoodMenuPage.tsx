@@ -13,6 +13,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 import { buildWhatsAppUrl } from '../data/config';
 import { submitLead } from '../lib/leadSync';
 
@@ -306,13 +307,12 @@ export function FoodMenuPage() {
                     className="group overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white text-left transition-all hover:-translate-y-0.5 hover:border-[var(--site-accent)] hover:shadow-md cursor-pointer"
                   >
                     {cat.image ? (
-                      <div className="overflow-hidden">
-                        <img
-                          src={cat.image}
-                          alt={cat.name}
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
+                      <SmartImage
+                        src={cat.image}
+                        alt={cat.name}
+                        wrapperClassName="w-full"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
                     ) : (
                       <div className="flex h-24 items-center justify-between bg-gradient-to-br from-[var(--site-warm-tint)] to-white px-4">
                         <Utensils className="h-6 w-6 text-[var(--site-accent)]" />
@@ -407,10 +407,11 @@ export function FoodMenuPage() {
                               }`}
                             >
                               {dish.image && (
-                                <img
+                                <SmartImage
                                   src={dish.image}
                                   alt={dish.name}
-                                  className="mb-3 h-36 w-full rounded-lg object-cover"
+                                  wrapperClassName="mb-3 rounded-lg"
+                                  className="h-36 w-full object-cover"
                                 />
                               )}
                               <div className="space-y-1.5">

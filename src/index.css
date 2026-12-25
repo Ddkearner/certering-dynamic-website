@@ -14,10 +14,19 @@
     --site-veg: #15803d;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--site-bg);
     color: var(--site-ink);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -31,4 +40,26 @@
     radial-gradient(520px circle at 92% 48%, var(--site-accent-glow), transparent 70%),
     radial-gradient(520px circle at 12% 82%, var(--site-accent-glow), transparent 70%),
     #ffffff;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.28s ease-out both;
+}
+
+.btn-press {
+  transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
 }

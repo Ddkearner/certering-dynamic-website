@@ -1,5 +1,6 @@
 import { FileText, ShieldCheck, Users, ChefHat, Award, Utensils } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 
 export function AboutPage() {
   const { config } = useSiteConfig();
@@ -24,10 +25,11 @@ export function AboutPage() {
           <div className="grid items-center gap-8 lg:grid-cols-12">
             {about.introImage ? (
               <div className="lg:col-span-5">
-                <img
+                <SmartImage
                   src={about.introImage}
                   alt={brand.name}
-                  className="aspect-[4/3] w-full rounded-2xl border border-[#ECE7DE] object-cover shadow-xs"
+                  wrapperClassName="rounded-2xl border border-[#ECE7DE] shadow-xs"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             ) : null}
@@ -136,7 +138,7 @@ export function AboutPage() {
             <div className="space-y-6">
               <div className="mx-auto max-w-xs overflow-hidden rounded-2xl border-2 border-[var(--site-accent)] bg-[var(--site-warm-tint)] text-center">
                 {leadMember.image ? (
-                  <img
+                  <SmartImage
                     src={leadMember.image}
                     alt={leadMember.name}
                     className="aspect-square w-full object-cover"
@@ -160,7 +162,7 @@ export function AboutPage() {
                       className="w-44 overflow-hidden rounded-xl border border-[#ECE7DE] bg-white text-center"
                     >
                       {member.image ? (
-                        <img
+                        <SmartImage
                           src={member.image}
                           alt={member.name}
                           className="aspect-square w-full object-cover"

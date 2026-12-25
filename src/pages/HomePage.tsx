@@ -10,34 +10,51 @@ import {
   FileText,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
   Utensils,
   Award,
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 
 export function HomePage() {
   const { config } = useSiteConfig();
   const { home, brand, foodMenu, about } = config;
   const [activeCatId, setActiveCatId] = useState(foodMenu.categories[0]?.id || '');
   const [slideIdx, setSlideIdx] = useState(0);
+  const [sliderPaused, setSliderPaused] = useState(false);
 
-  const slides =
-    home.heroSlides && home.heroSlides.length > 0
-      ? home.heroSlides
-      : home.heroImage
-      ? [{ id: 'hero-single', image: home.heroImage, title: home.heroHeadline, subtitle: home.heroSubheadline }]
-      : [];
+  // Build pure photo slides list from heroSlides + optional heroImage
+  const slideUrls = (() => {
+    const list: { id: string; image: string; alt: string }[] = [];
+    const seen = new Set<string>();
+    for (const s of home.heroSlides || []) {
+      const img = (s.image || '').trim();
+      if (img && !seen.has(img)) {
+        seen.add(img);
+        list.push({ id: s.id, image: img, alt: s.title || brand.name });
+      }
+    }
+    const single = (home.heroImage || '').trim();
+    if (single && !seen.has(single)) {
+      list.push({ id: 'hero-primary', image: single, alt: brand.name });
+    }
+    return list;
+  })();
 
   useEffect(() => {
-    if (slides.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
+    if (slideIdx >= slideUrls.length && slideUrls.length > 0) {
+      setSlideIdx(0);
+    }
+  }, [slideUrls.length, slideIdx]);
 
-  const activeSlide = slides[slideIdx] || slides[0];
+  useEffect(() => {
+    if (slideUrls.length <= 1 || sliderPaused) return;
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slideUrls.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [slideUrls.length, sliderPaused]);
+
   const activeCategory =
     foodMenu.categories.find((c) => c.id === activeCatId) || foodMenu.categories[0];
   const previewDishes = activeCategory ? activeCategory.items.slice(0, 4) : [];
@@ -57,83 +74,120 @@ export function HomePage() {
 
   return (
     <div className="warm-canvas-bg">
-      {/* SECTION 1: HERO CAROUSEL OR EDITORIAL SHOWCASE */}
-      {slides.length > 0 ? (
-        <section className="relative overflow-hidden border-b border-[#ECE7DE] bg-[var(--site-ink)]">
-          <div className="relative mx-auto max-w-7xl">
-            <img
-              src={activeSlide.image}
-              alt={activeSlide.title || brand.name}
-              className="h-[420px] w-full object-cover sm:h-[520px] lg:h-[560px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/15" />
-
-            <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-5 pb-12 sm:px-8 sm:pb-16">
-              <div className="max-w-2xl space-y-4 text-white">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--site-accent)]" />
-                  <span>{brand.tagline}</span>
-                </span>
-                <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl">
-                  {activeSlide.title || home.heroHeadline}
-                </h1>
-                <p className="text-sm leading-relaxed text-white/90 sm:text-base">
-                  {activeSlide.subtitle || home.heroSubheadline}
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Link
-                    to="/menu?mode=planner"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3 text-sm font-bold text-[var(--site-accent-text)] shadow-sm hover:opacity-90"
-                  >
-                    <span>{brand.menuCtaLabel}</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-                  >
-                    <span>Free Catering Consultation</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+      {/* SECTION 1: CLEAN FULL-BLEED PHOTO SLIDER (WHEN IMAGES UPLOADED) OR ROYAL FALLBACK */}
+      {slideUrls.length > 0 ? (
+        <>
+          <section
+            className="relative w-full overflow-hidden border-b border-[#ECE7DE] bg-[#F8F6F1]"
+            onMouseEnter={() => setSliderPaused(true)}
+            onMouseLeave={() => setSliderPaused(false)}
+          >
+            {/* Pure Horizontal Sliding Image Track — No text or buttons blocking photos */}
+            <div
+              className="flex transition-transform duration-700 ease-out"
+              style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+            >
+              {slideUrls.map((sl, idx) => (
+                <div key={sl.id} className="w-full shrink-0">
+                  <SmartImage
+                    src={sl.image}
+                    alt={`${sl.alt} — Showcase ${idx + 1}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    wrapperClassName="w-full"
+                    className="h-[280px] w-full object-cover sm:h-[440px] lg:h-[540px]"
+                  />
                 </div>
-              </div>
+              ))}
             </div>
 
-            {slides.length > 1 && (
+            {slideUrls.length > 1 && (
               <>
                 <button
                   type="button"
-                  onClick={() => setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)}
+                  onClick={() => setSlideIdx((prev) => (prev - 1 + slideUrls.length) % slideUrls.length)}
                   aria-label="Previous slide"
-                  className="absolute top-1/2 left-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
+                  className="btn-press absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs hover:bg-black/75 sm:left-5 cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
+                  onClick={() => setSlideIdx((prev) => (prev + 1) % slideUrls.length)}
                   aria-label="Next slide"
-                  className="absolute top-1/2 right-4 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
+                  className="btn-press absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs hover:bg-black/75 sm:right-5 cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
-                <div className="absolute right-6 bottom-6 flex gap-1.5">
-                  {slides.map((s, idx) => (
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-xs">
+                  {slideUrls.map((s, idx) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => setSlideIdx(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === slideIdx ? 'w-6 bg-[var(--site-accent)]' : 'w-2 bg-white/50'
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === slideIdx ? 'w-6 bg-[var(--site-accent)]' : 'w-2 bg-white/70 hover:bg-white'
                       }`}
                     />
                   ))}
                 </div>
               </>
             )}
-          </div>
-        </section>
+          </section>
+
+          {/* Clean Welcome Intro & Stats Strip Right Below Slider */}
+          <section className="mx-auto max-w-5xl px-5 pt-12 pb-6 text-center sm:px-8 space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#ECE7DE] bg-[var(--site-warm-tint)] px-3.5 py-1 text-xs font-semibold text-[var(--site-ink)]">
+              <Award className="h-3.5 w-3.5 text-[var(--site-accent)]" />
+              <span>{brand.tagline}</span>
+            </div>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[var(--site-ink)] sm:text-5xl">
+              {home.heroHeadline}
+            </h1>
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
+              {home.heroSubheadline}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/menu?mode=planner"
+                className="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-bold text-[var(--site-accent-text)] shadow-sm hover:opacity-90"
+              >
+                <span>{brand.menuCtaLabel}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] bg-white px-5 py-3.5 text-sm font-semibold text-[var(--site-ink)] hover:border-[var(--site-accent)]"
+              >
+                <span>Free Catering Consultation</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mx-auto grid max-w-2xl grid-cols-3 divide-x divide-[#ECE7DE] rounded-2xl border border-[#ECE7DE] bg-white px-3 py-4 shadow-xs">
+              {home.heroStats.map((st, idx) => (
+                <div key={st.value} className="flex items-center justify-center gap-2 px-2">
+                  {idx === 0 && (
+                    <Star
+                      className="h-5 w-5 shrink-0"
+                      style={{ color: 'var(--site-accent)', fill: 'var(--site-accent)' }}
+                    />
+                  )}
+                  {idx === 1 && (
+                    <CalendarCheck className="h-5 w-5 shrink-0 text-[var(--site-accent)]" />
+                  )}
+                  {idx === 2 && <Play className="h-5 w-5 shrink-0 text-[var(--site-accent)]" />}
+                  <div className="min-w-0 text-left">
+                    <p className="truncate text-xs font-bold text-[var(--site-ink)] sm:text-sm">
+                      {st.value}
+                    </p>
+                    <p className="truncate text-[11px] text-[#6B7280]">{st.label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
       ) : (
         <section className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -151,14 +205,14 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Link
                   to="/menu?mode=planner"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-bold text-[var(--site-accent-text)] shadow-sm transition-opacity hover:opacity-90"
+                  className="btn-press inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-bold text-[var(--site-accent-text)] shadow-sm hover:opacity-90"
                 >
                   <span>{brand.menuCtaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--site-ink)] hover:text-[var(--site-accent)]"
+                  className="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--site-ink)] hover:text-[var(--site-accent)]"
                 >
                   <span>Free Catering Consultation</span>
                   <ArrowRight className="h-4 w-4" />
@@ -188,10 +242,10 @@ export function HomePage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap justify-center gap-2 pt-1 text-[11px] font-semibold text-[#374151]">
-                    <span className="rounded-full bg-[var(--site-warm-tint)] px-3 py-1 border border-[#ECE7DE]">
+                    <span className="rounded-full border border-[#ECE7DE] bg-[var(--site-warm-tint)] px-3 py-1">
                       {foodMenu.categories.length} Menu Sections
                     </span>
-                    <span className="rounded-full bg-[var(--site-warm-tint)] px-3 py-1 border border-[#ECE7DE]">
+                    <span className="rounded-full border border-[#ECE7DE] bg-[var(--site-warm-tint)] px-3 py-1">
                       Zestora &amp; Atlas Table
                     </span>
                   </div>
@@ -242,7 +296,7 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--site-ink)] px-5 py-2.5 text-sm font-semibold text-[var(--site-ink)] transition-colors hover:bg-[var(--site-ink)] hover:text-white"
+                className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-[var(--site-ink)] px-5 py-2.5 text-sm font-semibold text-[var(--site-ink)] transition-colors hover:bg-[var(--site-ink)] hover:text-white"
               >
                 <span>About Us &amp; Credentials</span>
                 <ArrowRight className="h-4 w-4" />
@@ -253,7 +307,7 @@ export function HomePage() {
           <div className="relative lg:col-span-6 pl-4 pb-6">
             <div className="relative overflow-hidden rounded-3xl border border-[#ECE7DE] bg-white shadow-sm">
               {home.aboutImage ? (
-                <img
+                <SmartImage
                   src={home.aboutImage}
                   alt={brand.name}
                   className="aspect-[16/11] w-full object-cover"
@@ -285,7 +339,7 @@ export function HomePage() {
                   aria-label="Watch video"
                   className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors hover:bg-black/30"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[var(--site-ink)] shadow-lg">
+                  <span className="btn-press flex h-14 w-14 items-center justify-center rounded-full bg-white text-[var(--site-ink)] shadow-lg">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </a>
@@ -304,7 +358,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 3: SPICE UP YOUR OCCASIONS (6-Card Gala Grid) */}
+      {/* SECTION 3: SPICE UP YOUR OCCASIONS */}
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="text-center space-y-2">
           <h2 className="font-display-script text-4xl text-[var(--site-ink)] sm:text-5xl">
@@ -320,19 +374,20 @@ export function HomePage() {
             <Link
               key={occ.title}
               to="/menu?mode=planner"
-              className="group relative overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white transition-all hover:-translate-y-0.5 hover:border-[var(--site-accent)] hover:shadow-md"
+              className="btn-press group relative overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--site-accent)] hover:shadow-md"
             >
               {occ.image ? (
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <img
+                  <SmartImage
                     src={occ.image}
                     alt={occ.title}
+                    wrapperClassName="h-full w-full"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 text-white">
                     <span className="text-base font-bold">{occ.title}</span>
-                    <ArrowRight className="h-4 w-4 text-[var(--site-accent)]" />
+                    <ArrowRight className="h-4 w-4 text-[var(--site-accent)] transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
               ) : (
@@ -355,7 +410,7 @@ export function HomePage() {
         </p>
       </section>
 
-      {/* SECTION 4: STAGGERED MILESTONE RIBBON BAND (Gala Signature Band) */}
+      {/* SECTION 4: STAGGERED MILESTONE RIBBON BAND */}
       <section className="overflow-hidden bg-[var(--site-ink)] py-14 text-white">
         <div className="mx-auto max-w-6xl space-y-4 px-5 sm:px-8">
           {milestoneRibbons.map((rib, idx) => {
@@ -395,7 +450,7 @@ export function HomePage() {
               </div>
               <Link
                 to="/menu?mode=browse"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--site-accent)] hover:underline"
+                className="btn-press inline-flex items-center gap-1.5 text-sm font-bold text-[var(--site-accent)] hover:underline"
               >
                 <span>Browse All Categories</span>
                 <ArrowRight className="h-4 w-4" />
@@ -406,14 +461,19 @@ export function HomePage() {
               {categoryHighlights.map((hl) => (
                 <Link
                   key={hl.title}
-                  to={hl.categoryId ? `/menu?mode=browse&cat=${encodeURIComponent(hl.categoryId)}` : '/menu?mode=browse'}
-                  className="group relative overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white p-6 transition-all hover:border-[var(--site-accent)] hover:shadow-md"
+                  to={
+                    hl.categoryId
+                      ? `/menu?mode=browse&cat=${encodeURIComponent(hl.categoryId)}`
+                      : '/menu?mode=browse'
+                  }
+                  className="btn-press group relative overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--site-accent)] hover:shadow-md"
                 >
                   {hl.image ? (
                     <div className="relative -m-6 aspect-[16/10] overflow-hidden">
-                      <img
+                      <SmartImage
                         src={hl.image}
                         alt={hl.title}
+                        wrapperClassName="h-full w-full"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
@@ -441,7 +501,6 @@ export function HomePage() {
           </div>
         )}
 
-        {/* Interactive Dish Preview */}
         <div>
           <div className="max-w-xl space-y-2">
             <p className="text-sm font-semibold text-[var(--site-ink)]">{home.menuEyebrow}</p>
@@ -460,7 +519,7 @@ export function HomePage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCatId(cat.id)}
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm transition-all cursor-pointer ${
+                    className={`btn-press flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm cursor-pointer ${
                       active
                         ? 'border border-[var(--site-accent)] bg-[var(--site-warm-tint)] font-bold text-[var(--site-ink)] shadow-xs'
                         : 'border border-transparent font-medium text-[#4B5563] hover:bg-[var(--site-warm-tint)] hover:text-[var(--site-ink)]'
@@ -475,7 +534,7 @@ export function HomePage() {
               <div className="pt-3">
                 <Link
                   to={`/menu?mode=browse&cat=${encodeURIComponent(activeCategory?.id || '')}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--site-accent)] hover:underline"
+                  className="btn-press inline-flex items-center gap-1.5 text-sm font-bold text-[var(--site-accent)] hover:underline"
                 >
                   <span>View All {foodMenu.categories.length} Categories &amp; Planner</span>
                   <ArrowRight className="h-4 w-4" />
@@ -487,22 +546,21 @@ export function HomePage() {
               {previewDishes.map((dish) => (
                 <div
                   key={dish.name}
-                  className="overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white p-4 shadow-xs transition-shadow hover:shadow-md"
+                  className="overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   {dish.image && (
-                    <div className="relative mb-3 overflow-hidden rounded-xl">
-                      <img
-                        src={dish.image}
-                        alt={dish.name}
-                        className="h-40 w-full object-cover"
-                      />
-                    </div>
+                    <SmartImage
+                      src={dish.image}
+                      alt={dish.name}
+                      wrapperClassName="mb-3 rounded-xl"
+                      className="h-40 w-full object-cover"
+                    />
                   )}
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-sm font-bold text-[var(--site-ink)]">{dish.name}</h3>
                       {dish.tag && (
-                        <span className="shrink-0 rounded-md bg-[var(--site-warm-tint)] px-2 py-0.5 text-[10px] font-bold text-[var(--site-accent)] border border-[#ECE7DE]">
+                        <span className="shrink-0 rounded-md border border-[#ECE7DE] bg-[var(--site-warm-tint)] px-2 py-0.5 text-[10px] font-bold text-[var(--site-accent)]">
                           {dish.tag}
                         </span>
                       )}
@@ -531,7 +589,7 @@ export function HomePage() {
               {about.credentials.map((cred) => (
                 <div
                   key={cred.label}
-                  className="flex flex-col justify-between rounded-2xl border border-[#ECE7DE] bg-white p-5 space-y-3"
+                  className="flex flex-col justify-between rounded-2xl border border-[#ECE7DE] bg-white p-5 space-y-3 transition-shadow hover:shadow-sm"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-[#15803D]">
@@ -548,7 +606,7 @@ export function HomePage() {
                       href={cred.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--site-accent)] hover:underline"
+                      className="btn-press inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--site-accent)] hover:underline"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       <span>View Official Certificate</span>
@@ -584,7 +642,7 @@ export function HomePage() {
                 ))
               ) : (
                 <div className="md:col-span-3 rounded-2xl border border-[#ECE7DE] bg-[var(--site-warm-tint)] p-8 text-center space-y-3">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[var(--site-ink)] shadow-xs border border-[#ECE7DE]">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#ECE7DE] bg-white px-4 py-1.5 text-sm font-bold text-[var(--site-ink)] shadow-xs">
                     <Star
                       className="h-4 w-4"
                       style={{ color: 'var(--site-accent)', fill: 'var(--site-accent)' }}

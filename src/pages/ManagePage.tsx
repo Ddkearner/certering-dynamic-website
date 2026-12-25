@@ -1147,33 +1147,71 @@ export function ManagePage() {
                 <h2 className="text-sm font-bold text-[#111827]">Captured Moments Photos &amp; Reels</h2>
                 <p className="text-xs text-[#6B7280]">Items per page: {draft.moments.pageSize || 12}</p>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft({
-                    ...draft,
-                    moments: {
-                      ...draft.moments,
-                      items: [
-                        ...draft.moments.items,
-                        {
-                          id: `m-${Date.now()}`,
-                          title: 'Event Title',
-                          category: 'Wedding',
-                          venue: 'Agra',
-                          guests: '',
-                          image: '',
-                          videoUrl: '',
-                        },
-                      ],
-                    },
-                  })
-                }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Add Event Photo</span>
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>{uploadingSlot === 'moments-bulk' ? 'Uploading...' : 'Upload Multiple Photos'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={async (e) => {
+                      const files = Array.from(e.target.files || []);
+                      for (let i = 0; i < files.length; i++) {
+                        await handleImageUpload(files[i], 'moments', 'moments-bulk', (url) => {
+                          setDraft((prev) => ({
+                            ...prev,
+                            moments: {
+                              ...prev.moments,
+                              items: [
+                                ...prev.moments.items,
+                                {
+                                  id: `m-${Date.now()}-${i}`,
+                                  title: files[i].name.replace(/\.[^.]+$/, '') || 'Captured Moment',
+                                  category: 'Wedding',
+                                  venue: 'Agra',
+                                  guests: '',
+                                  image: url,
+                                  videoUrl: '',
+                                },
+                              ],
+                            },
+                          }));
+                        });
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      moments: {
+                        ...draft.moments,
+                        items: [
+                          ...draft.moments.items,
+                          {
+                            id: `m-${Date.now()}`,
+                            title: 'Event Title',
+                            category: 'Wedding',
+                            venue: 'Agra',
+                            guests: '',
+                            image: '',
+                            videoUrl: '',
+                          },
+                        ],
+                      },
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Event Photo</span>
+                </button>
+              </div>
             </div>
 
             {draft.moments.items.map((item, idx) => (
@@ -1387,6 +1425,35 @@ export function ManagePage() {
         {/* BRAND, CONTACT & SEO TAB */}
         {tab === 'brand' && (
           <div className="space-y-6">
+            <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-6">
+              {draft.brand.logoUrl ? (
+                <img
+                  src={draft.brand.logoUrl}
+                  alt={draft.brand.name}
+                  className="h-16 w-16 rounded-xl border border-[#ECE7DE] bg-white object-contain p-1"
+                />
+              ) : null}
+              <div className="space-y-1.5">
+                <p className="text-sm font-bold text-[#111827]">Brand Logo</p>
+                <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-slate-50">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>{uploadingSlot === 'brand-logo' ? 'Uploading...' : 'Upload New Logo'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      handleImageUpload(f, 'brand', 'brand-logo', (url) =>
+                        setDraft((prev) => ({ ...prev, brand: { ...prev.brand, logoUrl: url } }))
+                      );
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
+
             <div className="grid gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-6 sm:grid-cols-2">
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-[#374151]">Business Name</label>

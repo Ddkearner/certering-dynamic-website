@@ -7,7 +7,7 @@ export type UploadImageFn = (
   folder: string,
   slotKey: string,
   onDone: (url: string) => void
-) => void;
+) => void | Promise<void>;
 
 interface EditorSectionProps {
   draft: SiteConfig;
@@ -34,47 +34,91 @@ export function HomeExtendedSection({
     <div className="space-y-6">
       {/* Hero Carousel Slides */}
       <div className="rounded-2xl border border-[#ECE7DE] bg-white p-6 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-[#111827]">Hero Carousel Slides (Optional Multi-Slide)</h2>
+            <h2 className="text-sm font-bold text-[#111827]">Hero Banner Photo Slider (Multiple Photos)</h2>
             <p className="text-xs text-[#6B7280]">
-              When slides are added, Home renders a full-width interactive slider instead of the single hero block.
+              Upload 1 or more photos — Home renders a clean edge-to-edge photo slider with NO text blocking your images.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              setDraft({
-                ...draft,
-                home: {
-                  ...draft.home,
-                  heroSlides: [
-                    ...slides,
-                    { id: `slide-${Date.now()}`, image: '', title: draft.home.heroHeadline, subtitle: '' },
-                  ],
-                },
-              })
-            }
-            className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add Slide</span>
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer">
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploadingSlot === 'slides-bulk' ? 'Uploading...' : 'Upload Multiple Photos'}</span>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={async (e) => {
+                  const files = Array.from(e.target.files || []);
+                  for (let i = 0; i < files.length; i++) {
+                    await onUploadImage(files[i], 'slides', 'slides-bulk', (url) => {
+                      setDraft((prev) => ({
+                        ...prev,
+                        home: {
+                          ...prev.home,
+                          heroSlides: [
+                            ...(prev.home.heroSlides || []),
+                            { id: `slide-${Date.now()}-${i}`, image: url, title: '', subtitle: '' },
+                          ],
+                        },
+                      }));
+                    });
+                  }
+                  e.target.value = '';
+                }}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={() =>
+                setDraft({
+                  ...draft,
+                  home: {
+                    ...draft.home,
+                    heroSlides: [
+                      ...slides,
+                      { id: `slide-${Date.now()}`, image: '', title: '', subtitle: '' },
+                    ],
+                  },
+                })
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>Add Slot</span>
+            </button>
+          </div>
         </div>
 
         {slides.map((sl, idx) => (
-          <div key={sl.id} className="grid gap-3 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4 sm:grid-cols-12">
-            <div className="sm:col-span-3 space-y-2">
+          <div key={sl.id} className="grid gap-3 rounded-xl border border-[#ECE7DE] bg-slate-50/60 p-4 sm:grid-cols-12 items-center">
+            <div className="sm:col-span-4 space-y-2">
               {sl.image ? (
-                <img src={sl.image} alt={sl.title || 'Slide'} className="h-24 w-full rounded-lg object-cover" />
+                <img src={sl.image} alt={sl.title || `Slide ${idx + 1}`} className="h-24 w-full rounded-lg object-cover" />
               ) : (
                 <div className="flex h-24 items-center justify-center rounded-lg border border-dashed border-[#D1D5DB] bg-white text-[11px] text-[#6B7280]">
                   No image
                 </div>
               )}
-              <label className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-[#ECE7DE] bg-white px-2 py-1 text-[11px] font-semibold cursor-pointer">
+            </div>
+            <div className="sm:col-span-7 space-y-2">
+              <p className="text-xs font-bold text-[#111827]">Slide #{idx + 1}</p>
+              <input
+                type="text"
+                value={sl.title || ''}
+                onChange={(e) => {
+                  const next = [...slides];
+                  next[idx] = { ...sl, title: e.target.value };
+                  setDraft({ ...draft, home: { ...draft.home, heroSlides: next } });
+                }}
+                placeholder="Optional image alt label (for SEO only)"
+                className="w-full rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
+              />
+              <label className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7DE] bg-white px-3 py-1 text-[11px] font-semibold cursor-pointer">
                 <Upload className="h-3 w-3" />
-                <span>{uploadingSlot === `slide-${idx}` ? 'Uploading...' : 'Upload'}</span>
+                <span>{uploadingSlot === `slide-${idx}` ? 'Uploading...' : sl.image ? 'Replace Photo' : 'Upload Photo'}</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -92,30 +136,6 @@ export function HomeExtendedSection({
                   }}
                 />
               </label>
-            </div>
-            <div className="sm:col-span-8 space-y-2">
-              <input
-                type="text"
-                value={sl.title || ''}
-                onChange={(e) => {
-                  const next = [...slides];
-                  next[idx] = { ...sl, title: e.target.value };
-                  setDraft({ ...draft, home: { ...draft.home, heroSlides: next } });
-                }}
-                placeholder="Slide Headline"
-                className="w-full rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs font-semibold"
-              />
-              <input
-                type="text"
-                value={sl.subtitle || ''}
-                onChange={(e) => {
-                  const next = [...slides];
-                  next[idx] = { ...sl, subtitle: e.target.value };
-                  setDraft({ ...draft, home: { ...draft.home, heroSlides: next } });
-                }}
-                placeholder="Slide Subtitle"
-                className="w-full rounded-lg border border-[#ECE7DE] bg-white px-3 py-1.5 text-xs"
-              />
             </div>
             <div className="sm:col-span-1 flex justify-end">
               <button

@@ -1,6 +1,7 @@
 import { MapPin, Phone, Building2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 
 export function VenuesPage() {
   const { config } = useSiteConfig();
@@ -33,7 +34,7 @@ export function VenuesPage() {
                   className="overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white text-center shadow-xs transition-shadow hover:shadow-md"
                 >
                   {v.image ? (
-                    <img
+                    <SmartImage
                       src={v.image}
                       alt={v.name}
                       className="aspect-[16/10] w-full object-cover"

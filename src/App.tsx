@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { SiteConfigProvider } from './context/SiteConfigContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { FloatingActions } from './components/FloatingActions';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { FoodMenuPage } from './pages/FoodMenuPage';
@@ -26,7 +27,7 @@ function AppShell() {
   return (
     <div className="flex min-h-screen flex-col">
       {!isManageRoute && <Navbar />}
-      <main className="flex-1">
+      <main key={pathname} className="flex-1 animate-page-enter">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -40,8 +41,9 @@ function AppShell() {
             element={
               <Suspense
                 fallback={
-                  <div className="flex min-h-screen items-center justify-center text-sm text-[#6B7280]">
-                    Loading Site Manager...
+                  <div className="flex min-h-screen items-center justify-center gap-2 text-sm text-[#6B7280]">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--site-accent)] border-t-transparent" />
+                    <span>Loading Site Manager...</span>
                   </div>
                 }
               >
@@ -53,6 +55,7 @@ function AppShell() {
         </Routes>
       </main>
       {!isManageRoute && <Footer />}
+      {!isManageRoute && <FloatingActions />}
     </div>
   );
 }

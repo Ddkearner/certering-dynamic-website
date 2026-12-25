@@ -273,10 +273,10 @@ export function ContactPage() {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-bold text-[var(--site-accent-text)] hover:opacity-90 cursor-pointer"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--site-accent)] px-6 py-3.5 text-sm font-bold text-[var(--site-accent-text)] hover:opacity-90 cursor-pointer"
             >
               <Send className="h-4 w-4" />
-              <span>Send Enquiry on WhatsApp</span>
+              <span>{submitted ? 'Send Again on WhatsApp' : 'Send Enquiry on WhatsApp'}</span>
             </button>
           </form>
         </section>

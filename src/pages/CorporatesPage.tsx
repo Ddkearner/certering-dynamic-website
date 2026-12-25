@@ -1,6 +1,7 @@
 import { Check, ArrowRight, ShieldCheck, Building } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { SmartImage } from '../components/SmartImage';
 
 export function CorporatesPage() {
   const { config } = useSiteConfig();
@@ -24,7 +25,7 @@ export function CorporatesPage() {
 
           {corporates.image ? (
             <div className="overflow-hidden rounded-3xl border border-[#ECE7DE] bg-white shadow-xs">
-              <img
+              <SmartImage
                 src={corporates.image}
                 alt={corporates.heading}
                 className="max-h-[420px] w-full object-cover"
@@ -72,9 +73,10 @@ export function CorporatesPage() {
               >
                 {card.image ? (
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
+                    <SmartImage
                       src={card.image}
                       alt={card.title}
+                      wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50 p-4 text-center">
